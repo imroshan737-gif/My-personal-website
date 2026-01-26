@@ -2,48 +2,38 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ActiveSection } from "@/pages/Index";
 
-const navItems = [
-  { name: "Home", href: "#home" },
-  { name: "About", href: "#about" },
-  { name: "Projects", href: "#projects" },
-  { name: "Activities", href: "#activities" },
-  { name: "Contact", href: "#contact" },
+const navItems: { name: string; section: ActiveSection }[] = [
+  { name: "Home", section: "home" },
+  { name: "About", section: "about" },
+  { name: "Projects", section: "projects" },
+  { name: "Activities", section: "activities" },
+  { name: "Contact", section: "contact" },
 ];
 
-export const Navigation = () => {
+interface NavigationProps {
+  activeSection: ActiveSection;
+  onNavigate: (section: ActiveSection) => void;
+}
+
+export const Navigation = ({ activeSection, onNavigate }: NavigationProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
-
-      // Determine active section
-      const sections = navItems.map(item => item.href.replace("#", ""));
-      for (const section of sections.reverse()) {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          if (rect.top <= 150) {
-            setActiveSection(section);
-            break;
-          }
-        }
-      }
     };
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+  const handleNavClick = (section: ActiveSection) => {
+    onNavigate(section);
     setIsMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -58,33 +48,29 @@ export const Navigation = () => {
       >
         <div className="section-container flex items-center justify-between">
           {/* Logo */}
-          <motion.a
-            href="#home"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToSection("#home");
-            }}
+          <motion.button
+            onClick={() => handleNavClick("home")}
             className="text-xl font-bold tracking-tight"
             whileHover={{ scale: 1.02 }}
           >
             <span className="text-foreground">Roshan</span>
             <span className="text-primary"> Gowda J</span>
-          </motion.a>
+          </motion.button>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-1">
             {navItems.map((item) => (
               <button
                 key={item.name}
-                onClick={() => scrollToSection(item.href)}
+                onClick={() => handleNavClick(item.section)}
                 className={`relative px-4 py-2 text-sm font-medium transition-colors ${
-                  activeSection === item.href.replace("#", "")
+                  activeSection === item.section
                     ? "text-primary"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {item.name}
-                {activeSection === item.href.replace("#", "") && (
+                {activeSection === item.section && (
                   <motion.div
                     layoutId="activeSection"
                     className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary glow-sm"
@@ -121,9 +107,9 @@ export const Navigation = () => {
               {navItems.map((item) => (
                 <button
                   key={item.name}
-                  onClick={() => scrollToSection(item.href)}
+                  onClick={() => handleNavClick(item.section)}
                   className={`py-3 px-4 text-left rounded-lg transition-colors ${
-                    activeSection === item.href.replace("#", "")
+                    activeSection === item.section
                       ? "bg-primary/10 text-primary"
                       : "text-muted-foreground hover:bg-secondary hover:text-foreground"
                   }`}
