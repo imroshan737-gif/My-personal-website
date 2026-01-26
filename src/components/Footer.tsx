@@ -1,24 +1,31 @@
 import { motion } from "framer-motion";
 import { Heart } from "lucide-react";
+import { ActiveSection } from "@/pages/Index";
 
-export const Footer = () => {
+interface FooterProps {
+  onNavigate: (section: ActiveSection) => void;
+}
+
+export const Footer = ({ onNavigate }: FooterProps) => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="py-8 border-t border-border/50">
+    <footer className="py-8 border-t border-border/50 relative z-10">
       <div className="section-container">
         <motion.div
           initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+          animate={{ opacity: 1 }}
           transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
           className="flex flex-col md:flex-row items-center justify-between gap-4"
         >
           {/* Logo/Name */}
-          <div className="text-lg font-semibold">
+          <button 
+            onClick={() => onNavigate("home")}
+            className="text-lg font-semibold hover:opacity-80 transition-opacity"
+          >
             <span className="text-foreground">Roshan</span>
             <span className="text-primary"> Gowda J</span>
-          </div>
+          </button>
 
           {/* Copyright */}
           <p className="text-sm text-muted-foreground flex items-center gap-1">
@@ -27,10 +34,10 @@ export const Footer = () => {
 
           {/* Back to top */}
           <button
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            onClick={() => onNavigate("home")}
             className="text-sm text-muted-foreground hover:text-primary transition-colors"
           >
-            Back to top ↑
+            Back to Home ↑
           </button>
         </motion.div>
       </div>

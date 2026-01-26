@@ -1,6 +1,4 @@
 import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
 import { Trophy, Award, Users, Calendar, Rocket, BookOpen } from "lucide-react";
 import { LucideIcon } from "lucide-react";
 
@@ -84,16 +82,13 @@ const categoryColors: Record<string, string> = {
 };
 
 const ActivityCard = ({ activity, index }: { activity: Activity; index: number }) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
   const Icon = iconMap[activity.icon] || Trophy;
   const colorClass = categoryColors[activity.category] || categoryColors.hackathon;
 
   return (
     <motion.div
-      ref={ref}
       initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-      animate={isInView ? { opacity: 1, x: 0 } : {}}
+      animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.6, delay: index * 0.1 }}
       className="relative"
     >
@@ -128,25 +123,16 @@ const ActivityCard = ({ activity, index }: { activity: Activity; index: number }
 };
 
 export const ActivitiesSection = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
   // Using default activities for now - can be replaced with database fetch
   const activities = defaultActivities;
 
   return (
-    <section id="activities" className="py-32 relative overflow-hidden bg-gradient-to-b from-background via-card/30 to-background">
-      {/* Background decoration */}
-      <div className="absolute inset-0 opacity-30">
-        <div className="absolute top-1/3 right-0 w-96 h-96 bg-accent/10 rounded-full blur-[150px]" />
-        <div className="absolute bottom-1/3 left-0 w-96 h-96 bg-primary/10 rounded-full blur-[150px]" />
-      </div>
-
-      <div ref={ref} className="section-container relative z-10">
+    <section className="min-h-screen py-32 relative overflow-hidden">
+      <div className="section-container relative z-10">
         {/* Section header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
