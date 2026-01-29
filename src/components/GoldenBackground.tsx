@@ -1,10 +1,12 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
-export default function GoldenBackground() {
-  const mountRef = useRef(null);
+const GoldenBackground: React.FC = () => {
+  const mountRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    if (!mountRef.current) return;
+
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x050505);
 
@@ -21,7 +23,7 @@ export default function GoldenBackground() {
     renderer.setPixelRatio(window.devicePixelRatio);
     mountRef.current.appendChild(renderer.domElement);
 
-    // Soft cinematic light
+    // Cinematic lighting
     const ambientLight = new THREE.AmbientLight(0xffd27d, 0.6);
     scene.add(ambientLight);
 
@@ -29,16 +31,17 @@ export default function GoldenBackground() {
     pointLight.position.set(10, 10, 10);
     scene.add(pointLight);
 
-    // Golden material
+    // Premium gold material
     const goldMaterial = new THREE.MeshStandardMaterial({
       color: 0xffc56f,
       metalness: 0.85,
       roughness: 0.25,
-      emissive: 0x221100,
+      emissive: new THREE.Color(0x221100),
     });
 
     // Floating rings
-    const rings = [];
+    const rings: THREE.Mesh[] = [];
+
     for (let i = 0; i < 30; i++) {
       const geometry = new THREE.TorusGeometry(
         Math.random() * 1.2 + 0.4,
@@ -46,6 +49,7 @@ export default function GoldenBackground() {
         16,
         100
       );
+
       const ring = new THREE.Mesh(geometry, goldMaterial);
 
       ring.position.set(
@@ -64,7 +68,7 @@ export default function GoldenBackground() {
       rings.push(ring);
     }
 
-    // Animation
+    // Smooth animation loop
     const animate = () => {
       rings.forEach((ring, index) => {
         ring.rotation.x += 0.001 + index * 0.00002;
@@ -78,7 +82,7 @@ export default function GoldenBackground() {
 
     animate();
 
-    // Resize handling
+    // Handle resize
     const handleResize = () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
@@ -89,14 +93,12 @@ export default function GoldenBackground() {
 
     return () => {
       window.removeEventListener("resize", handleResize);
-      mountRef.current.removeChild(renderer.domElement);
+      renderer.dispose();
+      mountRef.current?.removeChild(renderer.domElement);
     };
   }, []);
 
-  return (
-    <div
-      ref={mountRef}
-      className="fixed inset-0 -z-10"
-    />
-  );
-}
+  return <div ref={mountRef} className="fixed inset-0 -z-10" />;
+};
+
+export default GoldenBackground;
