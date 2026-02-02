@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ActiveSection } from "@/pages/Index";
+import { MotivationalQuote } from "@/components/MotivationalQuote";
 
 interface HeroSectionProps {
   onNavigate: (section: ActiveSection) => void;
@@ -43,19 +44,22 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
-          className="text-lg sm:text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto mb-12 leading-relaxed"
+          className="text-lg sm:text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto mb-8 leading-relaxed"
         >
           Aspiring <span className="text-primary font-medium">Software Engineer</span> passionate about 
           building innovative solutions, solving complex problems, and creating impactful technology 
           for the future.
         </motion.p>
 
+        {/* Motivational Quote with 3D Icon */}
+        <MotivationalQuote />
+
         {/* CTA Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
+          transition={{ duration: 0.8, delay: 1.2 }}
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8"
         >
           <Button
             onClick={() => onNavigate("projects")}
@@ -76,8 +80,8 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1.2 }}
-          className="mt-16 text-sm text-muted-foreground"
+          transition={{ duration: 1, delay: 1.6 }}
+          className="mt-12 text-sm text-muted-foreground"
         >
           Click the navigation above to explore
         </motion.p>

@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { Heart } from "lucide-react";
 import { ActiveSection } from "@/pages/Index";
 
 interface FooterProps {
@@ -7,8 +6,6 @@ interface FooterProps {
 }
 
 export const Footer = ({ onNavigate }: FooterProps) => {
-  const currentYear = new Date().getFullYear();
-
   return (
     <footer className="py-8 border-t border-border/50 relative z-10">
       <div className="section-container">
@@ -26,11 +23,6 @@ export const Footer = ({ onNavigate }: FooterProps) => {
             <span className="text-foreground">Roshan</span>
             <span className="text-primary"> Gowda J</span>
           </button>
-
-          {/* Copyright */}
-          <p className="text-sm text-muted-foreground flex items-center gap-1">
-            © {currentYear} Made with <Heart className="w-4 h-4 text-primary fill-primary" /> by Roshan Gowda J
-          </p>
 
           {/* Back to top */}
           <button
