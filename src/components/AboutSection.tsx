@@ -61,10 +61,7 @@ export const AboutSection = () => {
                 <h3 className="text-xl font-semibold">Introduction</h3>
               </div>
               <p className="text-muted-foreground leading-relaxed">
-                I am a passionate technologist with a drive for innovation and excellence. 
-                My journey in technology is fueled by an insatiable curiosity and a desire 
-                to create meaningful solutions that make a difference. I thrive on challenges 
-                and constantly seek opportunities to expand my knowledge and skills.
+                I am a Computer Science Engineering student at BMS Institute of Technology and Management with a strong interest in learning through real-world exposure. My journey is shaped by active involvement in the Institution's Innovation Council and the National Cadet Corps, where I have developed discipline, leadership, and a collaborative mindset while gaining hands-on experience in coordination, organization, and teamwork beyond academics.
               </p>
             </div>
 
@@ -147,7 +144,7 @@ export const AboutSection = () => {
               <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-[60px]" />
               <div className="relative z-10">
                 <blockquote className="text-lg italic text-muted-foreground mb-4">
-                  "The best way to predict the future is to create it."
+                  "It's the plane, not the pilot."
                 </blockquote>
                 <p className="text-sm text-primary font-medium">— My guiding principle</p>
               </div>
