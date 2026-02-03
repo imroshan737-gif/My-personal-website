@@ -3,6 +3,7 @@ import { Rocket, Award, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ActiveSection } from "@/pages/Index";
 import { MotivationalQuote } from "@/components/MotivationalQuote";
+import heroCollage from "@/assets/hero-collage.png";
 
 interface HeroSectionProps {
   onNavigate: (section: ActiveSection) => void;
@@ -24,12 +25,12 @@ export const HeroSection = ({
   onNavigate
 }: HeroSectionProps) => {
   return <section className="relative min-h-screen flex items-center justify-center overflow-hidden py-12 sm:py-20">
-      {/* Main content - Centered layout */}
+      {/* Main content - Two column layout */}
       <div className="relative z-10 section-container">
-        <div className="max-w-5xl mx-auto">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           
-          {/* Centered quote and content */}
-          <div className="text-center">
+          {/* Left side - Quote and content */}
+          <div className="text-left order-2 lg:order-1">
             {/* Motivational Quote - First thing user sees */}
             <MotivationalQuote />
             
@@ -43,7 +44,7 @@ export const HeroSection = ({
             }} transition={{
               duration: 0.8,
               delay: 0.8
-            }} className="text-lg sm:text-xl text-muted-foreground max-w-xl mx-auto mb-8 leading-relaxed">
+            }} className="text-lg sm:text-xl text-muted-foreground max-w-xl mb-8 leading-relaxed">
               Aspiring <span className="text-primary font-medium">Software Engineer</span> passionate about 
               building innovative solutions and creating impactful technology.
             </motion.p>
@@ -58,7 +59,7 @@ export const HeroSection = ({
             }} transition={{
               duration: 0.8,
               delay: 1.0
-            }} className="flex flex-wrap justify-center gap-4">
+            }} className="flex flex-wrap gap-4">
               <Button onClick={() => onNavigate("projects")} className="px-8 py-6 text-lg font-semibold bg-primary text-primary-foreground hover:bg-primary/90 glow transition-all duration-300 hover:scale-105">
                 View My Work
               </Button>
@@ -68,6 +69,20 @@ export const HeroSection = ({
             </motion.div>
           </div>
 
+          {/* Right side - Collage Image */}
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, delay: 0.4 }}
+            className="order-1 lg:order-2 flex justify-center"
+          >
+            <img 
+              src={heroCollage} 
+              alt="Roshan Gowda - Journey Collage" 
+              className="w-full max-w-md lg:max-w-lg xl:max-w-xl rounded-2xl mix-blend-lighten"
+              style={{ filter: 'drop-shadow(0 0 20px rgba(255, 183, 3, 0.15))' }}
+            />
+          </motion.div>
         </div>
 
         
