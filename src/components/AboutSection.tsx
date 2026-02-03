@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Target, Lightbulb, Code, Heart } from "lucide-react";
+import heroCollage from "@/assets/hero-collage.png";
 
 const skills = [
   "Problem Solving", "Web Development", "Machine Learning", 
@@ -42,6 +43,21 @@ export const AboutSection = () => {
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             A dedicated and ambitious individual pursuing excellence in software engineering
           </p>
+        </motion.div>
+
+        {/* Centered Collage Image */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+          className="flex justify-center mb-16"
+        >
+          <img 
+            src={heroCollage} 
+            alt="Roshan Gowda - Journey Collage" 
+            className="w-full max-w-sm md:max-w-md lg:max-w-lg rounded-2xl mix-blend-lighten"
+            style={{ filter: 'drop-shadow(0 0 20px rgba(255, 183, 3, 0.15))' }}
+          />
         </motion.div>
 
         {/* Main content grid */}

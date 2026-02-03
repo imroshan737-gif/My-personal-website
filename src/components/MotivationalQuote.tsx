@@ -105,10 +105,10 @@ export const MotivationalQuote = () => {
           
           {/* Quote text - HUGE like reference */}
           <div className="relative z-10 text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold leading-[1.1] tracking-tight">
-            <span className="block text-foreground drop-shadow-[0_0_20px_rgba(255,183,3,0.3)]">
+            <span className="block text-foreground drop-shadow-[0_0_8px_rgba(255,183,3,0.15)]">
               {currentQuote.part1}
             </span>
-            <span className="block text-primary drop-shadow-[0_0_30px_rgba(255,183,3,0.6)] [text-shadow:0_0_40px_#FFB703,0_0_80px_#FFB703,0_0_120px_#FFD166]">
+            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent [-webkit-text-stroke:1px_#FFB703] [text-shadow:0_0_8px_rgba(255,183,3,0.3)]">
               <TypewriterText text={currentQuote.part2} onComplete={() => setIsTyping(false)} />
             </span>
           </div>
