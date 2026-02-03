@@ -40,9 +40,9 @@ const CircleParticles = ({ count = 150 }) => {
 
   useFrame((state) => {
     if (points.current) {
-      // Smooth orbital motion
-      points.current.rotation.y = state.clock.elapsedTime * 0.03;
-      points.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.05) * 0.1;
+      // Slow smooth orbital motion
+      points.current.rotation.y = state.clock.elapsedTime * 0.008;
+      points.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.015) * 0.05;
     }
   });
 
@@ -100,8 +100,9 @@ const FloatingOrbs = ({ count = 20 }) => {
     if (groupRef.current) {
       groupRef.current.children.forEach((child, i) => {
         const orb = orbs[i];
-        child.position.y = orb.position[1] + Math.sin(state.clock.elapsedTime * orb.speed + orb.offset) * 2;
-        child.position.x = orb.position[0] + Math.cos(state.clock.elapsedTime * orb.speed * 0.5 + orb.offset) * 1;
+        // Slower floating motion
+        child.position.y = orb.position[1] + Math.sin(state.clock.elapsedTime * orb.speed * 0.3 + orb.offset) * 1.5;
+        child.position.x = orb.position[0] + Math.cos(state.clock.elapsedTime * orb.speed * 0.15 + orb.offset) * 0.8;
       });
     }
   });
@@ -143,10 +144,12 @@ const SmallCircles = ({ count = 80 }) => {
 
   useFrame((state) => {
     if (groupRef.current) {
-      groupRef.current.rotation.y = state.clock.elapsedTime * 0.01;
+      // Slower rotation
+      groupRef.current.rotation.y = state.clock.elapsedTime * 0.003;
       groupRef.current.children.forEach((child, i) => {
         const circle = circles[i];
-        child.position.y = circle.position[1] + Math.sin(state.clock.elapsedTime * circle.speed + circle.offset) * 3;
+        // Slower vertical drift
+        child.position.y = circle.position[1] + Math.sin(state.clock.elapsedTime * circle.speed * 0.25 + circle.offset) * 2;
       });
     }
   });
@@ -174,7 +177,8 @@ const LightStreaks = () => {
   
   useFrame((state) => {
     if (groupRef.current) {
-      groupRef.current.rotation.z = state.clock.elapsedTime * 0.008;
+      // Very slow streak rotation
+      groupRef.current.rotation.z = state.clock.elapsedTime * 0.002;
     }
   });
 
