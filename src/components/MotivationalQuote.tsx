@@ -85,7 +85,7 @@ export const MotivationalQuote = () => {
   }} transition={{
     duration: 1,
     delay: 0.2
-  }} className="text-center mb-12">
+  }} className="mb-8">
       <AnimatePresence mode="wait">
         <motion.div key={currentQuoteIndex} initial={{
         opacity: 0,
@@ -98,24 +98,26 @@ export const MotivationalQuote = () => {
         scale: 0.95
       }} transition={{
         duration: 0.6
-      }} className="relative inline-block">
+      }} className="relative">
           {/* Large decorative opening quote */}
-          <span className="absolute -top-6 -left-6 sm:-top-8 sm:-left-10 text-6xl sm:text-8xl md:text-9xl text-primary/30 font-serif select-none leading-none">
-        </span>
+          <span className="absolute -top-8 -left-4 sm:-top-12 sm:-left-8 text-8xl sm:text-[10rem] md:text-[12rem] text-primary/20 font-serif select-none leading-none z-0">
+            "
+          </span>
           
-          {/* Quote text with neon glow */}
-          <div className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight tracking-tight px-12 sm:px-20">
-            <span className="text-foreground drop-shadow-[0_0_15px_rgba(255,183,3,0.3)]">
-              {currentQuote.part1}{" "}
+          {/* Quote text - HUGE like reference */}
+          <div className="relative z-10 text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold leading-[1.1] tracking-tight">
+            <span className="block text-foreground drop-shadow-[0_0_20px_rgba(255,183,3,0.3)]">
+              {currentQuote.part1}
             </span>
-            <span className="text-primary drop-shadow-[0_0_25px_rgba(255,183,3,0.6)] [text-shadow:0_0_30px_#FFB703,0_0_60px_#FFB703,0_0_90px_#FFD166]">
+            <span className="block text-primary drop-shadow-[0_0_30px_rgba(255,183,3,0.6)] [text-shadow:0_0_40px_#FFB703,0_0_80px_#FFB703,0_0_120px_#FFD166]">
               <TypewriterText text={currentQuote.part2} onComplete={() => setIsTyping(false)} />
             </span>
           </div>
           
           {/* Large decorative closing quote */}
-          <span className="absolute -bottom-10 -right-6 sm:-bottom-14 sm:-right-10 text-6xl sm:text-8xl md:text-9xl text-primary/30 font-serif select-none leading-none">
-        </span>
+          <span className="absolute -bottom-16 -right-4 sm:-bottom-24 sm:-right-8 text-8xl sm:text-[10rem] md:text-[12rem] text-primary/20 font-serif select-none leading-none z-0">
+            "
+          </span>
         </motion.div>
       </AnimatePresence>
     </motion.div>;
