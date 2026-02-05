@@ -45,8 +45,7 @@ export const HeroSection = ({
               duration: 0.8,
               delay: 0.8
             }} className="text-lg sm:text-xl text-muted-foreground max-w-xl mb-8 leading-relaxed">
-              Aspiring <span className="text-primary font-medium">Software Engineer</span> passionate about 
-              building innovative solutions and creating impactful technology.
+              CSE Undergrad at <span className="text-primary font-medium">BMSIT&M</span> | Member @ Innovation Council (IIC) BMSIT | Exploring Innovation and Startups | NCC
             </motion.p>
 
             {/* CTA Button */}
