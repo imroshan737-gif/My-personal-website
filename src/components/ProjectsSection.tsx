@@ -12,38 +12,21 @@ interface Project {
   live_url?: string;
 }
 
-// Default projects to display when database is empty
+// Projects to display
 const defaultProjects: Project[] = [
   {
     id: "1",
-    title: "AI-Powered Code Assistant",
-    description: "An intelligent coding assistant that leverages machine learning to provide context-aware code suggestions, debugging help, and automated documentation generation for developers.",
-    tech_stack: ["Python", "TensorFlow", "FastAPI", "React", "TypeScript"],
-    github_url: "#",
-    live_url: "#",
+    title: "MicroMuse - 10 Minutes to Mastery",
+    description: "MicroMuse is a web-based platform that builds creative habits and productivity through 10–15 minute daily micro-commitments, helping users consistently grow in music, art, writing, fitness, speaking, photography, and more everywhere.",
+    tech_stack: ["React", "TypeScript", "Tailwind CSS"],
+    live_url: "https://micromuse.lovable.app",
   },
   {
     id: "2",
-    title: "Real-Time Collaboration Platform",
-    description: "A comprehensive platform enabling seamless real-time collaboration for remote teams with features like document editing, video conferencing, and project management.",
-    tech_stack: ["React", "Node.js", "WebSocket", "PostgreSQL", "Redis"],
-    github_url: "#",
-    live_url: "#",
-  },
-  {
-    id: "3",
-    title: "Smart Campus Navigation",
-    description: "An innovative mobile application for campus navigation using AR technology, helping students and visitors find their way around large educational campuses efficiently.",
-    tech_stack: ["React Native", "ARKit", "Firebase", "Google Maps API"],
-    github_url: "#",
-  },
-  {
-    id: "4",
-    title: "Blockchain Voting System",
-    description: "A secure and transparent electronic voting system built on blockchain technology, ensuring tamper-proof elections with complete auditability and voter privacy.",
-    tech_stack: ["Solidity", "Ethereum", "Web3.js", "React", "Node.js"],
-    github_url: "#",
-    live_url: "#",
+    title: "SenseU",
+    description: "AI-Powered Mental Wellness Guardian, A tool made to help students manage stress, improve focus, and achieve academic success. Proactive AI that predicts and prevents burnout before it strikes.",
+    tech_stack: ["React", "AI/ML", "TypeScript"],
+    live_url: "https://senseu.lovable.app",
   },
 ];
 
