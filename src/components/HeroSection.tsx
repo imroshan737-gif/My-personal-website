@@ -9,9 +9,6 @@ interface HeroSectionProps {
   onNavigate: (section: ActiveSection) => void;
 }
 const stats = [{
-  value: "10+",
-  label: "Projects Completed"
-}, {
   value: "3+",
   label: "Years Coding"
 }, {

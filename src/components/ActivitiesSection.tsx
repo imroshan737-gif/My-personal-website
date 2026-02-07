@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Trophy, Award, Users, Calendar, Rocket, BookOpen } from "lucide-react";
+import { Trophy, Award, Users } from "lucide-react";
 import { LucideIcon } from "lucide-react";
 
 interface Activity {
@@ -11,7 +11,6 @@ interface Activity {
   icon: string;
 }
 
-// Default activities to display when database is empty
 const defaultActivities: Activity[] = [
   {
     id: "1",
@@ -37,48 +36,18 @@ const defaultActivities: Activity[] = [
     date_text: "2024",
     icon: "award",
   },
-  {
-    id: "4",
-    title: "Open Source Contributor",
-    description: "Active contributor to major open-source projects with 50+ merged pull requests, helping improve developer tools and libraries.",
-    category: "open-source",
-    date_text: "Ongoing",
-    icon: "rocket",
-  },
-  {
-    id: "5",
-    title: "Competitive Programming",
-    description: "Achieved Expert rating on Codeforces and solved 1000+ problems across various competitive programming platforms.",
-    category: "competition",
-    date_text: "2022 - Present",
-    icon: "trophy",
-  },
-  {
-    id: "6",
-    title: "Tech Workshop Speaker",
-    description: "Conducted workshops on web development and machine learning fundamentals for 200+ students across multiple colleges.",
-    category: "workshop",
-    date_text: "2023 - 2024",
-    icon: "book",
-  },
 ];
 
 const iconMap: Record<string, LucideIcon> = {
   trophy: Trophy,
   award: Award,
   users: Users,
-  calendar: Calendar,
-  rocket: Rocket,
-  book: BookOpen,
 };
 
 const categoryColors: Record<string, string> = {
   hackathon: "from-yellow-500/20 to-orange-500/20 border-yellow-500/30",
   leadership: "from-blue-500/20 to-cyan-500/20 border-blue-500/30",
   academic: "from-green-500/20 to-emerald-500/20 border-green-500/30",
-  "open-source": "from-purple-500/20 to-pink-500/20 border-purple-500/30",
-  competition: "from-red-500/20 to-rose-500/20 border-red-500/30",
-  workshop: "from-indigo-500/20 to-violet-500/20 border-indigo-500/30",
 };
 
 const ActivityCard = ({ activity, index }: { activity: Activity; index: number }) => {
@@ -92,17 +61,11 @@ const ActivityCard = ({ activity, index }: { activity: Activity; index: number }
       transition={{ duration: 0.6, delay: index * 0.1 }}
       className="relative"
     >
-      {/* Timeline connector */}
-      <div className="absolute left-8 top-16 bottom-0 w-px bg-gradient-to-b from-primary/50 to-transparent hidden md:block" />
-
       <div className={`glass rounded-2xl p-6 hover-lift border ${colorClass.split(' ')[2]} bg-gradient-to-br ${colorClass.split(' ').slice(0, 2).join(' ')}`}>
         <div className="flex items-start gap-4">
-          {/* Icon */}
           <div className="flex-shrink-0 p-3 rounded-xl bg-gradient-to-br from-primary/20 to-accent/10 border border-primary/20">
             <Icon className="w-6 h-6 text-primary" />
           </div>
-
-          {/* Content */}
           <div className="flex-1 min-w-0">
             <div className="flex flex-wrap items-center gap-2 mb-2">
               <h3 className="text-lg font-semibold">{activity.title}</h3>
@@ -123,13 +86,11 @@ const ActivityCard = ({ activity, index }: { activity: Activity; index: number }
 };
 
 export const ActivitiesSection = () => {
-  // Using default activities for now - can be replaced with database fetch
   const activities = defaultActivities;
 
   return (
     <section className="min-h-screen py-32 relative overflow-hidden">
       <div className="section-container relative z-10">
-        {/* Section header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -144,8 +105,7 @@ export const ActivitiesSection = () => {
           </p>
         </motion.div>
 
-        {/* Activities grid */}
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {activities.map((activity, index) => (
             <ActivityCard key={activity.id} activity={activity} index={index} />
           ))}
