@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
-import { ExternalLink, Github, Folder } from "lucide-react";
+import { ExternalLink, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import micromusePreview from "@/assets/micromuse-preview.png";
+import senseuPreview from "@/assets/senseu-preview.png";
 
 interface Project {
   id: string;
@@ -12,20 +14,21 @@ interface Project {
   live_url?: string;
 }
 
-// Projects to display
 const defaultProjects: Project[] = [
   {
     id: "1",
     title: "MicroMuse - 10 Minutes to Mastery",
     description: "MicroMuse is a web-based platform that builds creative habits and productivity through 10–15 minute daily micro-commitments, helping users consistently grow in music, art, writing, fitness, speaking, photography, and more everywhere.",
     tech_stack: ["React", "TypeScript", "Tailwind CSS"],
+    image_url: micromusePreview,
     live_url: "https://micromuse.lovable.app",
   },
   {
     id: "2",
     title: "SenseU",
     description: "AI-Powered Mental Wellness Guardian, A tool made to help students manage stress, improve focus, and achieve academic success. Proactive AI that predicts and prevents burnout before it strikes.",
-    tech_stack: ["React", "AI/ML", "TypeScript"],
+    tech_stack: ["React", "TypeScript", "CSS"],
+    image_url: senseuPreview,
     live_url: "https://senseu.lovable.app",
   },
 ];
@@ -38,10 +41,18 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
       transition={{ duration: 0.6, delay: index * 0.1 }}
       className="group relative glass rounded-2xl overflow-hidden hover-lift"
     >
-      {/* Project image/placeholder */}
-      <div className="relative h-48 bg-gradient-to-br from-primary/10 via-card to-accent/10 flex items-center justify-center">
-        <Folder className="w-16 h-16 text-primary/30 group-hover:text-primary/50 transition-colors" />
-        <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent" />
+      {/* Project image */}
+      <div className="relative h-48 overflow-hidden">
+        {project.image_url ? (
+          <img
+            src={project.image_url}
+            alt={project.title}
+            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+          />
+        ) : (
+          <div className="w-full h-full bg-gradient-to-br from-primary/10 via-card to-accent/10 flex items-center justify-center" />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
       </div>
 
       {/* Content */}
@@ -106,7 +117,6 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
 };
 
 export const ProjectsSection = () => {
-  // Using default projects for now - can be replaced with database fetch
   const projects = defaultProjects;
 
   return (
