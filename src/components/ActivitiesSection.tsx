@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Flag, Lightbulb, Zap, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { Flag, Lightbulb, Zap, Plane, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { LucideIcon } from "lucide-react";
 
 import paradeCover from "@/assets/activities/parade-cover.jpeg";
@@ -14,6 +14,11 @@ import iic1 from "@/assets/activities/iic-1.jpeg";
 import iic2 from "@/assets/activities/iic-2.jpeg";
 
 import overclockCover from "@/assets/activities/overclock-cover.jpeg";
+
+import afsbCover from "@/assets/activities/afsb-cover.jpeg";
+import afsb1 from "@/assets/activities/afsb-1.jpeg";
+import afsb2 from "@/assets/activities/afsb-2.jpeg";
+import afsb3 from "@/assets/activities/afsb-3.jpeg";
 
 interface Activity {
   id: string;
@@ -57,12 +62,23 @@ const activities: Activity[] = [
     coverImage: overclockCover,
     galleryImages: [],
   },
+  {
+    id: "4",
+    title: "Air Force Selection Board Interview",
+    description: "Appeared for the Air Force Selection Board (AFSB) interview — a rigorous multi-day assessment testing leadership, teamwork, and officer-like qualities for the Indian Air Force.",
+    category: "military",
+    date_text: "2025",
+    icon: Plane,
+    coverImage: afsbCover,
+    galleryImages: [afsbCover, afsb1, afsb2, afsb3],
+  },
 ];
 
 const categoryColors: Record<string, string> = {
   ncc: "from-yellow-500/20 to-orange-500/20 border-yellow-500/30",
   innovation: "from-blue-500/20 to-cyan-500/20 border-blue-500/30",
   event: "from-green-500/20 to-emerald-500/20 border-green-500/30",
+  military: "from-sky-500/20 to-blue-500/20 border-sky-500/30",
 };
 
 const ImageGalleryModal = ({
@@ -236,7 +252,7 @@ export const ActivitiesSection = () => {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-6 max-w-4xl mx-auto">
           {activities.map((activity, index) => (
             <ActivityCard key={activity.id} activity={activity} index={index} />
           ))}

@@ -30,9 +30,9 @@ const CircleParticles = ({ count = 150 }) => {
       colors[i * 3 + 1] = 0.72 + t * 0.1;
       colors[i * 3 + 2] = 0.01 + t * 0.39;
       
-      // Mix of small and large sizes
-      const isLarge = Math.random() > 0.7;
-      sizes[i] = isLarge ? 0.08 + Math.random() * 0.12 : 0.02 + Math.random() * 0.04;
+      // Mix of small and large sizes - made bigger
+      const isLarge = Math.random() > 0.6;
+      sizes[i] = isLarge ? 0.15 + Math.random() * 0.25 : 0.04 + Math.random() * 0.08;
     }
     
     return [positions, colors, sizes];
@@ -40,9 +40,9 @@ const CircleParticles = ({ count = 150 }) => {
 
   useFrame((state) => {
     if (points.current) {
-      // Slow smooth orbital motion
-      points.current.rotation.y = state.clock.elapsedTime * 0.008;
-      points.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.015) * 0.05;
+      // Very slow smooth orbital motion
+      points.current.rotation.y = state.clock.elapsedTime * 0.004;
+      points.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.008) * 0.03;
     }
   });
 
@@ -69,7 +69,7 @@ const CircleParticles = ({ count = 150 }) => {
         />
       </bufferGeometry>
       <pointsMaterial
-        size={0.06}
+        size={0.12}
         vertexColors
         transparent
         opacity={0.7}
@@ -100,9 +100,9 @@ const FloatingOrbs = ({ count = 20 }) => {
     if (groupRef.current) {
       groupRef.current.children.forEach((child, i) => {
         const orb = orbs[i];
-        // Slower floating motion
-        child.position.y = orb.position[1] + Math.sin(state.clock.elapsedTime * orb.speed * 0.3 + orb.offset) * 1.5;
-        child.position.x = orb.position[0] + Math.cos(state.clock.elapsedTime * orb.speed * 0.15 + orb.offset) * 0.8;
+        // Very slow floating motion
+        child.position.y = orb.position[1] + Math.sin(state.clock.elapsedTime * orb.speed * 0.15 + orb.offset) * 1.2;
+        child.position.x = orb.position[0] + Math.cos(state.clock.elapsedTime * orb.speed * 0.08 + orb.offset) * 0.6;
       });
     }
   });
@@ -144,12 +144,12 @@ const SmallCircles = ({ count = 80 }) => {
 
   useFrame((state) => {
     if (groupRef.current) {
-      // Slower rotation
-      groupRef.current.rotation.y = state.clock.elapsedTime * 0.003;
+      // Very slow rotation
+      groupRef.current.rotation.y = state.clock.elapsedTime * 0.0015;
       groupRef.current.children.forEach((child, i) => {
         const circle = circles[i];
-        // Slower vertical drift
-        child.position.y = circle.position[1] + Math.sin(state.clock.elapsedTime * circle.speed * 0.25 + circle.offset) * 2;
+        // Very slow vertical drift
+        child.position.y = circle.position[1] + Math.sin(state.clock.elapsedTime * circle.speed * 0.12 + circle.offset) * 1.5;
       });
     }
   });

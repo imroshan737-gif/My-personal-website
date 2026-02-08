@@ -151,22 +151,6 @@ export const AboutSection = () => {
                 </div>
               </div>
 
-              {/* Collage below interests */}
-              <motion.div initial={{
-              opacity: 0,
-              scale: 0.9
-            }} animate={{
-              opacity: 1,
-              scale: 1
-            }} transition={{
-              duration: 0.8,
-              delay: 0.5
-            }} className="flex justify-center">
-                <img src={heroCollage} alt="Roshan Gowda - Journey Collage" className="w-full max-w-sm rounded-2xl mix-blend-lighten" style={{
-                filter: 'drop-shadow(0 0 25px rgba(255, 183, 3, 0.15))'
-              }} />
-              </motion.div>
-
               {/* Quote/Vision card */}
               <motion.div initial={{
               opacity: 0,
@@ -185,6 +169,22 @@ export const AboutSection = () => {
                   </blockquote>
                   <p className="text-sm text-primary font-medium">— My guiding principle</p>
                 </div>
+              </motion.div>
+
+              {/* Collage below guiding principle */}
+              <motion.div initial={{
+              opacity: 0,
+              scale: 0.9
+            }} animate={{
+              opacity: 1,
+              scale: 1
+            }} transition={{
+              duration: 0.8,
+              delay: 0.5
+            }} className="flex justify-center">
+                <img src={heroCollage} alt="Roshan Gowda - Journey Collage" className="w-full max-w-sm rounded-2xl mix-blend-lighten" style={{
+                filter: 'drop-shadow(0 0 25px rgba(255, 183, 3, 0.15))'
+              }} />
               </motion.div>
             </motion.div>
           </div>
