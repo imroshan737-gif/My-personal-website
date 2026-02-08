@@ -137,7 +137,7 @@ export const AboutSection = () => {
                   <h3 className="text-lg font-semibold">Philosophy</h3>
                 </div>
                 <p className="text-muted-foreground text-sm leading-relaxed">
-                  I believe that discipline, creativity, and continuous learning are the pillars of success. Every challenge is an opportunity to grow and innovate.
+                  Excellence through discipline, growth through learning, and impact through purposeful action.
                 </p>
               </motion.div>
 
