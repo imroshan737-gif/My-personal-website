@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 import { Target, Lightbulb, Code, Heart } from "lucide-react";
 import heroCollage from "@/assets/hero-collage.png";
-const skills = ["Problem Solving", "Web Development", "Machine Learning", "Data Structures", "Algorithms", "Python", "JavaScript", "React", "TypeScript", "Leadership"];
-const interests = ["Artificial Intelligence", "Full-Stack Development", "Open Source", "Competitive Programming", "Cloud Computing"];
+const skills = ["Event Marketing", "Vibe Coding", "Interpersonal Skills", "Adaptability", "Time Management", "Event Planning", "Teamwork", "Problem Solving", "Python"];
+const interests = ["Artificial Intelligence", "Full-Stack Development", "Open Source", "Competitive Programming", "Cloud Computing", "Blockchain", "Web3"];
 export const AboutSection = () => {
   return <section className="min-h-screen py-20 relative overflow-hidden">
       <div className="section-container relative z-10">
@@ -26,24 +26,10 @@ export const AboutSection = () => {
 
         {/* Main layout - Collage in center with content around */}
         <div className="relative">
-          {/* Center collage - absolute positioned */}
-          <motion.div initial={{
-          opacity: 0,
-          scale: 0.9
-        }} animate={{
-          opacity: 1,
-          scale: 1
-        }} transition={{
-          duration: 0.8,
-          delay: 0.3
-        }} className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 justify-center items-center pointer-events-none">
-            <img src={heroCollage} alt="Roshan Gowda - Journey Collage" className="w-64 xl:w-80 rounded-2xl mix-blend-lighten" style={{
-            filter: 'drop-shadow(0 0 30px rgba(255, 183, 3, 0.2))'
-          }} />
-          </motion.div>
+          {/* Collage moved to right column below interests */}
 
           {/* Content grid - 2 columns with gap in center for collage */}
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-32">
+          <div className="grid lg:grid-cols-2 gap-8">
             {/* Left column */}
             <motion.div initial={{
             opacity: 0,
@@ -165,6 +151,22 @@ export const AboutSection = () => {
                 </div>
               </div>
 
+              {/* Collage below interests */}
+              <motion.div initial={{
+              opacity: 0,
+              scale: 0.9
+            }} animate={{
+              opacity: 1,
+              scale: 1
+            }} transition={{
+              duration: 0.8,
+              delay: 0.5
+            }} className="flex justify-center">
+                <img src={heroCollage} alt="Roshan Gowda - Journey Collage" className="w-full max-w-sm rounded-2xl mix-blend-lighten" style={{
+                filter: 'drop-shadow(0 0 25px rgba(255, 183, 3, 0.15))'
+              }} />
+              </motion.div>
+
               {/* Quote/Vision card */}
               <motion.div initial={{
               opacity: 0,
@@ -187,7 +189,7 @@ export const AboutSection = () => {
             </motion.div>
           </div>
 
-          {/* Mobile collage - shows below on mobile */}
+          {/* Collage visible on mobile only */}
           <motion.div initial={{
           opacity: 0,
           scale: 0.9
