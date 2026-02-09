@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Flag, Lightbulb, Zap, Plane, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { Flag, Lightbulb, Zap, Plane, X, ChevronLeft, ChevronRight, Brain, Shield } from "lucide-react";
 import { LucideIcon } from "lucide-react";
 
 import paradeCover from "@/assets/activities/parade-cover.jpeg";
@@ -19,6 +19,15 @@ import afsbCover from "@/assets/activities/afsb-cover.jpeg";
 import afsb1 from "@/assets/activities/afsb-1.jpeg";
 import afsb2 from "@/assets/activities/afsb-2.jpeg";
 import afsb3 from "@/assets/activities/afsb-3.jpeg";
+
+import iiscA from "@/assets/activities/iisc-a.jpeg";
+import iiscB from "@/assets/activities/iisc-b.jpeg";
+import iiscCover from "@/assets/activities/iisc-cover.jpeg";
+import iiscD from "@/assets/activities/iisc-d.jpeg";
+
+import nccday22 from "@/assets/activities/nccday-22.png";
+import nccdayCover from "@/assets/activities/nccday-cover.png";
+import nccday24 from "@/assets/activities/nccday-24.png";
 
 interface Activity {
   id: string;
@@ -72,6 +81,26 @@ const activities: Activity[] = [
     coverImage: afsbCover,
     galleryImages: [afsbCover, afsb1, afsb2, afsb3],
   },
+  {
+    id: "5",
+    title: "AI & Data Science Workshop at IISc",
+    description: "Attended an immersive AI & Data Science workshop at the prestigious Indian Institute of Science (IISc), exploring cutting-edge research and hands-on sessions.",
+    category: "workshop",
+    date_text: "2025",
+    icon: Brain,
+    coverImage: iiscCover,
+    galleryImages: [iiscA, iiscB, iiscCover, iiscD],
+  },
+  {
+    id: "6",
+    title: "NCC Day",
+    description: "Celebrated NCC Day with fellow cadets, commemorating the spirit of unity, discipline, and national service through various activities and formations.",
+    category: "ncc",
+    date_text: "2025",
+    icon: Shield,
+    coverImage: nccdayCover,
+    galleryImages: [nccday22, nccdayCover, nccday24],
+  },
 ];
 
 const categoryColors: Record<string, string> = {
@@ -79,6 +108,7 @@ const categoryColors: Record<string, string> = {
   innovation: "from-blue-500/20 to-cyan-500/20 border-blue-500/30",
   event: "from-green-500/20 to-emerald-500/20 border-green-500/30",
   military: "from-sky-500/20 to-blue-500/20 border-sky-500/30",
+  workshop: "from-purple-500/20 to-pink-500/20 border-purple-500/30",
 };
 
 const ImageGalleryModal = ({
@@ -92,8 +122,14 @@ const ImageGalleryModal = ({
 }) => {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
 
-  const goNext = () => setCurrentIndex((prev) => (prev + 1) % images.length);
-  const goPrev = () => setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
+  const goNext = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setCurrentIndex((prev) => (prev + 1) % images.length);
+  };
+  const goPrev = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
+  };
 
   return (
     <motion.div
@@ -103,26 +139,29 @@ const ImageGalleryModal = ({
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4"
       onClick={onClose}
     >
+      {/* Close button - red */}
       <button
         onClick={onClose}
-        className="absolute top-4 right-4 z-50 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
+        className="absolute top-6 right-6 z-50 p-2.5 rounded-full bg-red-600 hover:bg-red-500 transition-colors shadow-lg"
       >
         <X className="w-6 h-6 text-white" />
       </button>
 
+      {/* Left arrow - outside image */}
+      {images.length > 1 && (
+        <button
+          onClick={goPrev}
+          className="absolute left-4 md:left-8 z-10 p-3 rounded-full bg-white/15 hover:bg-white/25 transition-colors backdrop-blur-sm"
+        >
+          <ChevronLeft className="w-7 h-7 text-white" />
+        </button>
+      )}
+
+      {/* Image container */}
       <div
-        className="relative w-full max-w-4xl max-h-[85vh] flex items-center justify-center"
+        className="relative max-w-3xl w-full flex items-center justify-center"
         onClick={(e) => e.stopPropagation()}
       >
-        {images.length > 1 && (
-          <button
-            onClick={goPrev}
-            className="absolute left-2 z-10 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
-          >
-            <ChevronLeft className="w-6 h-6 text-white" />
-          </button>
-        )}
-
         <motion.img
           key={currentIndex}
           initial={{ opacity: 0, scale: 0.95 }}
@@ -130,19 +169,21 @@ const ImageGalleryModal = ({
           transition={{ duration: 0.3 }}
           src={images[currentIndex]}
           alt={`Gallery image ${currentIndex + 1}`}
-          className="max-w-full max-h-[80vh] rounded-xl object-contain"
+          className="max-w-full max-h-[75vh] rounded-xl object-contain"
         />
-
-        {images.length > 1 && (
-          <button
-            onClick={goNext}
-            className="absolute right-2 z-10 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors"
-          >
-            <ChevronRight className="w-6 h-6 text-white" />
-          </button>
-        )}
       </div>
 
+      {/* Right arrow - outside image */}
+      {images.length > 1 && (
+        <button
+          onClick={goNext}
+          className="absolute right-4 md:right-8 z-10 p-3 rounded-full bg-white/15 hover:bg-white/25 transition-colors backdrop-blur-sm"
+        >
+          <ChevronRight className="w-7 h-7 text-white" />
+        </button>
+      )}
+
+      {/* Dots */}
       {images.length > 1 && (
         <div className="absolute bottom-6 flex gap-2">
           {images.map((_, idx) => (
@@ -186,7 +227,6 @@ const ActivityCard = ({ activity, index }: { activity: Activity; index: number }
         }`}
         onClick={handleClick}
       >
-        {/* Cover Image */}
         <div className="relative h-48 overflow-hidden">
           <img
             src={activity.coverImage}
@@ -209,7 +249,6 @@ const ActivityCard = ({ activity, index }: { activity: Activity; index: number }
           )}
         </div>
 
-        {/* Content */}
         <div className={`p-5 bg-gradient-to-br ${colorClass.split(" ").slice(0, 2).join(" ")}`}>
           <h3 className="text-lg font-semibold mb-2">{activity.title}</h3>
           <p className="text-muted-foreground text-sm leading-relaxed">
@@ -252,7 +291,7 @@ export const ActivitiesSection = () => {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {activities.map((activity, index) => (
             <ActivityCard key={activity.id} activity={activity} index={index} />
           ))}
