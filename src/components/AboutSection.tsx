@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
 import { Target, Lightbulb, Code, Heart } from "lucide-react";
-import heroCollage from "@/assets/hero-collage.png";
-const skills = ["Event Marketing", "Vibe Coding", "Interpersonal Skills", "Adaptability", "Time Management", "Event Planning", "Teamwork", "Problem Solving", "Python"];
-const interests = ["Artificial Intelligence", "Full-Stack Development", "Open Source", "Competitive Programming", "Cloud Computing", "Blockchain", "Web3"];
+
+const skills = ["Event Marketing", "Vibe Coding", "Interpersonal Skills", "Adaptability", "Time Management", "Event Planning", "Teamwork", "Problem Solving", "Python","Generative AI"];
+const interests = ["Artificial Intelligence", "MERN Stack", "Open Source","Cloud Computing", "Blockchain", "Web3"];
+
 export const AboutSection = () => {
   return <section className="min-h-screen py-20 relative overflow-hidden">
       <div className="section-container relative z-10">
@@ -24,11 +25,8 @@ export const AboutSection = () => {
           </p>
         </motion.div>
 
-        {/* Main layout - Collage in center with content around */}
+        {/* Main layout */}
         <div className="relative">
-          {/* Collage moved to right column below interests */}
-
-          {/* Content grid - 2 columns with gap in center for collage */}
           <div className="grid lg:grid-cols-2 gap-8">
             {/* Left column */}
             <motion.div initial={{
@@ -165,45 +163,13 @@ export const AboutSection = () => {
                 <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-[60px]" />
                 <div className="relative z-10">
                   <blockquote className="text-base italic text-muted-foreground mb-3">
-                    "It's the plane, not the pilot."
+                    "It's the pilot, not the plane."
                   </blockquote>
                   <p className="text-sm text-primary font-medium">— My guiding principle</p>
                 </div>
               </motion.div>
-
-              {/* Collage below guiding principle */}
-              <motion.div initial={{
-              opacity: 0,
-              scale: 0.9
-            }} animate={{
-              opacity: 1,
-              scale: 1
-            }} transition={{
-              duration: 0.8,
-              delay: 0.5
-            }} className="flex justify-center">
-                <img src={heroCollage} alt="Roshan Gowda - Journey Collage" className="w-full max-w-sm rounded-2xl mix-blend-lighten" style={{
-                filter: 'drop-shadow(0 0 25px rgba(255, 183, 3, 0.15))'
-              }} />
-              </motion.div>
             </motion.div>
           </div>
-
-          {/* Collage visible on mobile only */}
-          <motion.div initial={{
-          opacity: 0,
-          scale: 0.9
-        }} animate={{
-          opacity: 1,
-          scale: 1
-        }} transition={{
-          duration: 0.8,
-          delay: 0.3
-        }} className="lg:hidden flex justify-center mt-12">
-            <img src={heroCollage} alt="Roshan Gowda - Journey Collage" className="w-full max-w-xs rounded-2xl mix-blend-lighten" style={{
-            filter: 'drop-shadow(0 0 20px rgba(255, 183, 3, 0.15))'
-          }} />
-          </motion.div>
         </div>
       </div>
     </section>;
