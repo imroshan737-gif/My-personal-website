@@ -21,7 +21,7 @@ const defaultProjects: Project[] = [
     description: "MicroMuse is a web-based platform that builds creative habits and productivity through 10–15 minute daily micro-commitments, helping users consistently grow in music, art, writing, fitness, speaking, photography, and more everywhere.",
     tech_stack: ["React", "TypeScript", "Tailwind CSS"],
     image_url: micromusePreview,
-    live_url: "https://micromuse.lovable.app",
+    live_url: "https://micromuse.vercel.app",
   },
   {
     id: "2",
@@ -29,7 +29,7 @@ const defaultProjects: Project[] = [
     description: "AI-Powered Mental Wellness Guardian, A tool made to help students manage stress, improve focus, and achieve academic success. Proactive AI that predicts and prevents burnout before it strikes.",
     tech_stack: ["React", "TypeScript", "CSS"],
     image_url: senseuPreview,
-    live_url: "https://senseu.lovable.app",
+    live_url: "https://sense-u.vercel.app",
   },
 ];
 
