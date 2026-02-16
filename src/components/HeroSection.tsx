@@ -16,6 +16,9 @@ const stats = [{
 }, {
   value: "IIC",
   label: "Innovation Council"
+}, {
+  value: "Runner",
+  label: "5K • Sub-30"
 }];
 export const HeroSection = ({
   onNavigate
