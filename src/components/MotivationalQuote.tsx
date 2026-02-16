@@ -3,10 +3,10 @@ import { motion } from "framer-motion";
 
 // Single featured quote
 const quote = {
-  line1: "It's the",
-  line2: "pilot",
-  line3: "not the",
-  line4: "plane."
+  part1: "It's the",
+  part2: "pilot",
+  part3: "not the",
+  part4: "plane."
 };
 
 // Typewriter effect component
@@ -62,27 +62,31 @@ export const MotivationalQuote = () => {
         className="relative"
       >
         {/* Quote text */}
-        <div className="relative z-10 font-bold leading-[1.05] tracking-tight">
-          
-          {/* Line 1 */}
-          <span className="block text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-foreground drop-shadow-[0_0_8px_rgba(255,183,3,0.15)]">
-            {quote.line1}
-          </span>
+        <div className="relative z-10 font-bold tracking-tight leading-[1.05]">
 
-          {/* Line 2 (bigger, equal visual weight to line1 width) */}
-          <span className="block text-6xl sm:text-7xl md:text-8xl lg:text-9xl text-foreground drop-shadow-[0_0_8px_rgba(255,183,3,0.15)]">
-            {quote.line2}
-          </span>
+          {/* Line 1 */}
+          <div className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-foreground">
+            {quote.part1}
+          </div>
+
+          {/* Line 2 → bigger but width-locked to line 1 */}
+          <div className="w-fit max-w-full text-6xl sm:text-7xl md:text-8xl lg:text-9xl text-foreground">
+            {quote.part2}
+          </div>
 
           {/* Line 3 */}
-          <span className="block text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-foreground drop-shadow-[0_0_8px_rgba(255,183,3,0.15)]">
-            {quote.line3}
-          </span>
+          <div className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-foreground">
+            {quote.part3}
+          </div>
 
-          {/* Line 4 with typewriter */}
-          <span className="block text-6xl sm:text-7xl md:text-8xl lg:text-9xl text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent [-webkit-text-stroke:1px_#FFB703] [text-shadow:0_0_8px_rgba(255,183,3,0.3)]">
-            <TypewriterText text={quote.line4} onComplete={() => setIsTyping(false)} />
-          </span>
+          {/* Line 4 → bigger but aligned with line 3 */}
+          <div className="w-fit max-w-full text-6xl sm:text-7xl md:text-8xl lg:text-9xl text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent [-webkit-text-stroke:1px_#FFB703] [text-shadow:0_0_8px_rgba(255,183,3,0.3)]">
+            <TypewriterText
+              text={quote.part4}
+              onComplete={() => setIsTyping(false)}
+            />
+          </div>
+
         </div>
       </motion.div>
     </motion.div>
