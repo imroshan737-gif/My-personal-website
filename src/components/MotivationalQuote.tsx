@@ -37,6 +37,7 @@ const TypewriterText = ({
       <span className="animate-pulse text-primary">|</span>
     </span>;
 };
+
 export const MotivationalQuote = () => {
   const [, setIsTyping] = useState(true);
   return <motion.div initial={{
@@ -47,7 +48,7 @@ export const MotivationalQuote = () => {
     y: 0
   }} transition={{
     duration: 1,
-    delay: 0.2
+    delay: 0.3
   }} className="mb-8">
       <motion.div initial={{
       opacity: 0,
@@ -56,14 +57,14 @@ export const MotivationalQuote = () => {
       opacity: 1,
       scale: 1
     }} transition={{
-      duration: 0.6
+      duration: 0.7
     }} className="relative">
         {/* Large decorative opening quote */}
-        <span className="absolute -top-8 -left-4 sm:-top-12 sm:-left-8 text-8xl sm:text-[10rem] md:text-[12rem] text-primary/20 font-serif select-none leading-none z-0">
+        <span className="absolute -top-8 -left-4 sm:-top-12 sm:-left-8 text-7xl sm:text-[8rem] md:text-[10rem] text-primary/20 font-serif select-none leading-none z-0">
       </span>
         
-        {/* Quote text - HUGE like reference */}
-        <div className="relative z-10 text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold leading-[1.1] tracking-tight">
+        {/* Quote text - slightly reduced ONLY */}
+        <div className="relative z-10 text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[1.1] tracking-tight">
           <span className="block text-foreground drop-shadow-[0_0_8px_rgba(255,183,3,0.15)]">
             {quote.part1}
           </span>
