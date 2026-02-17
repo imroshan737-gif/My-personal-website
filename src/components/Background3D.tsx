@@ -6,11 +6,11 @@ import { EffectComposer, Bloom } from "@react-three/postprocessing";
 // Circle particles with varying sizes - positioned to not overlap content
 const CircleParticles = ({ count = 150 }) => {
   const points = useRef<THREE.Points>(null);
-  
+
   const [positions, colors] = useMemo(() => {
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
-    
+
     for (let i = 0; i < count; i++) {
       const angle = Math.random() * Math.PI * 2;
       const radius = 15 + Math.random() * 35;
@@ -25,7 +25,7 @@ const CircleParticles = ({ count = 150 }) => {
       colors[i * 3 + 1] = 0.72 + t * 0.1;
       colors[i * 3 + 2] = 0.01 + t * 0.39;
     }
-    
+
     return [positions, colors];
   }, [count]);
 
@@ -50,7 +50,7 @@ const CircleParticles = ({ count = 150 }) => {
 // Floating large circle orbs in the far background
 const FloatingOrbs = ({ count = 12 }) => {
   const groupRef = useRef<THREE.Group>(null);
-  
+
   const orbs = useMemo(() => {
     return Array.from({ length: count }, () => ({
       position: [
@@ -68,12 +68,8 @@ const FloatingOrbs = ({ count = 12 }) => {
     if (groupRef.current) {
       groupRef.current.children.forEach((child, i) => {
         const orb = orbs[i];
-        child.position.y =
-          orb.position[1] +
-          Math.sin(state.clock.elapsedTime * orb.speed * 0.15 + orb.offset) * 1.2;
-        child.position.x =
-          orb.position[0] +
-          Math.cos(state.clock.elapsedTime * orb.speed * 0.08 + orb.offset) * 0.6;
+        child.position.y = orb.position[1] + Math.sin(state.clock.elapsedTime * orb.speed * 0.15 + orb.offset) * 1.2;
+        child.position.x = orb.position[0] + Math.cos(state.clock.elapsedTime * orb.speed * 0.08 + orb.offset) * 0.6;
       });
     }
   });
@@ -83,13 +79,7 @@ const FloatingOrbs = ({ count = 12 }) => {
       {orbs.map((orb, i) => (
         <mesh key={i} position={orb.position} scale={orb.scale}>
           <sphereGeometry args={[1, 32, 32]} />
-          <meshStandardMaterial
-            color="#FFB703"
-            transparent
-            opacity={0.1}
-            emissive="#FFD166"
-            emissiveIntensity={0.2}
-          />
+          <meshStandardMaterial color="#FFB703" transparent opacity={0.1} emissive="#FFD166" emissiveIntensity={0.2} />
         </mesh>
       ))}
     </group>
@@ -109,7 +99,7 @@ const FighterJetSilhouette = () => {
 // Soft diagonal light streaks
 const LightStreaks = () => {
   const groupRef = useRef<THREE.Group>(null);
-  
+
   useFrame((state) => {
     if (groupRef.current) {
       groupRef.current.rotation.z = state.clock.elapsedTime * 0.002;
