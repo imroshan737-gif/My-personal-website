@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Target, Lightbulb, Code, Heart } from "lucide-react";
 
 const skills = ["Event Marketing", "Vibe Coding", "Interpersonal Skills", "Adaptability", "Time Management", "Event Planning", "Teamwork", "Problem Solving", "Python", "Generative AI"];
-const interests = ["Artificial Intelligence", "MERN Stack", "Open Source", "Competitive Programming", "Cloud Computing", "Blockchain", "Web3"];
+const interests = ["Artificial Intelligence", "MERN Stack", "Open Source", "DevOps", "Cloud Computing", "Blockchain", "Web3"];
 
 export const AboutSection = () => {
   return (
