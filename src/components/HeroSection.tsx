@@ -21,10 +21,10 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
     <section className="relative min-h-[calc(100vh-5rem)] flex items-center justify-center overflow-hidden py-8 sm:py-12">
       {/* Main content - Two column layout */}
       <div className="relative z-10 section-container">
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
           
-          {/* Left side - Quote and content */}
-          <div className="text-left order-2 lg:order-1">
+          {/* Left side - Quote and content, vertically centered to match collage */}
+          <div className="text-left order-2 lg:order-1 flex flex-col justify-center">
             {/* Motivational Quote */}
             <MotivationalQuote />
 

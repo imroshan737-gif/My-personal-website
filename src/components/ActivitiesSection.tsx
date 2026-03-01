@@ -183,9 +183,9 @@ const ImageGalleryModal = ({
     >
       <button
         onClick={onClose}
-        className="absolute top-6 right-6 z-50 p-2.5 rounded-full bg-red-600 hover:bg-red-500 transition-colors shadow-lg"
+        className="absolute top-12 right-6 z-50 p-3 rounded-full bg-red-600 hover:bg-red-500 transition-colors shadow-lg shadow-red-600/30 ring-2 ring-red-400/30"
       >
-        <X className="w-6 h-6 text-white" />
+        <X className="w-7 h-7 text-white" />
       </button>
 
       {images.length > 1 && (
