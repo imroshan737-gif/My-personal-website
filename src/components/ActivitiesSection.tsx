@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Flag, Lightbulb, Zap, Plane, X, ChevronLeft, ChevronRight, Brain, Shield } from "lucide-react";
+import { Flag, Lightbulb, Zap, Plane, X, ChevronLeft, ChevronRight, Brain, Shield, Megaphone, Mountain, HeartPulse } from "lucide-react";
 import { LucideIcon } from "lucide-react";
 
 import paradeCover from "@/assets/activities/parade-cover.jpeg";
@@ -29,6 +29,18 @@ import nccday22 from "@/assets/activities/nccday-22.png";
 import nccdayCover from "@/assets/activities/nccday-cover.png";
 import nccday24 from "@/assets/activities/nccday-24.png";
 
+import anveshana1 from "@/assets/activities/anveshana-1.jpeg";
+import anveshana2 from "@/assets/activities/anveshana-2.jpeg";
+import anveshana3 from "@/assets/activities/anveshana-3.jpeg";
+import anveshana4 from "@/assets/activities/anveshana-4.jpeg";
+
+import trek1 from "@/assets/activities/trek-1.jpeg";
+import trek2 from "@/assets/activities/trek-2.jpeg";
+import trekCover from "@/assets/activities/trek-cover.jpeg";
+
+import polio1 from "@/assets/activities/polio-1.jpeg";
+import polioCover from "@/assets/activities/polio-cover.jpeg";
+
 interface Activity {
   id: string;
   title: string;
@@ -41,6 +53,16 @@ interface Activity {
 }
 
 const activities: Activity[] = [
+  {
+    id: "anveshana",
+    title: "ANVESHANA 3.0 Event Marketing",
+    description: "Led the marketing campaign for ANVESHANA 3.0 — a national-level prototype competition. Visited multiple colleges across the region to promote the event and build participation.",
+    category: "innovation",
+    date_text: "2025",
+    icon: Megaphone,
+    coverImage: anveshana1,
+    galleryImages: [anveshana1, anveshana2, anveshana3, anveshana4],
+  },
   {
     id: "1",
     title: "Republic Day Parade 2026",
@@ -101,6 +123,26 @@ const activities: Activity[] = [
     coverImage: nccdayCover,
     galleryImages: [nccday22, nccdayCover, nccday24],
   },
+  {
+    id: "trek",
+    title: "Kaiwara Trek",
+    description: "Went on an adventurous trek to Kaiwara with NCC seniors — bonding through nature, building camaraderie, and pushing physical limits together.",
+    category: "ncc",
+    date_text: "2025",
+    icon: Mountain,
+    coverImage: trekCover,
+    galleryImages: [trekCover, trek1, trek2],
+  },
+  {
+    id: "polio",
+    title: "National Pulse Polio Drive 2025",
+    description: "Participated in the National Pulse Polio Drive as an NCC cadet, contributing to the nationwide immunization campaign to eradicate polio from India.",
+    category: "ncc",
+    date_text: "2025",
+    icon: HeartPulse,
+    coverImage: polioCover,
+    galleryImages: [polioCover, polio1],
+  },
 ];
 
 const categoryColors: Record<string, string> = {
@@ -139,7 +181,6 @@ const ImageGalleryModal = ({
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4"
       onClick={onClose}
     >
-      {/* Close button - red */}
       <button
         onClick={onClose}
         className="absolute top-6 right-6 z-50 p-2.5 rounded-full bg-red-600 hover:bg-red-500 transition-colors shadow-lg"
@@ -147,7 +188,6 @@ const ImageGalleryModal = ({
         <X className="w-6 h-6 text-white" />
       </button>
 
-      {/* Left arrow - outside image */}
       {images.length > 1 && (
         <button
           onClick={goPrev}
@@ -157,7 +197,6 @@ const ImageGalleryModal = ({
         </button>
       )}
 
-      {/* Image container */}
       <div
         className="relative max-w-3xl w-full flex items-center justify-center"
         onClick={(e) => e.stopPropagation()}
@@ -173,7 +212,6 @@ const ImageGalleryModal = ({
         />
       </div>
 
-      {/* Right arrow - outside image */}
       {images.length > 1 && (
         <button
           onClick={goNext}
@@ -183,7 +221,6 @@ const ImageGalleryModal = ({
         </button>
       )}
 
-      {/* Dots */}
       {images.length > 1 && (
         <div className="absolute bottom-6 flex gap-2">
           {images.map((_, idx) => (
@@ -221,7 +258,7 @@ const ActivityCard = ({ activity, index }: { activity: Activity; index: number }
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: index * 0.15 }}
+        transition={{ duration: 0.6, delay: index * 0.1 }}
         className={`glass rounded-2xl overflow-hidden hover-lift border ${colorClass.split(" ")[2]} ${
           hasGallery ? "cursor-pointer" : ""
         }`}
@@ -286,12 +323,12 @@ export const ActivitiesSection = () => {
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
             Achievements & <span className="gradient-text">Activities</span>
           </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+          <p className="text-foreground/70 text-lg max-w-2xl mx-auto">
             Highlights from my journey — NCC, innovation, workshops, and more
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {activities.map((activity, index) => (
             <ActivityCard key={activity.id} activity={activity} index={index} />
           ))}

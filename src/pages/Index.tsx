@@ -53,7 +53,7 @@ const Index = () => {
       </div>
 
       <Navigation activeSection={activeSection} onNavigate={setActiveSection} />
-      <main className="relative z-10">
+      <main className="relative z-10 pt-20">
         {renderSection()}
       </main>
       {activeSection !== "home" && <Footer onNavigate={setActiveSection} />}

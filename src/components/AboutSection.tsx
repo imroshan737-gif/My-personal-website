@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Target, Lightbulb, Code, Heart } from "lucide-react";
+import heroCollage from "@/assets/hero-collage.png";
 
 const skills = ["Event Marketing", "Vibe Coding", "Interpersonal Skills", "Adaptability", "Time Management", "Event Planning", "Teamwork", "Problem Solving", "Python", "Generative AI"];
 const interests = ["Artificial Intelligence", "MERN Stack", "Open Source", "DevOps", "Cloud Computing", "Blockchain", "Web3"];
@@ -7,14 +8,11 @@ const interests = ["Artificial Intelligence", "MERN Stack", "Open Source", "DevO
 export const AboutSection = () => {
   return (
     <section className="min-h-screen py-20 relative overflow-hidden">
-
-      {/* Subtle background replacement for 3D jet (safe for all environments) */}
       <div className="absolute inset-0 -z-10 pointer-events-none">
         <div className="w-full h-full bg-[radial-gradient(circle_at_70%_30%,rgba(255,183,3,0.08),transparent_40%),radial-gradient(circle_at_30%_70%,rgba(59,130,246,0.06),transparent_40%)]" />
       </div>
 
       <div className="section-container relative z-10">
-        {/* Section header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -24,15 +22,13 @@ export const AboutSection = () => {
           <h2 className="text-5xl md:text-6xl font-extrabold mb-6 tracking-tight">
             About <span className="gradient-text">Me</span>
           </h2>
-          <p className="text-muted-foreground text-xl max-w-2xl mx-auto leading-relaxed">
+          <p className="text-foreground/80 text-xl max-w-2xl mx-auto leading-relaxed">
             A dedicated and ambitious individual pursuing excellence in software engineering
           </p>
         </motion.div>
 
-        {/* Main layout */}
         <div className="relative">
           <div className="grid lg:grid-cols-2 gap-8">
-
             {/* Left column */}
             <motion.div
               initial={{ opacity: 0, x: -50 }}
@@ -40,8 +36,6 @@ export const AboutSection = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="space-y-6"
             >
-
-              {/* Introduction */}
               <div className="glass rounded-2xl p-6">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="p-2 rounded-lg bg-primary/10">
@@ -49,12 +43,11 @@ export const AboutSection = () => {
                   </div>
                   <h3 className="text-xl font-semibold">Introduction</h3>
                 </div>
-                <p className="text-muted-foreground text-sm leading-relaxed">
+                <p className="text-foreground/80 text-sm leading-relaxed">
                   I am a Computer Science Engineering student at BMS Institute of Technology and Management with a strong interest in learning through real-world exposure. My journey is shaped by active involvement in the Institution's Innovation Council and the National Cadet Corps.
                 </p>
               </div>
 
-              {/* Skills (UNCHANGED as requested) */}
               <div className="glass rounded-2xl p-6">
                 <h3 className="text-lg font-semibold mb-3">Skills & Expertise</h3>
                 <div className="flex flex-wrap gap-2">
@@ -72,7 +65,6 @@ export const AboutSection = () => {
                 </div>
               </div>
 
-              {/* Career Goals */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -85,7 +77,7 @@ export const AboutSection = () => {
                   </div>
                   <h3 className="text-xl font-semibold">Career Goals</h3>
                 </div>
-                <p className="text-muted-foreground text-sm leading-relaxed">
+                <p className="text-foreground/80 text-sm leading-relaxed">
                   To steadily grow as a committed engineering student, excel in NCC, and prepare with discipline and purpose for a meaningful future in the Indian Air Force and service to society.
                 </p>
               </motion.div>
@@ -98,8 +90,6 @@ export const AboutSection = () => {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="space-y-6"
             >
-
-              {/* Philosophy */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -112,12 +102,11 @@ export const AboutSection = () => {
                   </div>
                   <h3 className="text-xl font-semibold">Philosophy</h3>
                 </div>
-                <p className="text-muted-foreground text-sm leading-relaxed">
+                <p className="text-foreground/80 text-sm leading-relaxed">
                   Excellence through discipline, growth through learning, and impact through purposeful action.
                 </p>
               </motion.div>
 
-              {/* Interests */}
               <div className="glass rounded-2xl p-6">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="p-2 rounded-lg bg-accent/10">
@@ -132,7 +121,7 @@ export const AboutSection = () => {
                       initial={{ opacity: 0, scale: 0.8 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.3, delay: 0.6 + index * 0.05 }}
-                      className="px-3 py-1.5 rounded-full bg-secondary text-secondary-foreground text-xs font-medium border border-border hover:bg-secondary/80 transition-colors cursor-default"
+                      className="px-3 py-1.5 rounded-full bg-secondary text-foreground/90 text-xs font-medium border border-border hover:bg-secondary/80 transition-colors cursor-default"
                     >
                       {interest}
                     </motion.span>
@@ -140,7 +129,6 @@ export const AboutSection = () => {
                 </div>
               </div>
 
-              {/* Quote + Emotional Closing */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -149,19 +137,32 @@ export const AboutSection = () => {
               >
                 <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-[60px]" />
                 <div className="relative z-10">
-                  <blockquote className="text-lg italic text-muted-foreground mb-4">
+                  <blockquote className="text-lg italic text-foreground/80 mb-4">
                     "It's the pilot, not the plane."
                   </blockquote>
                   <p className="text-sm text-primary font-medium mb-4">— My guiding principle</p>
-
-                  {/* Emotional closing line */}
-                  <p className="text-sm text-muted-foreground leading-relaxed">
+                  <p className="text-sm text-foreground/70 leading-relaxed">
                     I am still at the beginning of my journey, learning, building, and growing every day — with the dream of one day serving something greater than myself.
                   </p>
                 </div>
               </motion.div>
             </motion.div>
           </div>
+
+          {/* Collage at the bottom, full width centered */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.9 }}
+            className="mt-12 flex justify-center"
+          >
+            <img
+              src={heroCollage}
+              alt="Roshan Gowda - Journey Collage"
+              className="w-full max-w-2xl rounded-2xl mix-blend-lighten"
+              style={{ filter: "drop-shadow(0 0 30px rgba(255, 183, 3, 0.15))" }}
+            />
+          </motion.div>
         </div>
       </div>
     </section>

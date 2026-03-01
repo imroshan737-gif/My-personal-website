@@ -1,8 +1,5 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer";
-import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass";
-import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass";
 
 const GoldenBackground: React.FC = () => {
   const mountRef = useRef<HTMLDivElement | null>(null);
@@ -10,14 +7,10 @@ const GoldenBackground: React.FC = () => {
   useEffect(() => {
     if (!mountRef.current) return;
 
-    /** ---------------- Scene ---------------- */
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x050505);
-
-    /** Fog depth (visible now) */
     scene.fog = new THREE.Fog(0x050505, 15, 55);
 
-    /** ---------------- Camera ---------------- */
     const camera = new THREE.PerspectiveCamera(
       60,
       window.innerWidth / window.innerHeight,
@@ -26,13 +19,11 @@ const GoldenBackground: React.FC = () => {
     );
     camera.position.z = 22;
 
-    /** ---------------- Renderer ---------------- */
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     mountRef.current.appendChild(renderer.domElement);
 
-    /** ---------------- Lighting ---------------- */
     const ambientLight = new THREE.AmbientLight(0xffd27d, 0.7);
     scene.add(ambientLight);
 
@@ -40,7 +31,6 @@ const GoldenBackground: React.FC = () => {
     pointLight.position.set(12, 12, 12);
     scene.add(pointLight);
 
-    /** ---------------- Premium Gold Material ---------------- */
     const goldMaterial = new THREE.MeshStandardMaterial({
       color: 0xffc56f,
       metalness: 1,
@@ -49,7 +39,6 @@ const GoldenBackground: React.FC = () => {
       emissiveIntensity: 0.6,
     });
 
-    /** ---------------- Fighter-Jet HUD ring (subtle) ---------------- */
     const hudGeometry = new THREE.RingGeometry(7, 7.15, 128);
     const hudMaterial = new THREE.MeshBasicMaterial({
       color: 0xffc56f,
@@ -62,7 +51,6 @@ const GoldenBackground: React.FC = () => {
     hudRing.rotation.x = Math.PI / 2;
     scene.add(hudRing);
 
-    /** ---------------- Floating Rings (reduced but premium) ---------------- */
     const rings: THREE.Mesh[] = [];
 
     for (let i = 0; i < 14; i++) {
@@ -88,19 +76,6 @@ const GoldenBackground: React.FC = () => {
       rings.push(ring);
     }
 
-    /** ---------------- Post-processing Bloom ---------------- */
-    const composer = new EffectComposer(renderer);
-    composer.addPass(new RenderPass(scene, camera));
-
-    const bloomPass = new UnrealBloomPass(
-      new THREE.Vector2(window.innerWidth, window.innerHeight),
-      1.2, // stronger so you SEE it
-      0.6,
-      0.2
-    );
-    composer.addPass(bloomPass);
-
-    /** ---------------- Cinematic Camera Drift ---------------- */
     let frameId: number;
 
     const animate = () => {
@@ -118,24 +93,20 @@ const GoldenBackground: React.FC = () => {
 
       hudRing.rotation.z += 0.0007;
 
-      composer.render();
+      renderer.render(scene, camera);
       frameId = requestAnimationFrame(animate);
     };
 
     animate();
 
-    /** ---------------- Resize ---------------- */
     const handleResize = () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
-
       renderer.setSize(window.innerWidth, window.innerHeight);
-      composer.setSize(window.innerWidth, window.innerHeight);
     };
 
     window.addEventListener("resize", handleResize);
 
-    /** ---------------- Cleanup ---------------- */
     return () => {
       cancelAnimationFrame(frameId);
       window.removeEventListener("resize", handleResize);
@@ -151,7 +122,6 @@ const GoldenBackground: React.FC = () => {
 
       hudGeometry.dispose();
       hudMaterial.dispose();
-
       renderer.dispose();
       mountRef.current?.removeChild(renderer.domElement);
     };

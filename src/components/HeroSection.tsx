@@ -18,7 +18,7 @@ const stats = [
 
 export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden py-12 sm:py-20">
+    <section className="relative min-h-[calc(100vh-5rem)] flex items-center justify-center overflow-hidden py-8 sm:py-12">
       {/* Main content - Two column layout */}
       <div className="relative z-10 section-container">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
