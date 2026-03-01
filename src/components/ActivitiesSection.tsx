@@ -58,7 +58,7 @@ const activities: Activity[] = [
     title: "ANVESHANA 3.0 Event Marketing",
     description: "Led the marketing campaign for ANVESHANA 3.0 — a national-level prototype competition. Visited multiple colleges across the region to promote the event and build participation.",
     category: "innovation",
-    date_text: "2025",
+    date_text: "2026",
     icon: Megaphone,
     coverImage: anveshana1,
     galleryImages: [anveshana1, anveshana2, anveshana3, anveshana4],
