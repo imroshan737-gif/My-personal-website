@@ -2,7 +2,7 @@ import { useRef, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
-// Circle particles with varying sizes - positioned to not overlap content
+// Circle particles with varying sizes
 const CircleParticles = ({ count = 150 }) => {
   const points = useRef<THREE.Points>(null);
   
@@ -12,25 +12,19 @@ const CircleParticles = ({ count = 150 }) => {
     const sizes = new Float32Array(count);
     
     for (let i = 0; i < count; i++) {
-      // Position particles around the edges, avoiding center content area
       const angle = Math.random() * Math.PI * 2;
-      const radius = 15 + Math.random() * 35; // Keep away from center
-      
-      // Some particles in far depth, some closer but still on edges
+      const radius = 15 + Math.random() * 35;
       const depth = (Math.random() - 0.5) * 60;
       
-      // Create a donut-like distribution to avoid center
       positions[i * 3] = Math.cos(angle) * radius + (Math.random() - 0.5) * 20;
       positions[i * 3 + 1] = Math.sin(angle) * radius * 0.6 + (Math.random() - 0.5) * 15;
       positions[i * 3 + 2] = depth;
       
-      // Amber to gold gradient
       const t = Math.random();
       colors[i * 3] = 1.0;
       colors[i * 3 + 1] = 0.72 + t * 0.1;
       colors[i * 3 + 2] = 0.01 + t * 0.39;
       
-      // Mix of small and large sizes - made bigger
       const isLarge = Math.random() > 0.6;
       sizes[i] = isLarge ? 0.15 + Math.random() * 0.25 : 0.04 + Math.random() * 0.08;
     }
@@ -40,7 +34,6 @@ const CircleParticles = ({ count = 150 }) => {
 
   useFrame((state) => {
     if (points.current) {
-      // Very slow smooth orbital motion
       points.current.rotation.y = state.clock.elapsedTime * 0.004;
       points.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.008) * 0.03;
     }
@@ -49,46 +42,25 @@ const CircleParticles = ({ count = 150 }) => {
   return (
     <points ref={points}>
       <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          count={count}
-          array={positions}
-          itemSize={3}
-        />
-        <bufferAttribute
-          attach="attributes-color"
-          count={count}
-          array={colors}
-          itemSize={3}
-        />
-        <bufferAttribute
-          attach="attributes-size"
-          count={count}
-          array={sizes}
-          itemSize={1}
-        />
+        <bufferAttribute attach="attributes-position" count={count} array={positions} itemSize={3} />
+        <bufferAttribute attach="attributes-color" count={count} array={colors} itemSize={3} />
+        <bufferAttribute attach="attributes-size" count={count} array={sizes} itemSize={1} />
       </bufferGeometry>
-      <pointsMaterial
-        size={0.12}
-        vertexColors
-        transparent
-        opacity={0.7}
-        sizeAttenuation
-      />
+      <pointsMaterial size={0.12} vertexColors transparent opacity={0.7} sizeAttenuation />
     </points>
   );
 };
 
-// Floating large circle orbs in the far background
+// Floating large circle orbs
 const FloatingOrbs = ({ count = 20 }) => {
   const groupRef = useRef<THREE.Group>(null);
   
   const orbs = useMemo(() => {
-    return Array.from({ length: count }, (_, i) => ({
+    return Array.from({ length: count }, () => ({
       position: [
         (Math.random() - 0.5) * 80,
         (Math.random() - 0.5) * 50,
-        -30 - Math.random() * 40, // Always behind content
+        -30 - Math.random() * 40,
       ] as [number, number, number],
       scale: 0.3 + Math.random() * 1.2,
       speed: 0.5 + Math.random() * 0.5,
@@ -100,7 +72,6 @@ const FloatingOrbs = ({ count = 20 }) => {
     if (groupRef.current) {
       groupRef.current.children.forEach((child, i) => {
         const orb = orbs[i];
-        // Very slow floating motion
         child.position.y = orb.position[1] + Math.sin(state.clock.elapsedTime * orb.speed * 0.15 + orb.offset) * 1.2;
         child.position.x = orb.position[0] + Math.cos(state.clock.elapsedTime * orb.speed * 0.08 + orb.offset) * 0.6;
       });
@@ -112,20 +83,14 @@ const FloatingOrbs = ({ count = 20 }) => {
       {orbs.map((orb, i) => (
         <mesh key={i} position={orb.position} scale={orb.scale}>
           <sphereGeometry args={[1, 32, 32]} />
-          <meshStandardMaterial
-            color="#FFB703"
-            transparent
-            opacity={0.08 + Math.random() * 0.05}
-            emissive="#FFD166"
-            emissiveIntensity={0.1}
-          />
+          <meshStandardMaterial color="#FFB703" transparent opacity={0.08 + Math.random() * 0.05} emissive="#FFD166" emissiveIntensity={0.1} />
         </mesh>
       ))}
     </group>
   );
 };
 
-// Small decorative circles moving slowly
+// Small decorative circles
 const SmallCircles = ({ count = 80 }) => {
   const groupRef = useRef<THREE.Group>(null);
   
@@ -144,11 +109,9 @@ const SmallCircles = ({ count = 80 }) => {
 
   useFrame((state) => {
     if (groupRef.current) {
-      // Very slow rotation
       groupRef.current.rotation.y = state.clock.elapsedTime * 0.0015;
       groupRef.current.children.forEach((child, i) => {
         const circle = circles[i];
-        // Very slow vertical drift
         child.position.y = circle.position[1] + Math.sin(state.clock.elapsedTime * circle.speed * 0.12 + circle.offset) * 1.5;
       });
     }
@@ -159,12 +122,7 @@ const SmallCircles = ({ count = 80 }) => {
       {circles.map((circle, i) => (
         <mesh key={i} position={circle.position} scale={circle.scale}>
           <circleGeometry args={[1, 32]} />
-          <meshBasicMaterial
-            color={i % 2 === 0 ? "#FFB703" : "#FFD166"}
-            transparent
-            opacity={0.15 + Math.random() * 0.1}
-            side={THREE.DoubleSide}
-          />
+          <meshBasicMaterial color={i % 2 === 0 ? "#FFB703" : "#FFD166"} transparent opacity={0.15 + Math.random() * 0.1} side={THREE.DoubleSide} />
         </mesh>
       ))}
     </group>
@@ -177,7 +135,6 @@ const LightStreaks = () => {
   
   useFrame((state) => {
     if (groupRef.current) {
-      // Very slow streak rotation
       groupRef.current.rotation.z = state.clock.elapsedTime * 0.002;
     }
   });
@@ -200,25 +157,87 @@ const LightStreaks = () => {
   );
 };
 
+// Subtle fighter jet silhouettes in background
+const FighterJets = () => {
+  const groupRef = useRef<THREE.Group>(null);
+
+  // Create simple jet shape using merged triangles
+  const jetShape = useMemo(() => {
+    const shape = new THREE.Shape();
+    // Fuselage
+    shape.moveTo(0, 0);
+    shape.lineTo(0.8, 0.15);
+    shape.lineTo(2.5, 0.05);
+    shape.lineTo(3, 0);
+    shape.lineTo(2.5, -0.05);
+    shape.lineTo(0.8, -0.15);
+    shape.closePath();
+    return shape;
+  }, []);
+
+  const wingShape = useMemo(() => {
+    const shape = new THREE.Shape();
+    shape.moveTo(0.8, 0);
+    shape.lineTo(1.6, 0.9);
+    shape.lineTo(2.0, 0.7);
+    shape.lineTo(1.3, 0);
+    shape.lineTo(2.0, -0.7);
+    shape.lineTo(1.6, -0.9);
+    shape.closePath();
+    return shape;
+  }, []);
+
+  const jets = useMemo(() => {
+    return [
+      { pos: [-25, 12, -50] as [number, number, number], rot: 0.15, scale: 2.5, speed: 0.08 },
+      { pos: [-22, 10, -48] as [number, number, number], rot: 0.15, scale: 2.2, speed: 0.08 },
+      { pos: [30, -8, -55] as [number, number, number], rot: -0.2, scale: 3, speed: 0.06 },
+      { pos: [33, -10, -53] as [number, number, number], rot: -0.2, scale: 2.7, speed: 0.06 },
+    ];
+  }, []);
+
+  useFrame((state) => {
+    if (groupRef.current) {
+      const t = state.clock.elapsedTime;
+      groupRef.current.children.forEach((jetGroup, i) => {
+        const jet = jets[i];
+        // Slow sweeping motion
+        jetGroup.position.x = jet.pos[0] + Math.sin(t * jet.speed + i * 2) * 8;
+        jetGroup.position.y = jet.pos[1] + Math.cos(t * jet.speed * 0.7 + i) * 3;
+      });
+    }
+  });
+
+  return (
+    <group ref={groupRef}>
+      {jets.map((jet, i) => (
+        <group key={i} position={jet.pos} rotation={[0, 0, jet.rot]} scale={jet.scale}>
+          <mesh>
+            <shapeGeometry args={[jetShape]} />
+            <meshBasicMaterial color="#FFB703" transparent opacity={0.03} side={THREE.DoubleSide} />
+          </mesh>
+          <mesh>
+            <shapeGeometry args={[wingShape]} />
+            <meshBasicMaterial color="#FFD166" transparent opacity={0.025} side={THREE.DoubleSide} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
+};
+
 const Scene = () => {
   return (
     <>
-      {/* Warm ambient lighting */}
       <ambientLight intensity={0.1} />
       <pointLight position={[20, 20, 20]} intensity={0.2} color="#FFB703" />
       <pointLight position={[-20, -20, -20]} intensity={0.15} color="#FFD166" />
       
-      {/* Circle particles - main visual element */}
       <CircleParticles count={150} />
-      
-      {/* Large floating orbs in background */}
       <FloatingOrbs count={15} />
-      
-      {/* Small decorative circles */}
       <SmallCircles count={60} />
-      
-      {/* Subtle light streaks */}
       <LightStreaks />
+      <FighterJets />
     </>
   );
 };
