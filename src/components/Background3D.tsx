@@ -189,10 +189,10 @@ const FighterJets = () => {
 
   const jets = useMemo(() => {
     return [
-      { pos: [-25, 12, -50] as [number, number, number], rot: 0.15, scale: 2.5, speed: 0.08 },
-      { pos: [-22, 10, -48] as [number, number, number], rot: 0.15, scale: 2.2, speed: 0.08 },
-      { pos: [30, -8, -55] as [number, number, number], rot: -0.2, scale: 3, speed: 0.06 },
-      { pos: [33, -10, -53] as [number, number, number], rot: -0.2, scale: 2.7, speed: 0.06 },
+      { pos: [-15, 8, -25] as [number, number, number], rot: 0.2, scale: 4, speed: 0.06 },
+      { pos: [-12, 6, -23] as [number, number, number], rot: 0.2, scale: 3.5, speed: 0.06 },
+      { pos: [18, -5, -28] as [number, number, number], rot: -0.25, scale: 4.5, speed: 0.05 },
+      { pos: [21, -7, -26] as [number, number, number], rot: -0.25, scale: 4, speed: 0.05 },
     ];
   }, []);
 
@@ -201,9 +201,8 @@ const FighterJets = () => {
       const t = state.clock.elapsedTime;
       groupRef.current.children.forEach((jetGroup, i) => {
         const jet = jets[i];
-        // Slow sweeping motion
-        jetGroup.position.x = jet.pos[0] + Math.sin(t * jet.speed + i * 2) * 8;
-        jetGroup.position.y = jet.pos[1] + Math.cos(t * jet.speed * 0.7 + i) * 3;
+        jetGroup.position.x = jet.pos[0] + Math.sin(t * jet.speed + i * 2) * 10;
+        jetGroup.position.y = jet.pos[1] + Math.cos(t * jet.speed * 0.7 + i) * 4;
       });
     }
   });
@@ -214,11 +213,16 @@ const FighterJets = () => {
         <group key={i} position={jet.pos} rotation={[0, 0, jet.rot]} scale={jet.scale}>
           <mesh>
             <shapeGeometry args={[jetShape]} />
-            <meshBasicMaterial color="#FFB703" transparent opacity={0.03} side={THREE.DoubleSide} />
+            <meshBasicMaterial color="#8899AA" transparent opacity={0.12} side={THREE.DoubleSide} />
           </mesh>
           <mesh>
             <shapeGeometry args={[wingShape]} />
-            <meshBasicMaterial color="#FFD166" transparent opacity={0.025} side={THREE.DoubleSide} />
+            <meshBasicMaterial color="#99AABB" transparent opacity={0.10} side={THREE.DoubleSide} />
+          </mesh>
+          {/* Exhaust trail */}
+          <mesh position={[-0.5, 0, 0]}>
+            <planeGeometry args={[1.5, 0.03]} />
+            <meshBasicMaterial color="#FFB703" transparent opacity={0.06} />
           </mesh>
         </group>
       ))}
