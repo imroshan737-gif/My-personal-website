@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Flag, Lightbulb, Zap, Plane, X, ChevronLeft, ChevronRight, Brain, Shield, Megaphone, Mountain, HeartPulse } from "lucide-react";
+import { Flag, Lightbulb, Zap, Plane, X, ChevronLeft, ChevronRight, Brain, Shield, Megaphone, Mountain, HeartPulse, Flame, Shirt, TreePine } from "lucide-react";
 import { LucideIcon } from "lucide-react";
 
 import paradeCover from "@/assets/activities/parade-cover.jpeg";
@@ -40,6 +40,18 @@ import trekCover from "@/assets/activities/trek-cover.jpeg";
 
 import polio1 from "@/assets/activities/polio-1.jpeg";
 import polioCover from "@/assets/activities/polio-cover.jpeg";
+
+import candleMarchCover from "@/assets/activities/candle-march-cover.jpeg";
+import candleMarch2 from "@/assets/activities/candle-march-2.jpeg";
+import candleMarch3 from "@/assets/activities/candle-march-3.jpeg";
+
+import winterDrive1 from "@/assets/activities/winter-drive-1.jpeg";
+import winterDrive2 from "@/assets/activities/winter-drive-2.jpeg";
+import winterDrive3 from "@/assets/activities/winter-drive-3.jpeg";
+import winterDrive4 from "@/assets/activities/winter-drive-4.jpeg";
+
+import walkLake1 from "@/assets/activities/walk-lake-1.jpeg";
+import walkLake2 from "@/assets/activities/walk-lake-2.jpeg";
 
 interface Activity {
   id: string;
@@ -143,6 +155,36 @@ const activities: Activity[] = [
     coverImage: polioCover,
     galleryImages: [polioCover, polio1],
   },
+  {
+    id: "candle-march",
+    title: "26/11 Candle Light March",
+    description: "Commemorated the martyrs of the 26/11 Mumbai attacks through a solemn candle light march, honoring the brave souls who sacrificed their lives for the nation.",
+    category: "ncc",
+    date_text: "2025",
+    icon: Flame,
+    coverImage: candleMarchCover,
+    galleryImages: [candleMarchCover, candleMarch2, candleMarch3],
+  },
+  {
+    id: "winter-drive",
+    title: "Winter Cloth Collection Drive",
+    description: "Collected winter clothes and donated them to those in need — a community service initiative conducted jointly by NCC and Rotaract Club of BMSIT.",
+    category: "ncc",
+    date_text: "2025",
+    icon: Shirt,
+    coverImage: winterDrive2,
+    galleryImages: [winterDrive1, winterDrive2, winterDrive3, winterDrive4],
+  },
+  {
+    id: "walk-lake",
+    title: "Walk for Lake",
+    description: "Walked and spread awareness about saving lakes in a drive that was also joined by our local MLA, highlighting the importance of preserving urban water bodies.",
+    category: "ncc",
+    date_text: "2025",
+    icon: TreePine,
+    coverImage: walkLake1,
+    galleryImages: [walkLake1, walkLake2],
+  },
 ];
 
 const categoryColors: Record<string, string> = {
@@ -183,9 +225,9 @@ const ImageGalleryModal = ({
     >
       <button
         onClick={onClose}
-        className="absolute top-12 right-6 z-50 p-3 rounded-full bg-red-600 hover:bg-red-500 transition-colors shadow-lg shadow-red-600/30 ring-2 ring-red-400/30"
+        className="absolute top-16 right-6 z-50 p-2 rounded-full bg-red-600 hover:bg-red-500 transition-colors shadow-lg shadow-red-600/30 ring-2 ring-red-400/30"
       >
-        <X className="w-7 h-7 text-white" />
+        <X className="w-5 h-5 text-white" />
       </button>
 
       {images.length > 1 && (
