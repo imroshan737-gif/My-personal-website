@@ -69,7 +69,7 @@ export const AboutSection = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.5 }}
-                className="glass rounded-2xl p-6 hover-lift">
+                className="glass rounded-2xl p-6 hover-lift hover:shadow-[0_0_20px_rgba(255,183,3,0.15)] hover:border-primary/40 transition-all duration-500">
 
                 <div className="flex items-center gap-3 mb-3">
                   <div className="p-2 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/10">
@@ -94,7 +94,7 @@ export const AboutSection = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.5 }}
-                className="glass rounded-2xl p-6 hover-lift">
+                className="glass rounded-2xl p-6 hover-lift hover:shadow-[0_0_20px_rgba(255,183,3,0.15)] hover:border-primary/40 transition-all duration-500">
 
                 <div className="flex items-center gap-3 mb-3">
                   <div className="p-2 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/10">
@@ -133,7 +133,7 @@ export const AboutSection = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.7 }}
-                className="relative glass rounded-2xl p-6 overflow-hidden">
+                className="relative glass rounded-2xl p-6 overflow-hidden hover:shadow-[0_0_20px_rgba(255,183,3,0.15)] hover:border-primary/40 transition-all duration-500">
 
                 <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-[60px]" />
                 <div className="relative z-10">
