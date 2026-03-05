@@ -36,7 +36,7 @@ export const AboutSection = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="space-y-6">
 
-              <div className="glass rounded-2xl p-6">
+              <div className="glass rounded-2xl p-6 hover:shadow-[0_0_20px_rgba(255,183,3,0.15)] hover:border-primary/40 transition-all duration-500">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="p-2 rounded-lg bg-primary/10">
                     <Code className="w-5 h-5 text-primary" />
@@ -48,7 +48,7 @@ export const AboutSection = () => {
                 </p>
               </div>
 
-              <div className="glass rounded-2xl p-6">
+              <div className="glass rounded-2xl p-6 hover:shadow-[0_0_20px_rgba(255,183,3,0.15)] hover:border-primary/40 transition-all duration-500">
                 <h3 className="text-lg font-semibold mb-3">Skills & Expertise</h3>
                 <div className="flex flex-wrap gap-2">
                   {skills.map((skill, index) =>
@@ -107,7 +107,7 @@ export const AboutSection = () => {
                 </p>
               </motion.div>
 
-              <div className="glass rounded-2xl p-6">
+              <div className="glass rounded-2xl p-6 hover:shadow-[0_0_20px_rgba(255,183,3,0.15)] hover:border-primary/40 transition-all duration-500">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="p-2 rounded-lg bg-accent/10">
                     <Heart className="w-5 h-5 text-accent" />

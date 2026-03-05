@@ -3,7 +3,7 @@ import { Rocket, Award, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ActiveSection } from "@/pages/Index";
 import { MotivationalQuote } from "@/components/MotivationalQuote";
-import heroCollage from "@/assets/hero-collage.png";
+import heroCollage from "@/assets/hero-collage-new.png";
 
 interface HeroSectionProps {
   onNavigate: (section: ActiveSection) => void;
