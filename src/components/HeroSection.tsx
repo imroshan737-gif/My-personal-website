@@ -72,7 +72,7 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
             <img
               src={heroCollage}
               alt="Roshan Gowda - Journey Collage"
-              className="w-full max-w-md lg:max-w-lg xl:max-w-xl rounded-2xl mix-blend-lighten object-cover object-top max-h-[420px] lg:max-h-[380px]"
+              className="w-full max-w-md lg:max-w-lg xl:max-w-xl rounded-2xl mix-blend-lighten object-contain"
               style={{ filter: "drop-shadow(0 0 20px rgba(220, 183, 3, 0.15))" }}
             />
           </motion.div>
