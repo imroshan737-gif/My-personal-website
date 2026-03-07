@@ -58,10 +58,7 @@ const Scene = () => {
       <pointLight position={[20, 20, 20]} intensity={0.2} color="#FFB703" />
       <pointLight position={[-20, -20, -20]} intensity={0.15} color="#FFD166" />
       
-      <CircleParticles count={150} />
-      <FloatingOrbs count={15} />
-      <SmallCircles count={60} />
-      <LightStreaks />
+      <CircleParticles count={250} />
     </>
   );
 };
