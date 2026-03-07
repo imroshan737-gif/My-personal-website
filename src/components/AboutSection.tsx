@@ -112,7 +112,7 @@ export const AboutSection = () => {
                   <div className="p-2 rounded-lg bg-accent/10">
                     <Heart className="w-5 h-5 text-accent" />
                   </div>
-                  <h3 className="text-xl font-semibold">Interests</h3>
+                  <h3 className="text-2xl font-semibold">Interests</h3>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {interests.map((interest, index) =>
