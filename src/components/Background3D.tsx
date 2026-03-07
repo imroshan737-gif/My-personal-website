@@ -34,8 +34,8 @@ const CircleParticles = ({ count = 150 }) => {
 
   useFrame((state) => {
     if (points.current) {
-      points.current.rotation.y = state.clock.elapsedTime * 0.004;
-      points.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.008) * 0.03;
+      points.current.rotation.y = state.clock.elapsedTime * 0.012;
+      points.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.02) * 0.05;
     }
   });
 
@@ -46,7 +46,7 @@ const CircleParticles = ({ count = 150 }) => {
         <bufferAttribute attach="attributes-color" count={count} array={colors} itemSize={3} />
         <bufferAttribute attach="attributes-size" count={count} array={sizes} itemSize={1} />
       </bufferGeometry>
-      <pointsMaterial size={0.18} vertexColors transparent opacity={0.85} sizeAttenuation />
+      <pointsMaterial size={0.25} vertexColors transparent opacity={0.95} sizeAttenuation />
     </points>
   );
 };
@@ -72,8 +72,8 @@ const FloatingOrbs = ({ count = 20 }) => {
     if (groupRef.current) {
       groupRef.current.children.forEach((child, i) => {
         const orb = orbs[i];
-        child.position.y = orb.position[1] + Math.sin(state.clock.elapsedTime * orb.speed * 0.15 + orb.offset) * 1.2;
-        child.position.x = orb.position[0] + Math.cos(state.clock.elapsedTime * orb.speed * 0.08 + orb.offset) * 0.6;
+        child.position.y = orb.position[1] + Math.sin(state.clock.elapsedTime * orb.speed * 0.3 + orb.offset) * 1.5;
+        child.position.x = orb.position[0] + Math.cos(state.clock.elapsedTime * orb.speed * 0.18 + orb.offset) * 0.9;
       });
     }
   });
@@ -83,7 +83,7 @@ const FloatingOrbs = ({ count = 20 }) => {
       {orbs.map((orb, i) => (
         <mesh key={i} position={orb.position} scale={orb.scale}>
           <sphereGeometry args={[1, 32, 32]} />
-          <meshStandardMaterial color="#FFB703" transparent opacity={0.12 + Math.random() * 0.08} emissive="#FFD166" emissiveIntensity={0.2} />
+          <meshStandardMaterial color="#FFB703" transparent opacity={0.18 + Math.random() * 0.12} emissive="#FFD166" emissiveIntensity={0.5} />
         </mesh>
       ))}
     </group>
@@ -109,10 +109,10 @@ const SmallCircles = ({ count = 80 }) => {
 
   useFrame((state) => {
     if (groupRef.current) {
-      groupRef.current.rotation.y = state.clock.elapsedTime * 0.0015;
+      groupRef.current.rotation.y = state.clock.elapsedTime * 0.005;
       groupRef.current.children.forEach((child, i) => {
         const circle = circles[i];
-        child.position.y = circle.position[1] + Math.sin(state.clock.elapsedTime * circle.speed * 0.12 + circle.offset) * 1.5;
+        child.position.y = circle.position[1] + Math.sin(state.clock.elapsedTime * circle.speed * 0.25 + circle.offset) * 1.8;
       });
     }
   });
@@ -122,7 +122,7 @@ const SmallCircles = ({ count = 80 }) => {
       {circles.map((circle, i) => (
         <mesh key={i} position={circle.position} scale={circle.scale}>
           <circleGeometry args={[1, 32]} />
-          <meshBasicMaterial color={i % 2 === 0 ? "#FFB703" : "#FFD166"} transparent opacity={0.25 + Math.random() * 0.15} side={THREE.DoubleSide} />
+          <meshBasicMaterial color={i % 2 === 0 ? "#FFB703" : "#FFD166"} transparent opacity={0.35 + Math.random() * 0.2} side={THREE.DoubleSide} />
         </mesh>
       ))}
     </group>
