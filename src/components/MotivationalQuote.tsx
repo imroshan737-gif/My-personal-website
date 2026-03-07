@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 // Single featured quote
 const quote = {
   part1: "It's the",
-  part2: "pilot",
+  part2: "pilot,",
   part3: "not the",
   part4: "plane."
 };
