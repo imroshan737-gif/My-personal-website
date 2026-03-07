@@ -111,24 +111,24 @@ className="order-1 lg:order-2 flex items-start justify-center overflow-hidden"
           className="mt-12 flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground"
         >
           <button
-            onClick={() => onNavigate("projects")}
-            className="flex items-center gap-2 hover:text-primary transition-colors"
+            onClick={() => { window.scrollTo({ top: 0, behavior: "instant" }); onNavigate("projects"); }}
+            className="flex items-center gap-2 hover:text-primary transition-colors text-base text-foreground"
           >
             <Rocket className="w-4 h-4" />
             Projects
           </button>
 
           <button
-            onClick={() => onNavigate("activities")}
-            className="flex items-center gap-2 hover:text-primary transition-colors"
+            onClick={() => { window.scrollTo({ top: 0, behavior: "instant" }); onNavigate("activities"); }}
+            className="flex items-center gap-2 hover:text-primary transition-colors text-base text-foreground"
           >
             <Award className="w-4 h-4" />
             Activities
           </button>
 
           <button
-            onClick={() => onNavigate("about")}
-            className="flex items-center gap-2 hover:text-primary transition-colors"
+            onClick={() => { window.scrollTo({ top: 0, behavior: "instant" }); onNavigate("about"); }}
+            className="flex items-center gap-2 hover:text-primary transition-colors text-base text-foreground"
           >
             <BookOpen className="w-4 h-4" />
             About

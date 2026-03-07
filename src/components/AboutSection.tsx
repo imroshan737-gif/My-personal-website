@@ -137,11 +137,11 @@ export const AboutSection = () => {
 
                 <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-[60px]" />
                 <div className="relative z-10">
-                  <blockquote className="text-lg italic text-foreground/80 mb-4">
-                    "It's the pilot, not the plane."
-                  </blockquote>
-                  <p className="text-sm text-primary font-medium mb-4">— My guiding principle</p>
-                  <p className="text-sm text-foreground/70 leading-relaxed">
+                   <blockquote className="text-xl italic text-foreground/80 mb-4">
+                     "It's the pilot, not the plane."
+                   </blockquote>
+                   <p className="text-base text-primary font-medium mb-4">— My guiding principle</p>
+                   <p className="text-base text-foreground/70 leading-relaxed">
                     I am still at the beginning of my journey, learning, building, and growing every day — with the dream of one day serving something greater than myself.
                   </p>
                 </div>
