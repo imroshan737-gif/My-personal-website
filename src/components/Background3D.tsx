@@ -83,7 +83,7 @@ const FloatingOrbs = ({ count = 20 }) => {
       {orbs.map((orb, i) => (
         <mesh key={i} position={orb.position} scale={orb.scale}>
           <sphereGeometry args={[1, 32, 32]} />
-          <meshStandardMaterial color="#FFB703" transparent opacity={0.12 + Math.random() * 0.08} emissive="#FFD166" emissiveIntensity={0.2} />
+          <meshStandardMaterial color="#FFB703" transparent opacity={0.18 + Math.random() * 0.12} emissive="#FFD166" emissiveIntensity={0.5} />
         </mesh>
       ))}
     </group>
