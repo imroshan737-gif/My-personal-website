@@ -311,7 +311,7 @@ const ActivityCard = ({ activity, index }: { activity: Activity; index: number }
           <img
             src={activity.coverImage}
             alt={activity.title}
-            className={`w-full h-full object-cover transition-transform duration-500 hover:scale-105 ${activity.title.includes("IIC") ? "object-top" : ""}`}
+            className={`w-full h-full object-cover transition-transform duration-500 hover:scale-105 ${activity.title.includes("IIC") ? "object-[center_30%]" : ""}`}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
           <div className="absolute bottom-3 left-3 flex items-center gap-2">
