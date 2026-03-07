@@ -72,8 +72,8 @@ const FloatingOrbs = ({ count = 20 }) => {
     if (groupRef.current) {
       groupRef.current.children.forEach((child, i) => {
         const orb = orbs[i];
-        child.position.y = orb.position[1] + Math.sin(state.clock.elapsedTime * orb.speed * 0.15 + orb.offset) * 1.2;
-        child.position.x = orb.position[0] + Math.cos(state.clock.elapsedTime * orb.speed * 0.08 + orb.offset) * 0.6;
+        child.position.y = orb.position[1] + Math.sin(state.clock.elapsedTime * orb.speed * 0.3 + orb.offset) * 1.5;
+        child.position.x = orb.position[0] + Math.cos(state.clock.elapsedTime * orb.speed * 0.18 + orb.offset) * 0.9;
       });
     }
   });
