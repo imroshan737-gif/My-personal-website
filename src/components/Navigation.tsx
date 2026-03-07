@@ -33,7 +33,7 @@ export const Navigation = ({ activeSection, onNavigate }: NavigationProps) => {
   const handleNavClick = (section: ActiveSection) => {
     onNavigate(section);
     setIsMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "instant" });
   };
 
   return (
