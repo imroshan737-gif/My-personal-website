@@ -122,7 +122,7 @@ const SmallCircles = ({ count = 80 }) => {
       {circles.map((circle, i) => (
         <mesh key={i} position={circle.position} scale={circle.scale}>
           <circleGeometry args={[1, 32]} />
-          <meshBasicMaterial color={i % 2 === 0 ? "#FFB703" : "#FFD166"} transparent opacity={0.15 + Math.random() * 0.1} side={THREE.DoubleSide} />
+          <meshBasicMaterial color={i % 2 === 0 ? "#FFB703" : "#FFD166"} transparent opacity={0.25 + Math.random() * 0.15} side={THREE.DoubleSide} />
         </mesh>
       ))}
     </group>

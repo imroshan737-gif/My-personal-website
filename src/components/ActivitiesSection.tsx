@@ -154,7 +154,7 @@ const activities: Activity[] = [
     date_text: "2025",
     icon: HeartPulse,
     coverImage: polioCover,
-    galleryImages: [polioCover, polio1],
+    galleryImages: [polioCover, polio1, polio2],
   },
   {
     id: "candle-march",
