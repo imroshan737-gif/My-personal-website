@@ -121,7 +121,7 @@ export const AboutSection = () => {
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.3, delay: 0.6 + index * 0.05 }}
-                    className="px-3 py-1.5 rounded-full bg-secondary text-foreground/90 text-xs font-medium border border-border hover:bg-secondary/80 transition-colors cursor-default">
+                    className="px-3 py-1.5 rounded-full bg-secondary text-foreground/90 text-sm font-medium border border-border hover:bg-secondary/80 transition-colors cursor-default">
 
                       {interest}
                     </motion.span>
