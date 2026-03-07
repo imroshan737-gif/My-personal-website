@@ -75,9 +75,9 @@ export const AboutSection = () => {
                   <div className="p-2 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/10">
                     <Target className="w-5 h-5 text-primary" />
                   </div>
-                  <h3 className="text-xl font-semibold">Career Goals</h3>
-                </div>
-                <p className="text-foreground/80 text-sm leading-relaxed">
+                   <h3 className="text-2xl font-semibold">Career Goals</h3>
+                 </div>
+                 <p className="text-foreground/80 text-base leading-relaxed">
                   To steadily grow as a committed engineering student, excel in NCC, and prepare with discipline and purpose for a meaningful future in the Indian Air Force and service to society.
                 </p>
               </motion.div>
