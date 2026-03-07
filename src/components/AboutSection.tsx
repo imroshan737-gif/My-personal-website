@@ -49,7 +49,7 @@ export const AboutSection = () => {
               </div>
 
               <div className="glass rounded-2xl p-6 hover:shadow-[0_0_20px_rgba(255,183,3,0.15)] hover:border-primary/40 transition-all duration-500">
-                <h3 className="text-lg font-semibold mb-3">Skills & Expertise</h3>
+                <h3 className="text-2xl font-semibold mb-3">Skills & Expertise</h3>
                 <div className="flex flex-wrap gap-2">
                   {skills.map((skill, index) =>
                   <motion.span
