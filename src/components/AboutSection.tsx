@@ -19,10 +19,10 @@ export const AboutSection = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16">
 
-          <h2 className="text-5xl md:text-6xl font-extrabold mb-6 tracking-tight">
+          <h2 className="text-6xl md:text-7xl font-extrabold mb-6 tracking-tight">
             About <span className="gradient-text">Me</span>
           </h2>
-          <p className="text-foreground/80 text-xl max-w-2xl mx-auto leading-relaxed">
+          <p className="text-foreground/80 text-2xl max-w-2xl mx-auto leading-relaxed">
             A dedicated and ambitious individual pursuing excellence in software engineering
           </p>
         </motion.div>
@@ -41,15 +41,15 @@ export const AboutSection = () => {
                   <div className="p-2 rounded-lg bg-primary/10">
                     <Code className="w-5 h-5 text-primary" />
                   </div>
-                  <h3 className="text-xl font-semibold">Introduction</h3>
-                </div>
-                <p className="text-foreground/80 text-sm leading-relaxed">
+                   <h3 className="text-2xl font-semibold">Introduction</h3>
+                 </div>
+                 <p className="text-foreground/80 text-base leading-relaxed">
                   I am a Computer Science Engineering student at BMS Institute of Technology and Management with a strong interest in learning through real-world exposure. My journey is shaped by active involvement in the Institution's Innovation Council and the National Cadet Corps.
                 </p>
               </div>
 
               <div className="glass rounded-2xl p-6 hover:shadow-[0_0_20px_rgba(255,183,3,0.15)] hover:border-primary/40 transition-all duration-500">
-                <h3 className="text-lg font-semibold mb-3">Skills & Expertise</h3>
+                <h3 className="text-2xl font-semibold mb-3">Skills & Expertise</h3>
                 <div className="flex flex-wrap gap-2">
                   {skills.map((skill, index) =>
                   <motion.span
@@ -57,7 +57,7 @@ export const AboutSection = () => {
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.3, delay: 0.4 + index * 0.05 }}
-                    className="px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-medium border border-primary/20 hover:bg-primary/20 transition-colors cursor-default">
+                    className="px-3 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium border border-primary/20 hover:bg-primary/20 transition-colors cursor-default">
 
                       {skill}
                     </motion.span>
@@ -75,9 +75,9 @@ export const AboutSection = () => {
                   <div className="p-2 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/10">
                     <Target className="w-5 h-5 text-primary" />
                   </div>
-                  <h3 className="text-xl font-semibold">Career Goals</h3>
-                </div>
-                <p className="text-foreground/80 text-sm leading-relaxed">
+                   <h3 className="text-2xl font-semibold">Career Goals</h3>
+                 </div>
+                 <p className="text-foreground/80 text-base leading-relaxed">
                   To steadily grow as a committed engineering student, excel in NCC, and prepare with discipline and purpose for a meaningful future in the Indian Air Force and service to society.
                 </p>
               </motion.div>
@@ -100,9 +100,9 @@ export const AboutSection = () => {
                   <div className="p-2 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/10">
                     <Lightbulb className="w-5 h-5 text-primary" />
                   </div>
-                  <h3 className="text-xl font-semibold">Philosophy</h3>
-                </div>
-                <p className="text-foreground/80 text-sm leading-relaxed">
+                   <h3 className="text-2xl font-semibold">Philosophy</h3>
+                 </div>
+                 <p className="text-foreground/80 text-base leading-relaxed">
                   Excellence through discipline, growth through learning, and impact through purposeful action.
                 </p>
               </motion.div>
@@ -112,7 +112,7 @@ export const AboutSection = () => {
                   <div className="p-2 rounded-lg bg-accent/10">
                     <Heart className="w-5 h-5 text-accent" />
                   </div>
-                  <h3 className="text-xl font-semibold">Interests</h3>
+                  <h3 className="text-2xl font-semibold">Interests</h3>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {interests.map((interest, index) =>
@@ -121,7 +121,7 @@ export const AboutSection = () => {
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.3, delay: 0.6 + index * 0.05 }}
-                    className="px-3 py-1.5 rounded-full bg-secondary text-foreground/90 text-xs font-medium border border-border hover:bg-secondary/80 transition-colors cursor-default">
+                    className="px-3 py-1.5 rounded-full bg-secondary text-foreground/90 text-sm font-medium border border-border hover:bg-secondary/80 transition-colors cursor-default">
 
                       {interest}
                     </motion.span>
@@ -137,11 +137,11 @@ export const AboutSection = () => {
 
                 <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-[60px]" />
                 <div className="relative z-10">
-                  <blockquote className="text-lg italic text-foreground/80 mb-4">
-                    "It's the pilot, not the plane."
-                  </blockquote>
-                  <p className="text-sm text-primary font-medium mb-4">— My guiding principle</p>
-                  <p className="text-sm text-foreground/70 leading-relaxed">
+                   <blockquote className="text-xl italic text-foreground/80 mb-4">
+                     "It's the pilot, not the plane."
+                   </blockquote>
+                   <p className="text-base text-primary font-medium mb-4">— My guiding principle</p>
+                   <p className="text-base text-foreground/70 leading-relaxed">
                     I am still at the beginning of my journey, learning, building, and growing every day — with the dream of one day serving something greater than myself.
                   </p>
                 </div>
