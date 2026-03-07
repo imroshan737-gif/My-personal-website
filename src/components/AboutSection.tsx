@@ -100,9 +100,9 @@ export const AboutSection = () => {
                   <div className="p-2 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/10">
                     <Lightbulb className="w-5 h-5 text-primary" />
                   </div>
-                  <h3 className="text-xl font-semibold">Philosophy</h3>
-                </div>
-                <p className="text-foreground/80 text-sm leading-relaxed">
+                   <h3 className="text-2xl font-semibold">Philosophy</h3>
+                 </div>
+                 <p className="text-foreground/80 text-base leading-relaxed">
                   Excellence through discipline, growth through learning, and impact through purposeful action.
                 </p>
               </motion.div>
