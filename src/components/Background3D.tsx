@@ -34,8 +34,8 @@ const CircleParticles = ({ count = 150 }) => {
 
   useFrame((state) => {
     if (points.current) {
-      points.current.rotation.y = state.clock.elapsedTime * 0.004;
-      points.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.008) * 0.03;
+      points.current.rotation.y = state.clock.elapsedTime * 0.012;
+      points.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.02) * 0.05;
     }
   });
 
