@@ -109,10 +109,10 @@ const SmallCircles = ({ count = 80 }) => {
 
   useFrame((state) => {
     if (groupRef.current) {
-      groupRef.current.rotation.y = state.clock.elapsedTime * 0.0015;
+      groupRef.current.rotation.y = state.clock.elapsedTime * 0.005;
       groupRef.current.children.forEach((child, i) => {
         const circle = circles[i];
-        child.position.y = circle.position[1] + Math.sin(state.clock.elapsedTime * circle.speed * 0.12 + circle.offset) * 1.5;
+        child.position.y = circle.position[1] + Math.sin(state.clock.elapsedTime * circle.speed * 0.25 + circle.offset) * 1.8;
       });
     }
   });
