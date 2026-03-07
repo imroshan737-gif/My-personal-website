@@ -46,7 +46,7 @@ const CircleParticles = ({ count = 150 }) => {
         <bufferAttribute attach="attributes-color" count={count} array={colors} itemSize={3} />
         <bufferAttribute attach="attributes-size" count={count} array={sizes} itemSize={1} />
       </bufferGeometry>
-      <pointsMaterial size={0.12} vertexColors transparent opacity={0.7} sizeAttenuation />
+      <pointsMaterial size={0.18} vertexColors transparent opacity={0.85} sizeAttenuation />
     </points>
   );
 };
@@ -83,7 +83,7 @@ const FloatingOrbs = ({ count = 20 }) => {
       {orbs.map((orb, i) => (
         <mesh key={i} position={orb.position} scale={orb.scale}>
           <sphereGeometry args={[1, 32, 32]} />
-          <meshStandardMaterial color="#FFB703" transparent opacity={0.08 + Math.random() * 0.05} emissive="#FFD166" emissiveIntensity={0.1} />
+          <meshStandardMaterial color="#FFB703" transparent opacity={0.12 + Math.random() * 0.08} emissive="#FFD166" emissiveIntensity={0.2} />
         </mesh>
       ))}
     </group>
@@ -122,7 +122,7 @@ const SmallCircles = ({ count = 80 }) => {
       {circles.map((circle, i) => (
         <mesh key={i} position={circle.position} scale={circle.scale}>
           <circleGeometry args={[1, 32]} />
-          <meshBasicMaterial color={i % 2 === 0 ? "#FFB703" : "#FFD166"} transparent opacity={0.15 + Math.random() * 0.1} side={THREE.DoubleSide} />
+          <meshBasicMaterial color={i % 2 === 0 ? "#FFB703" : "#FFD166"} transparent opacity={0.25 + Math.random() * 0.15} side={THREE.DoubleSide} />
         </mesh>
       ))}
     </group>

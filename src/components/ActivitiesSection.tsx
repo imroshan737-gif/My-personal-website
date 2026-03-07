@@ -39,6 +39,7 @@ import trek2 from "@/assets/activities/trek-2.jpeg";
 import trekCover from "@/assets/activities/trek-cover.jpeg";
 
 import polio1 from "@/assets/activities/polio-1.jpeg";
+import polio2 from "@/assets/activities/polio-2.jpeg";
 import polioCover from "@/assets/activities/polio-cover.jpeg";
 
 import candleMarchCover from "@/assets/activities/candle-march-cover.jpeg";
@@ -153,7 +154,7 @@ const activities: Activity[] = [
     date_text: "2025",
     icon: HeartPulse,
     coverImage: polioCover,
-    galleryImages: [polioCover, polio1],
+    galleryImages: [polioCover, polio1, polio2],
   },
   {
     id: "candle-march",
