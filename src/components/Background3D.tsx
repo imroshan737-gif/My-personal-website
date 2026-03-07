@@ -46,7 +46,7 @@ const CircleParticles = ({ count = 150 }) => {
         <bufferAttribute attach="attributes-color" count={count} array={colors} itemSize={3} />
         <bufferAttribute attach="attributes-size" count={count} array={sizes} itemSize={1} />
       </bufferGeometry>
-      <pointsMaterial size={0.12} vertexColors transparent opacity={0.7} sizeAttenuation />
+      <pointsMaterial size={0.18} vertexColors transparent opacity={0.85} sizeAttenuation />
     </points>
   );
 };
