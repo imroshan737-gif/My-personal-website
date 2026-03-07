@@ -46,7 +46,7 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
               className="flex flex-wrap gap-4"
             >
               <Button
-                onClick={() => onNavigate("projects")}
+                onClick={() => { window.scrollTo({ top: 0, behavior: "instant" }); onNavigate("projects"); }}
                 className="px-8 py-6 text-lg font-semibold bg-primary text-primary-foreground hover:bg-primary/90 glow transition-all duration-300 hover:scale-105"
               >
                 See what I'm building
