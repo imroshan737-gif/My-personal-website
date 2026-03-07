@@ -41,9 +41,9 @@ export const AboutSection = () => {
                   <div className="p-2 rounded-lg bg-primary/10">
                     <Code className="w-5 h-5 text-primary" />
                   </div>
-                  <h3 className="text-xl font-semibold">Introduction</h3>
-                </div>
-                <p className="text-foreground/80 text-sm leading-relaxed">
+                   <h3 className="text-2xl font-semibold">Introduction</h3>
+                 </div>
+                 <p className="text-foreground/80 text-base leading-relaxed">
                   I am a Computer Science Engineering student at BMS Institute of Technology and Management with a strong interest in learning through real-world exposure. My journey is shaped by active involvement in the Institution's Innovation Council and the National Cadet Corps.
                 </p>
               </div>
