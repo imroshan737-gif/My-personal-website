@@ -19,10 +19,10 @@ export const AboutSection = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16">
 
-          <h2 className="text-5xl md:text-6xl font-extrabold mb-6 tracking-tight">
+          <h2 className="text-6xl md:text-7xl font-extrabold mb-6 tracking-tight">
             About <span className="gradient-text">Me</span>
           </h2>
-          <p className="text-foreground/80 text-xl max-w-2xl mx-auto leading-relaxed">
+          <p className="text-foreground/80 text-2xl max-w-2xl mx-auto leading-relaxed">
             A dedicated and ambitious individual pursuing excellence in software engineering
           </p>
         </motion.div>
