@@ -53,7 +53,7 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
               </Button>
 
               <Button
-                onClick={() => onNavigate("about")}
+                onClick={() => { window.scrollTo({ top: 0, behavior: "instant" }); onNavigate("about"); }}
                 variant="outline"
                 className="px-8 py-6 text-lg font-semibold border-primary/50 text-foreground hover:bg-primary/10 hover:border-primary transition-all duration-300"
               >
