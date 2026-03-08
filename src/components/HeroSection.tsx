@@ -130,24 +130,24 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
             </div>
             <div className="grid sm:grid-cols-3 gap-4">
               <div className="flex items-start gap-3">
-                <Zap className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
+                <Zap className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="text-sm font-medium text-foreground">IIC Member</p>
-                  <p className="text-xs text-muted-foreground">Hosting events & gaining exposure to the professional world</p>
+                  <p className="text-base font-medium text-foreground">IIC Member</p>
+                  <p className="text-sm text-muted-foreground">Hosting events & gaining exposure to the professional world</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <Award className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
+                <Award className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="text-sm font-medium text-foreground">NCC Training</p>
-                  <p className="text-xs text-muted-foreground">Discipline, leadership & camp experiences</p>
+                  <p className="text-base font-medium text-foreground">NCC Training</p>
+                  <p className="text-sm text-muted-foreground">Discipline, leadership & camp experiences</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <Rocket className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
+                <Rocket className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="text-sm font-medium text-foreground">Consistent Runner</p>
-                  <p className="text-xs text-muted-foreground">Running daily to build discipline, endurance & mental clarity</p>
+                  <p className="text-base font-medium text-foreground">Consistent Runner</p>
+                  <p className="text-sm text-muted-foreground">Running daily to build discipline, endurance & mental clarity</p>
                 </div>
               </div>
             </div>
@@ -159,27 +159,27 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 1.7 }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground"
+          className="mt-10 flex flex-wrap items-center justify-center gap-6"
         >
           <button
             onClick={() => { window.scrollTo({ top: 0, behavior: "instant" }); onNavigate("projects"); }}
-            className="flex items-center gap-2 hover:text-primary transition-colors text-base text-foreground"
+            className="flex items-center gap-2.5 px-6 py-3 text-base font-medium text-foreground rounded-xl border border-border/60 glass hover:border-primary hover:shadow-[0_0_18px_rgba(255,183,3,0.2)] hover:text-primary transition-all duration-300"
           >
-            <Rocket className="w-4 h-4" />
+            <Rocket className="w-4.5 h-4.5" />
             Projects
           </button>
           <button
             onClick={() => { window.scrollTo({ top: 0, behavior: "instant" }); onNavigate("activities"); }}
-            className="flex items-center gap-2 hover:text-primary transition-colors text-base text-foreground"
+            className="flex items-center gap-2.5 px-6 py-3 text-base font-medium text-foreground rounded-xl border border-border/60 glass hover:border-primary hover:shadow-[0_0_18px_rgba(255,183,3,0.2)] hover:text-primary transition-all duration-300"
           >
-            <Award className="w-4 h-4" />
+            <Award className="w-4.5 h-4.5" />
             Activities
           </button>
           <button
             onClick={() => { window.scrollTo({ top: 0, behavior: "instant" }); onNavigate("about"); }}
-            className="flex items-center gap-2 hover:text-primary transition-colors text-base text-foreground"
+            className="flex items-center gap-2.5 px-6 py-3 text-base font-medium text-foreground rounded-xl border border-border/60 glass hover:border-primary hover:shadow-[0_0_18px_rgba(255,183,3,0.2)] hover:text-primary transition-all duration-300"
           >
-            <BookOpen className="w-4 h-4" />
+            <BookOpen className="w-4.5 h-4.5" />
             About
           </button>
         </motion.div>
