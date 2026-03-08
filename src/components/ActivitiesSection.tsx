@@ -54,6 +54,13 @@ import winterDrive4 from "@/assets/activities/winter-drive-4.jpeg";
 import walkLake1 from "@/assets/activities/walk-lake-1.jpeg";
 import walkLake2 from "@/assets/activities/walk-lake-2.jpeg";
 
+import sheroCover from "@/assets/activities/shero-cover.png";
+import shero1 from "@/assets/activities/shero-1.png";
+import shero3 from "@/assets/activities/shero-3.png";
+import shero4 from "@/assets/activities/shero-4.png";
+import shero5 from "@/assets/activities/shero-5.png";
+import sheroStrava from "@/assets/activities/shero-strava.jpeg";
+
 interface Activity {
   id: string;
   title: string;
@@ -66,6 +73,16 @@ interface Activity {
 }
 
 const activities: Activity[] = [
+  {
+    id: "shero-run",
+    title: "SHEro RUN 2026",
+    description: "Ran 5KM on Women's Day in the SHEro Run organized by Rotaract Club of BMSIT — a run for a cause promoting menstrual hygiene awareness.",
+    category: "event",
+    date_text: "2026",
+    icon: HeartPulse,
+    coverImage: sheroCover,
+    galleryImages: [shero1, sheroCover, shero3, shero4, shero5, sheroStrava],
+  },
   {
     id: "anveshana",
     title: "ANVESHANA 3.0 Event Marketing",
