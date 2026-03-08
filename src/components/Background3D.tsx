@@ -77,7 +77,6 @@ export const Background3D = () => {
         camera={{ position: [0, 0, 30], fov: 60 }}
         style={{ background: "transparent" }}
         dpr={[1, 1]}
-        frameloop="demand"
       >
         <Scene />
       </Canvas>
