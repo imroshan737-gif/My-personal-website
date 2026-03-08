@@ -146,8 +146,8 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
               <div className="flex items-start gap-3">
                 <Rocket className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="text-sm font-medium text-foreground">Startup Exploration</p>
-                  <p className="text-xs text-muted-foreground">Learning product thinking & market validation</p>
+                  <p className="text-sm font-medium text-foreground">Consistent Runner</p>
+                  <p className="text-xs text-muted-foreground">Running daily to build discipline, endurance & mental clarity</p>
                 </div>
               </div>
             </div>
