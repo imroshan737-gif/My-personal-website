@@ -132,8 +132,8 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
               <div className="flex items-start gap-3">
                 <Zap className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="text-sm font-medium text-foreground">Full-Stack Projects</p>
-                  <p className="text-xs text-muted-foreground">Building apps with React, Node.js & cloud infra</p>
+                  <p className="text-sm font-medium text-foreground">IIC Member</p>
+                  <p className="text-xs text-muted-foreground">Hosting events & gaining exposure to the professional world</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
