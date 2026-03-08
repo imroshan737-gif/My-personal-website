@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import { Target, Lightbulb, Code, Heart, GraduationCap, Shield, Plane, Award, BookOpen, Users } from "lucide-react";
 
@@ -8,7 +9,7 @@ const highlights = [
   { icon: GraduationCap, label: "CSE Student", detail: "BMSIT&M" },
   { icon: Shield, label: "NCC Cadet", detail: "National Cadet Corps" },
   { icon: Award, label: "IIC Member", detail: "Innovation Council" },
-  { icon: Plane, label: "Aspiring", detail: "Indian Air Force" },
+  { icon: Plane, label: "Aspiring", detail: "Fighter Pilot" },
 ];
 
 const cardBase = "glass rounded-2xl p-6 border border-border/50 hover:shadow-[0_0_24px_rgba(255,183,3,0.12)] hover:border-primary/30 transition-all duration-500";
@@ -145,7 +146,7 @@ export const AboutSection = () => {
                 <h3 className="text-xl font-semibold">Philosophy</h3>
               </div>
               <p className="text-foreground/75 text-base leading-relaxed">
-                Excellence through discipline, growth through learning, and impact through purposeful action. I believe in showing up consistently, putting in the work, and letting results speak louder than words.
+                Discipline builds character, learning builds knowledge, and consistent effort leads to real growth. Staying focused, putting in the work, and improving every day are what turn goals into results.
               </p>
             </motion.div>
 
