@@ -130,24 +130,24 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
             </div>
             <div className="grid sm:grid-cols-3 gap-4">
               <div className="flex items-start gap-3">
-                <Zap className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
+                <Zap className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="text-sm font-medium text-foreground">IIC Member</p>
-                  <p className="text-xs text-muted-foreground">Hosting events & gaining exposure to the professional world</p>
+                  <p className="text-base font-medium text-foreground">IIC Member</p>
+                  <p className="text-sm text-muted-foreground">Hosting events & gaining exposure to the professional world</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <Award className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
+                <Award className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="text-sm font-medium text-foreground">NCC Training</p>
-                  <p className="text-xs text-muted-foreground">Discipline, leadership & camp experiences</p>
+                  <p className="text-base font-medium text-foreground">NCC Training</p>
+                  <p className="text-sm text-muted-foreground">Discipline, leadership & camp experiences</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <Rocket className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
+                <Rocket className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="text-sm font-medium text-foreground">Consistent Runner</p>
-                  <p className="text-xs text-muted-foreground">Running daily to build discipline, endurance & mental clarity</p>
+                  <p className="text-base font-medium text-foreground">Consistent Runner</p>
+                  <p className="text-sm text-muted-foreground">Running daily to build discipline, endurance & mental clarity</p>
                 </div>
               </div>
             </div>
