@@ -76,7 +76,7 @@ const activities: Activity[] = [
   {
     id: "shero-run",
     title: "SHEro RUN 2026",
-    description: "Ran 5KM on Women's Day in the SHEro Run organized by Rotaract Club of BMSIT — a run for a cause promoting menstrual hygiene awareness.",
+    description: "Ran 5KM on Women's Day in the SHEro Run organized by Rotaract Club of BMSIT — a run for a cause, where the funds raised will support sustainable menstrual hygiene product for rural women and government school girls.",
     category: "event",
     date_text: "2026",
     icon: HeartPulse,
