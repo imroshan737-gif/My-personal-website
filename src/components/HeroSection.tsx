@@ -38,7 +38,7 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
               </div>
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-full glass border border-border/50">
                 <GraduationCap className="w-3.5 h-3.5 text-primary" />
-                <span className="text-sm text-muted-foreground">BMSIT&M '26</span>
+                <span className="text-sm text-muted-foreground">BMSIT&M '25</span>
               </div>
             </motion.div>
 
