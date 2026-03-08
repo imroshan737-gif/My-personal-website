@@ -48,9 +48,7 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
               transition={{ duration: 0.8, delay: 0.9 }}
               className="text-base sm:text-lg text-muted-foreground max-w-xl mb-8 leading-relaxed"
             >
-              Computer Science undergrad building real products, training with the NCC, 
-              and working on ideas through the Institution's Innovation Council. 
-              Currently focused on full-stack development and exploring what it takes to build a startup from scratch.
+              CSE Undergrad at BMSIT&M | Member @ Innovation Council (IIC) BMSIT | Exploring Innovation and Startups | NCC
             </motion.p>
 
             {/* CTA Buttons */}
