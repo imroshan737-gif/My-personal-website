@@ -73,7 +73,7 @@ export const Background3D = () => {
         loop
         playsInline
         className="absolute inset-0 w-full h-full object-cover"
-        style={{ opacity: 0.06 }}
+        style={{ opacity: 0.12 }}
       >
         <source src="/videos/fighter-jet-bg.mp4" type="video/mp4" />
       </video>
