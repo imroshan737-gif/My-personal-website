@@ -2,8 +2,7 @@ import { useRef, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
-// Circle particles with varying sizes
-const CircleParticles = ({ count = 150 }) => {
+const CircleParticles = ({ count = 60 }) => {
   const points = useRef<THREE.Points>(null);
   
   const [positions, colors, sizes] = useMemo(() => {
@@ -34,8 +33,8 @@ const CircleParticles = ({ count = 150 }) => {
 
   useFrame((state) => {
     if (points.current) {
-      points.current.rotation.y = state.clock.elapsedTime * 0.018;
-      points.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.03) * 0.075;
+      points.current.rotation.y = state.clock.elapsedTime * 0.027;
+      points.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.045) * 0.075;
     }
   });
 
@@ -56,9 +55,7 @@ const Scene = () => {
     <>
       <ambientLight intensity={0.1} />
       <pointLight position={[20, 20, 20]} intensity={0.2} color="#FFB703" />
-      <pointLight position={[-20, -20, -20]} intensity={0.15} color="#FFD166" />
-      
-      <CircleParticles count={250} />
+      <CircleParticles count={60} />
     </>
   );
 };
@@ -66,21 +63,20 @@ const Scene = () => {
 export const Background3D = () => {
   return (
     <div className="fixed inset-0 z-0 pointer-events-none">
-      {/* Fighter jet video background */}
       <video
         autoPlay
         muted
         loop
         playsInline
         className="absolute inset-0 w-full h-full object-cover"
-        style={{ opacity: 0.12 }}
+        style={{ opacity: 0.18 }}
       >
         <source src="/videos/fighter-jet-bg.mp4" type="video/mp4" />
       </video>
       <Canvas
         camera={{ position: [0, 0, 30], fov: 60 }}
         style={{ background: "transparent" }}
-        dpr={[1, 1.5]}
+        dpr={[1, 1]}
       >
         <Scene />
       </Canvas>
