@@ -126,7 +126,7 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
           <div className="glass rounded-2xl border border-border/50 p-6">
             <div className="flex items-center gap-2 mb-4">
               <Target className="w-4 h-4 text-primary" />
-              <span className="text-sm font-semibold text-primary uppercase tracking-wider">Currently Working On</span>
+              <span className="text-sm font-semibold text-primary uppercase tracking-wider">My Activities</span>
             </div>
             <div className="grid sm:grid-cols-3 gap-4">
               <div className="flex items-start gap-3">
