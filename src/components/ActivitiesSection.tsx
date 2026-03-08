@@ -54,6 +54,13 @@ import winterDrive4 from "@/assets/activities/winter-drive-4.jpeg";
 import walkLake1 from "@/assets/activities/walk-lake-1.jpeg";
 import walkLake2 from "@/assets/activities/walk-lake-2.jpeg";
 
+import sheroCover from "@/assets/activities/shero-cover.png";
+import shero1 from "@/assets/activities/shero-1.png";
+import shero3 from "@/assets/activities/shero-3.png";
+import shero4 from "@/assets/activities/shero-4.png";
+import shero5 from "@/assets/activities/shero-5.png";
+import sheroStrava from "@/assets/activities/shero-strava.jpeg";
+
 interface Activity {
   id: string;
   title: string;
