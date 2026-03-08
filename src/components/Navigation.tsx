@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -17,23 +17,44 @@ interface NavigationProps {
   onNavigate: (section: ActiveSection) => void;
 }
 
+const SCROLL_THRESHOLD = 10;
+
 export const Navigation = ({ activeSection, onNavigate }: NavigationProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const lastScrollY = useRef(0);
+  const ticking = useRef(false);
+
+  const updateNav = useCallback(() => {
+    const currentScrollY = window.scrollY;
+    const diff = currentScrollY - lastScrollY.current;
+
+    setIsScrolled(currentScrollY > 50);
+
+    if (currentScrollY < 50) {
+      setIsVisible(true);
+    } else if (diff > SCROLL_THRESHOLD) {
+      setIsVisible(false);
+    } else if (diff < -SCROLL_THRESHOLD) {
+      setIsVisible(true);
+    }
+
+    lastScrollY.current = currentScrollY;
+    ticking.current = false;
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      setIsScrolled(currentScrollY > 50);
-      setIsVisible(currentScrollY < 50 || currentScrollY < lastScrollY);
-      setLastScrollY(currentScrollY);
+      if (!ticking.current) {
+        requestAnimationFrame(updateNav);
+        ticking.current = true;
+      }
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
+  }, [updateNav]);
 
   const handleNavClick = (section: ActiveSection) => {
     onNavigate(section);
