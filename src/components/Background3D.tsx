@@ -34,8 +34,8 @@ const CircleParticles = ({ count = 150 }) => {
 
   useFrame((state) => {
     if (points.current) {
-      points.current.rotation.y = state.clock.elapsedTime * 0.012;
-      points.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.02) * 0.05;
+      points.current.rotation.y = state.clock.elapsedTime * 0.018;
+      points.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.03) * 0.075;
     }
   });
 
@@ -73,7 +73,7 @@ export const Background3D = () => {
         loop
         playsInline
         className="absolute inset-0 w-full h-full object-cover"
-        style={{ opacity: 0.06 }}
+        style={{ opacity: 0.12 }}
       >
         <source src="/videos/fighter-jet-bg.mp4" type="video/mp4" />
       </video>
