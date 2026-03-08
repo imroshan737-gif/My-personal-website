@@ -34,7 +34,7 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
             >
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-full glass border border-border/50">
                 <MapPin className="w-3.5 h-3.5 text-primary" />
-                <span className="text-sm text-muted-foreground">Bangalore, India</span>
+                <span className="text-sm text-muted-foreground">Bengaluru, India</span>
               </div>
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-full glass border border-border/50">
                 <GraduationCap className="w-3.5 h-3.5 text-primary" />
