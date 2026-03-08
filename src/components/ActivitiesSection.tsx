@@ -74,6 +74,16 @@ interface Activity {
 
 const activities: Activity[] = [
   {
+    id: "shero-run",
+    title: "SHEro RUN 2026",
+    description: "Ran 5KM on Women's Day in the SHEro Run organized by Rotaract Club of BMSIT — a run for a cause promoting menstrual hygiene awareness.",
+    category: "event",
+    date_text: "2026",
+    icon: HeartPulse,
+    coverImage: sheroCover,
+    galleryImages: [shero1, sheroCover, shero3, shero4, shero5, sheroStrava],
+  },
+  {
     id: "anveshana",
     title: "ANVESHANA 3.0 Event Marketing",
     description: "Led the marketing campaign for ANVESHANA 3.0 — a national-level prototype competition. Visited multiple colleges across the region to promote the event and build participation.",
