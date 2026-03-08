@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Rocket, Award, BookOpen } from "lucide-react";
+import { Rocket, Award, BookOpen, MapPin, GraduationCap, Target, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ActiveSection } from "@/pages/Index";
 import { MotivationalQuote } from "@/components/MotivationalQuote";
@@ -19,23 +19,38 @@ const stats = [
 export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
   return (
     <section className="relative min-h-[calc(100vh-5rem)] flex items-center justify-center overflow-hidden py-8 sm:py-12">
-      {/* Main content - Two column layout */}
       <div className="relative z-10 section-container">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
           
-          {/* Left side - Quote and content, vertically centered to match collage */}
+          {/* Left side */}
           <div className="text-left order-2 lg:order-1 flex flex-col justify-center">
-            {/* Motivational Quote */}
             <MotivationalQuote />
 
-            {/* Sub-headline */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.8 }}
+              className="flex items-center gap-3 mb-4"
+            >
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full glass border border-border/50">
+                <MapPin className="w-3.5 h-3.5 text-primary" />
+                <span className="text-sm text-muted-foreground">Bangalore, India</span>
+              </div>
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full glass border border-border/50">
+                <GraduationCap className="w-3.5 h-3.5 text-primary" />
+                <span className="text-sm text-muted-foreground">BMSIT&M '26</span>
+              </div>
+            </motion.div>
+
             <motion.p
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.8 }}
-              className="text-lg sm:text-xl text-muted-foreground max-w-xl mb-8 leading-relaxed text-center font-extrabold"
+              transition={{ duration: 0.8, delay: 0.9 }}
+              className="text-base sm:text-lg text-muted-foreground max-w-xl mb-8 leading-relaxed"
             >
-              CSE Undergrad at <span className="text-primary font-medium">BMSIT&M</span> | Member @ Innovation Council (IIC) BMSIT | Exploring Innovation and Startups | NCC
+              Computer Science undergrad building real products, training with the NCC, 
+              and working on ideas through the Institution's Innovation Council. 
+              Currently focused on full-stack development and exploring what it takes to build a startup from scratch.
             </motion.p>
 
             {/* CTA Buttons */}
@@ -49,7 +64,7 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
                 onClick={() => { window.scrollTo({ top: 0, behavior: "instant" }); onNavigate("projects"); }}
                 className="px-8 py-6 text-lg font-semibold bg-primary text-primary-foreground hover:bg-primary/90 glow transition-all duration-300 hover:scale-105"
               >
-                See what I'm building
+                See What I'm Building
               </Button>
 
               <Button
@@ -57,17 +72,17 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
                 variant="outline"
                 className="px-8 py-6 text-lg font-semibold border-primary/50 text-foreground hover:bg-primary/10 hover:border-primary transition-all duration-300"
               >
-                Step Into My Story
+                Know More About Me
               </Button>
             </motion.div>
           </div>
 
-          {/* Right side - Collage Image */}
+          {/* Right side - Collage */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.4 }}
-className="order-1 lg:order-2 flex items-start justify-center overflow-hidden"
+            className="order-1 lg:order-2 flex items-start justify-center overflow-hidden"
           >
             <img
               src={heroCollage}
@@ -78,7 +93,7 @@ className="order-1 lg:order-2 flex items-start justify-center overflow-hidden"
           </motion.div>
         </div>
 
-        {/* Bottom section - Stats */}
+        {/* Stats */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -103,12 +118,50 @@ className="order-1 lg:order-2 flex items-start justify-center overflow-hidden"
           ))}
         </motion.div>
 
+        {/* Currently working on */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 1.5 }}
+          className="mt-12 max-w-3xl mx-auto"
+        >
+          <div className="glass rounded-2xl border border-border/50 p-6">
+            <div className="flex items-center gap-2 mb-4">
+              <Target className="w-4 h-4 text-primary" />
+              <span className="text-sm font-semibold text-primary uppercase tracking-wider">Currently Working On</span>
+            </div>
+            <div className="grid sm:grid-cols-3 gap-4">
+              <div className="flex items-start gap-3">
+                <Zap className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
+                <div>
+                  <p className="text-sm font-medium text-foreground">Full-Stack Projects</p>
+                  <p className="text-xs text-muted-foreground">Building apps with React, Node.js & cloud infra</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <Award className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
+                <div>
+                  <p className="text-sm font-medium text-foreground">NCC Training</p>
+                  <p className="text-xs text-muted-foreground">Discipline, leadership & camp experiences</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <Rocket className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
+                <div>
+                  <p className="text-sm font-medium text-foreground">Startup Exploration</p>
+                  <p className="text-xs text-muted-foreground">Learning product thinking & market validation</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
         {/* Quick Links */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1.6 }}
-          className="mt-12 flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground"
+          transition={{ duration: 1, delay: 1.7 }}
+          className="mt-10 flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground"
         >
           <button
             onClick={() => { window.scrollTo({ top: 0, behavior: "instant" }); onNavigate("projects"); }}
@@ -117,7 +170,6 @@ className="order-1 lg:order-2 flex items-start justify-center overflow-hidden"
             <Rocket className="w-4 h-4" />
             Projects
           </button>
-
           <button
             onClick={() => { window.scrollTo({ top: 0, behavior: "instant" }); onNavigate("activities"); }}
             className="flex items-center gap-2 hover:text-primary transition-colors text-base text-foreground"
@@ -125,7 +177,6 @@ className="order-1 lg:order-2 flex items-start justify-center overflow-hidden"
             <Award className="w-4 h-4" />
             Activities
           </button>
-
           <button
             onClick={() => { window.scrollTo({ top: 0, behavior: "instant" }); onNavigate("about"); }}
             className="flex items-center gap-2 hover:text-primary transition-colors text-base text-foreground"
