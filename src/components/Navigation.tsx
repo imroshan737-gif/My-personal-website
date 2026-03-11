@@ -127,7 +127,7 @@ export const Navigation = ({ activeSection, onNavigate }: NavigationProps) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-x-0 top-16 z-40 glass-strong md:hidden"
+            className="fixed inset-x-0 top-[60px] z-40 glass-strong md:hidden"
           >
             <div className="p-4 flex flex-col gap-2">
               {navItems.map((item) => (

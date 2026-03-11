@@ -159,7 +159,7 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 1.7 }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-6"
+          className="mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-6"
         >
           <button
             onClick={() => { window.scrollTo({ top: 0, behavior: "instant" }); onNavigate("projects"); }}

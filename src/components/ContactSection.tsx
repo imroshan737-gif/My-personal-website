@@ -86,7 +86,7 @@ export const ContactSection = () => {
           </p>
         </motion.div>
 
-        <div className="max-w-5xl mx-auto grid lg:grid-cols-5 gap-8 lg:gap-12">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-12">
           {/* Form */}
           <motion.div
             initial={{ opacity: 0, x: -60 }}
