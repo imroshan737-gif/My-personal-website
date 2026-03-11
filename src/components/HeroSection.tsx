@@ -60,7 +60,7 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
             >
               <Button
                 onClick={() => { window.scrollTo({ top: 0, behavior: "instant" }); onNavigate("projects"); }}
-                className="px-8 py-6 text-lg font-semibold bg-primary text-primary-foreground hover:bg-primary/90 glow transition-all duration-300 hover:scale-105"
+                className="px-6 sm:px-8 py-5 sm:py-6 text-base sm:text-lg font-semibold bg-primary text-primary-foreground hover:bg-primary/90 glow transition-all duration-300 hover:scale-105"
               >
                 See What I'm Building
               </Button>
@@ -68,7 +68,7 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
               <Button
                 onClick={() => { window.scrollTo({ top: 0, behavior: "instant" }); onNavigate("about"); }}
                 variant="outline"
-                className="px-8 py-6 text-lg font-semibold border-primary/50 text-foreground hover:bg-primary/10 hover:border-primary transition-all duration-300"
+                className="px-6 sm:px-8 py-5 sm:py-6 text-base sm:text-lg font-semibold border-primary/50 text-foreground hover:bg-primary/10 hover:border-primary transition-all duration-300"
               >
                 Know More About Me
               </Button>
@@ -159,7 +159,7 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 1.7 }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-6"
+          className="mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-6"
         >
           <button
             onClick={() => { window.scrollTo({ top: 0, behavior: "instant" }); onNavigate("projects"); }}
