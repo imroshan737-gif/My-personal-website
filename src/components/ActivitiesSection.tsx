@@ -380,7 +380,7 @@ export const ActivitiesSection = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 italic" style={{ fontFamily: "'Playfair Display', serif" }}>
             Achievements & <span className="gradient-text">Activities</span>
           </h2>
           <p className="text-foreground/70 text-lg max-w-2xl mx-auto">
