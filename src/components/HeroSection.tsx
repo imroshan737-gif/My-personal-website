@@ -20,25 +20,25 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
   return (
     <section className="relative min-h-[calc(100vh-5rem)] flex items-center justify-center overflow-hidden py-8 sm:py-12">
       <div className="relative z-10 section-container">
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
+        <div className="grid grid-cols-2 gap-4 sm:gap-8 lg:gap-12 items-stretch">
           
           {/* Left side */}
-          <div className="text-left order-2 lg:order-1 flex flex-col justify-center">
+          <div className="text-left flex flex-col justify-center">
             <MotivationalQuote />
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.8 }}
-              className="flex items-center gap-3 mb-4"
+              className="flex flex-wrap items-center gap-2 sm:gap-3 mb-3 sm:mb-4"
             >
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full glass border border-border/50">
-                <MapPin className="w-3.5 h-3.5 text-primary" />
-                <span className="text-sm text-muted-foreground">Bengaluru, India</span>
+              <div className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full glass border border-border/50">
+                <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-primary" />
+                <span className="text-xs sm:text-sm text-muted-foreground">Bengaluru, India</span>
               </div>
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full glass border border-border/50">
-                <GraduationCap className="w-3.5 h-3.5 text-primary" />
-                <span className="text-sm text-muted-foreground">BMSIT&M '25</span>
+              <div className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full glass border border-border/50">
+                <GraduationCap className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-primary" />
+                <span className="text-xs sm:text-sm text-muted-foreground">BMSIT&M '25</span>
               </div>
             </motion.div>
 
@@ -46,7 +46,7 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.9 }}
-              className="text-base sm:text-lg text-foreground max-w-xl mb-8 leading-relaxed"
+              className="text-xs sm:text-base sm:text-lg text-foreground max-w-xl mb-4 sm:mb-8 leading-relaxed"
             >
               CSE Undergrad at BMSIT&M | Member @ Innovation Council (IIC) BMSIT | Exploring Innovation and Startups | NCC
             </motion.p>
@@ -56,11 +56,11 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 1.0 }}
-              className="flex flex-wrap gap-4"
+              className="flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-4"
             >
               <Button
                 onClick={() => { window.scrollTo({ top: 0, behavior: "instant" }); onNavigate("projects"); }}
-                className="px-6 sm:px-8 py-5 sm:py-6 text-base sm:text-lg font-semibold bg-primary text-primary-foreground hover:bg-primary/90 glow transition-all duration-300 hover:scale-105"
+                className="px-4 sm:px-8 py-3 sm:py-6 text-sm sm:text-lg font-semibold bg-primary text-primary-foreground hover:bg-primary/90 glow transition-all duration-300 hover:scale-105"
               >
                 See What I'm Building
               </Button>
@@ -68,7 +68,7 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
               <Button
                 onClick={() => { window.scrollTo({ top: 0, behavior: "instant" }); onNavigate("about"); }}
                 variant="outline"
-                className="px-6 sm:px-8 py-5 sm:py-6 text-base sm:text-lg font-semibold border-primary/50 text-foreground hover:bg-primary/10 hover:border-primary transition-all duration-300"
+                className="px-4 sm:px-8 py-3 sm:py-6 text-sm sm:text-lg font-semibold border-primary/50 text-foreground hover:bg-primary/10 hover:border-primary transition-all duration-300"
               >
                 Know More About Me
               </Button>
@@ -80,13 +80,13 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.4 }}
-            className="order-1 lg:order-2 flex items-start justify-center overflow-hidden"
+            className="flex items-start justify-center overflow-hidden"
           >
             <img
               src={heroCollage}
               alt="Roshan Gowda - Journey Collage"
-              className="w-full max-w-md lg:max-w-lg xl:max-w-xl rounded-2xl mix-blend-lighten object-contain"
-              style={{ filter: "drop-shadow(0 0 20px rgba(220, 183, 3, 0.15))" }}
+              className="w-full max-w-md lg:max-w-lg xl:max-w-xl object-contain mix-blend-lighten"
+              style={{ filter: "drop-shadow(0 0 20px rgba(220, 183, 3, 0.15))", background: "transparent" }}
             />
           </motion.div>
         </div>
