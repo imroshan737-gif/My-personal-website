@@ -30,15 +30,15 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.8 }}
-              className="flex items-center gap-3 mb-4"
+              className="flex flex-wrap items-center gap-2 sm:gap-3 mb-3 sm:mb-4"
             >
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full glass border border-border/50">
-                <MapPin className="w-3.5 h-3.5 text-primary" />
-                <span className="text-sm text-muted-foreground">Bengaluru, India</span>
+              <div className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full glass border border-border/50">
+                <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-primary" />
+                <span className="text-xs sm:text-sm text-muted-foreground">Bengaluru, India</span>
               </div>
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full glass border border-border/50">
-                <GraduationCap className="w-3.5 h-3.5 text-primary" />
-                <span className="text-sm text-muted-foreground">BMSIT&M '25</span>
+              <div className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full glass border border-border/50">
+                <GraduationCap className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-primary" />
+                <span className="text-xs sm:text-sm text-muted-foreground">BMSIT&M '25</span>
               </div>
             </motion.div>
 
