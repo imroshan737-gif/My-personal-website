@@ -80,7 +80,7 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.4 }}
-            className="order-1 lg:order-2 flex items-start justify-center overflow-hidden"
+            className="order-2 flex items-start justify-center overflow-hidden"
           >
             <img
               src={heroCollage}

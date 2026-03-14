@@ -35,7 +35,7 @@ const TypewriterText = ({
       const t = setTimeout(() => {
         setDisplayedText(prev => prev + text[index]);
         setIndex(prev => prev + 1);
-      }, 80);
+      }, 150);
 
       return () => clearTimeout(t);
     } else {
