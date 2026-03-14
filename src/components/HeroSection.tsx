@@ -80,13 +80,13 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.4 }}
-            className="order-1 lg:order-2 flex items-start justify-center overflow-hidden"
+            className="flex items-start justify-center overflow-hidden"
           >
             <img
               src={heroCollage}
               alt="Roshan Gowda - Journey Collage"
-              className="w-full max-w-md lg:max-w-lg xl:max-w-xl rounded-2xl mix-blend-lighten object-contain"
-              style={{ filter: "drop-shadow(0 0 20px rgba(220, 183, 3, 0.15))" }}
+              className="w-full max-w-md lg:max-w-lg xl:max-w-xl object-contain mix-blend-lighten"
+              style={{ filter: "drop-shadow(0 0 20px rgba(220, 183, 3, 0.15))", background: "transparent" }}
             />
           </motion.div>
         </div>
