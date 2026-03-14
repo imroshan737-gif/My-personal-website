@@ -60,7 +60,7 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
             >
               <Button
                 onClick={() => { window.scrollTo({ top: 0, behavior: "instant" }); onNavigate("projects"); }}
-                className="px-6 sm:px-8 py-5 sm:py-6 text-base sm:text-lg font-semibold bg-primary text-primary-foreground hover:bg-primary/90 glow transition-all duration-300 hover:scale-105"
+                className="px-4 sm:px-8 py-3 sm:py-6 text-sm sm:text-lg font-semibold bg-primary text-primary-foreground hover:bg-primary/90 glow transition-all duration-300 hover:scale-105"
               >
                 See What I'm Building
               </Button>
