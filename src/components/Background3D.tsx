@@ -2,7 +2,7 @@ import { useRef, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
-const CircleParticles = ({ count = 60 }) => {
+const CircleParticles = ({ count = 100 }) => {
   const points = useRef<THREE.Points>(null);
   
   const [positions, colors, sizes] = useMemo(() => {
@@ -55,7 +55,7 @@ const Scene = () => {
     <>
       <ambientLight intensity={0.1} />
       <pointLight position={[20, 20, 20]} intensity={0.2} color="#FFB703" />
-      <CircleParticles count={60} />
+      <CircleParticles count={100} />
     </>
   );
 };
