@@ -29,7 +29,7 @@ export const AboutSection = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-14"
         >
-          <h2 className="text-6xl md:text-7xl font-extrabold mb-4 tracking-tight">
+          <h2 className="text-6xl md:text-7xl font-extrabold mb-4 tracking-tight italic" style={{ fontFamily: "'Playfair Display', serif" }}>
             About <span className="gradient-text">Me</span>
           </h2>
           <p className="text-foreground/70 text-xl max-w-2xl mx-auto leading-relaxed">
