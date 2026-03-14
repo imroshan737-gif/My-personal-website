@@ -78,7 +78,7 @@ export const ContactSection = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 italic" style={{ fontFamily: "'Playfair Display', serif" }}>
+          <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6">
             Get In <span className="gradient-text text-glow">Touch</span>
           </h2>
           <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
