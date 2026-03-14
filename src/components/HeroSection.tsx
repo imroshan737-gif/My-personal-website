@@ -20,10 +20,10 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
   return (
     <section className="relative min-h-[calc(100vh-5rem)] flex items-center justify-center overflow-hidden py-8 sm:py-12">
       <div className="relative z-10 section-container">
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
+        <div className="grid grid-cols-2 gap-4 sm:gap-8 lg:gap-12 items-stretch">
           
           {/* Left side */}
-          <div className="text-left order-2 lg:order-1 flex flex-col justify-center">
+          <div className="text-left order-1 flex flex-col justify-center">
             <MotivationalQuote />
 
             <motion.div
