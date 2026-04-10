@@ -100,11 +100,11 @@
 @layer utilities {
   /* Glass morphism effects */
   .glass {
-    @apply bg-card/40 backdrop-blur-xl border border-border/50;
+    @apply bg-card/80 border border-border/50;
   }
 
   .glass-strong {
-    @apply bg-card/60 backdrop-blur-2xl border border-border/60;
+    @apply bg-card/90 border border-border/60;
   }
 
   /* Gradient text */

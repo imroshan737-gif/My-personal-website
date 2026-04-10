@@ -63,20 +63,11 @@ const Scene = () => {
 export const Background3D = () => {
   return (
     <div className="fixed inset-0 z-0 pointer-events-none">
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        className="absolute inset-0 w-full h-full object-cover"
-        style={{ opacity: 0.18 }}
-      >
-        <source src="/videos/fighter-jet-bg.mp4" type="video/mp4" />
-      </video>
       <Canvas
         camera={{ position: [0, 0, 30], fov: 60 }}
         style={{ background: "transparent" }}
         dpr={[1, 1]}
+        frameloop="always"
       >
         <Scene />
       </Canvas>
