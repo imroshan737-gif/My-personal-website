@@ -63,6 +63,22 @@ const Scene = () => {
 export const Background3D = () => {
   return (
     <div className="fixed inset-0 z-0 pointer-events-none">
+      {/* Background jet video - low opacity, hardware-accelerated */}
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        className="absolute inset-0 w-full h-full object-cover"
+        style={{
+          opacity: 0.06,
+          willChange: "auto",
+          transform: "translateZ(0)",
+        }}
+      >
+        <source src="/videos/fighter-jet-bg.mp4" type="video/mp4" />
+      </video>
       <Canvas
         camera={{ position: [0, 0, 30], fov: 60 }}
         style={{ background: "transparent" }}
