@@ -3,6 +3,7 @@ import { ExternalLink, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import micromusePreview from "@/assets/micromuse-preview.png";
 import senseuPreview from "@/assets/senseu-preview.png";
+import glucoguardianPreview from "@/assets/glucoguardian-preview.png";
 
 interface Project {
   id: string;
@@ -30,6 +31,14 @@ const defaultProjects: Project[] = [
     tech_stack: ["React", "TypeScript", "CSS"],
     image_url: senseuPreview,
     live_url: "https://sense-u.vercel.app",
+  },
+  {
+    id: "3",
+    title: "GlucoGuardian",
+    description: "GlucoGuardian is an AI-powered web app that predicts low blood sugar episodes up to 60 minutes early — helping diabetics stay safe through real-time risk alerts and personalized health insights.",
+    tech_stack: ["TypeScript", "SQL", "CSS"],
+    image_url: glucoguardianPreview,
+    live_url: "https://gluco-guardian.vercel.app",
   },
 ];
 
