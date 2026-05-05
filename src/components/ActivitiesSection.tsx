@@ -335,12 +335,12 @@ const ActivityCard = ({ activity, index }: { activity: Activity; index: number }
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: index * 0.1 }}
-        className={`glass rounded-2xl overflow-hidden hover-lift border ${colorClass.split(" ")[2]} ${
+        className={`glass rounded-2xl overflow-hidden hover-lift border ${colorClass.split(" ")[2]} h-full flex flex-col ${
           hasGallery ? "cursor-pointer" : ""
         }`}
         onClick={handleClick}
       >
-        <div className="relative h-48 overflow-hidden">
+        <div className="relative h-48 overflow-hidden flex-shrink-0">
           <img
             src={activity.coverImage}
             alt={activity.title}
@@ -362,7 +362,7 @@ const ActivityCard = ({ activity, index }: { activity: Activity; index: number }
           )}
         </div>
 
-        <div className={`p-5 bg-gradient-to-br ${colorClass.split(" ").slice(0, 2).join(" ")}`}>
+        <div className={`p-5 bg-gradient-to-br ${colorClass.split(" ").slice(0, 2).join(" ")} flex-1 flex flex-col`}>
           <h3 className="text-lg font-semibold mb-2">{activity.title}</h3>
           <p className="text-muted-foreground text-sm leading-relaxed">
             {activity.description}
