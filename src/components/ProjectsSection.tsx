@@ -48,7 +48,8 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
       initial={{ opacity: 0, y: 50 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: index * 0.1 }}
-      className="group relative glass rounded-2xl overflow-hidden hover-lift"
+      className="group relative glass rounded-2xl overflow-hidden hover-lift cursor-pointer"
+      onClick={() => project.live_url && window.open(project.live_url, "_blank")}
     >
       {/* Project image */}
       <div className="relative h-48 overflow-hidden">
