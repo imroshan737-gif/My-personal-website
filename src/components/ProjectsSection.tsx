@@ -3,6 +3,7 @@ import { ExternalLink, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import micromusePreview from "@/assets/micromuse-preview.png";
 import senseuPreview from "@/assets/senseu-preview.png";
+import glucoguardianPreview from "@/assets/glucoguardian-preview.png";
 
 interface Project {
   id: string;
@@ -31,6 +32,14 @@ const defaultProjects: Project[] = [
     image_url: senseuPreview,
     live_url: "https://sense-u.vercel.app",
   },
+  {
+    id: "3",
+    title: "GlucoGuardian",
+    description: "GlucoGuardian is an AI-powered web app that predicts low blood sugar episodes up to 60 minutes early — helping diabetics stay safe through real-time risk alerts and personalized health insights.",
+    tech_stack: ["TypeScript", "SQL", "CSS"],
+    image_url: glucoguardianPreview,
+    live_url: "https://gluco-guardian.vercel.app",
+  },
 ];
 
 const ProjectCard = ({ project, index }: { project: Project; index: number }) => {
@@ -39,7 +48,8 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
       initial={{ opacity: 0, y: 50 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: index * 0.1 }}
-      className="group relative glass rounded-2xl overflow-hidden hover-lift"
+      className="group relative glass rounded-2xl overflow-hidden hover-lift cursor-pointer"
+      onClick={() => project.live_url && window.open(project.live_url, "_blank")}
     >
       {/* Project image */}
       <div className="relative h-48 overflow-hidden">

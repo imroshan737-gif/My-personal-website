@@ -61,6 +61,12 @@ import shero4 from "@/assets/activities/shero-4.png";
 import shero5 from "@/assets/activities/shero-5.png";
 import sheroStrava from "@/assets/activities/shero-strava.jpeg";
 
+import anveshanaFinale1 from "@/assets/activities/anveshana-finale-1.jpg";
+import anveshanaFinale2 from "@/assets/activities/anveshana-finale-2.jpg";
+import anveshanaFinale3 from "@/assets/activities/anveshana-finale-3.jpg";
+import anveshanaFinale4 from "@/assets/activities/anveshana-finale-4.jpg";
+import anveshanaFinale5 from "@/assets/activities/anveshana-finale-5.jpg";
+
 interface Activity {
   id: string;
   title: string;
@@ -73,6 +79,16 @@ interface Activity {
 }
 
 const activities: Activity[] = [
+  {
+    id: "anveshana-finale",
+    title: "ANVESHANA 3.0 Grand Finale",
+    description: "The grand finale of ANVESHANA 3.0 — a national-level prototype competition where students from across the country came to showcase their innovations. The event was a massive success, bringing together brilliant minds and groundbreaking ideas.",
+    category: "innovation",
+    date_text: "2026",
+    icon: Lightbulb,
+    coverImage: anveshanaFinale1,
+    galleryImages: [anveshanaFinale1, anveshanaFinale2, anveshanaFinale3, anveshanaFinale4, anveshanaFinale5],
+  },
   {
     id: "shero-run",
     title: "SHEro RUN 2026",
