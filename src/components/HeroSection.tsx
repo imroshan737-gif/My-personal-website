@@ -139,7 +139,7 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
                 <Award className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="text-base font-medium text-foreground">NCC Training</p>
-                  <p className="text-sm text-muted-foreground">Discipline, leadership & camp experiences</p>
+                  <p className="text-sm text-muted-foreground">Develop discipline, leadership, and practical camp life skills</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
