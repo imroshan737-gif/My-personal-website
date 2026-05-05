@@ -13,7 +13,7 @@ const stats = [
   { value: "3+", label: "Years Coding" },
   { value: "NCC", label: "Cadet Corps" },
   { value: "IIC", label: "Innovation Council" },
-  { value: "Runner", label: "5K • Sub-30" }
+  { value: "Runner", label: "5K • Sub-25" }
 ];
 
 export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
@@ -132,7 +132,7 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
                 <Zap className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="text-base font-medium text-foreground">IIC Member</p>
-                  <p className="text-sm text-muted-foreground">Hosting events & gaining exposure to the professional world</p>
+                  <p className="text-sm text-muted-foreground">Leading initiatives and events connecting campus to the professional world.</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
@@ -145,8 +145,8 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
               <div className="flex items-start gap-3">
                 <Rocket className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
                 <div>
-                  <p className="text-base font-medium text-foreground">Consistent Runner</p>
-                  <p className="text-sm text-muted-foreground">Running daily to build discipline, endurance & mental clarity</p>
+                  <p className="text-base font-medium text-foreground">Athlete</p>
+                  <p className="text-sm text-muted-foreground">Chasing peak fitness across every sport — endurance, strength, and the grind.</p>
                 </div>
               </div>
             </div>
