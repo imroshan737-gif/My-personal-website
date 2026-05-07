@@ -49,14 +49,10 @@ export const ContactSection = () => {
     }
     setIsSubmitting(true);
     try {
-      const { error: dbError } = await supabase.from("contact_messages").insert({
-        name: result.data.name, email: result.data.email, message: result.data.message,
-      });
-      if (dbError) throw dbError;
       const { error: emailError } = await supabase.functions.invoke("send-contact-email", {
         body: { name: result.data.name, email: result.data.email, message: result.data.message },
       });
-      if (emailError) console.error("Email sending failed:", emailError);
+      if (emailError) throw emailError;
       setIsSubmitted(true);
       setFormData({ name: "", email: "", message: "" });
       toast({ title: "Message sent!", description: "Thank you for reaching out. I'll get back to you soon." });
