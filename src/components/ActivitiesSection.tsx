@@ -137,7 +137,7 @@ const activities: Activity[] = [
     date_text: "2025",
     icon: Zap,
     coverImage: overclockCover,
-    galleryImages: [],
+    galleryImages: [overclockCover],
   },
   {
     id: "4",
