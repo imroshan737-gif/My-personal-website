@@ -6,6 +6,10 @@ interface FooterProps {
 }
 
 export const Footer = ({ onNavigate }: FooterProps) => {
+  const handleBackToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <footer className="py-8 border-t border-border/50 relative z-10">
       <div className="section-container">
@@ -16,7 +20,7 @@ export const Footer = ({ onNavigate }: FooterProps) => {
           className="flex flex-col md:flex-row items-center justify-between gap-4"
         >
           {/* Logo/Name */}
-          <button 
+          <button
             onClick={() => onNavigate("home")}
             className="text-lg font-semibold hover:opacity-80 transition-opacity"
           >
@@ -24,12 +28,12 @@ export const Footer = ({ onNavigate }: FooterProps) => {
             <span className="text-primary"> Gowda J</span>
           </button>
 
-          {/* Back to top */}
+          {/* Back to Top */}
           <button
-            onClick={() => onNavigate("home")}
+            onClick={handleBackToTop}
             className="text-sm text-muted-foreground hover:text-primary transition-colors"
           >
-            Back to Home ↑
+            Back to Top ↑
           </button>
         </motion.div>
       </div>
