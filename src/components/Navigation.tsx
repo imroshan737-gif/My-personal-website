@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -17,44 +17,18 @@ interface NavigationProps {
   onNavigate: (section: ActiveSection) => void;
 }
 
-const SCROLL_THRESHOLD = 10;
-
 export const Navigation = ({ activeSection, onNavigate }: NavigationProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isVisible, setIsVisible] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const lastScrollY = useRef(0);
-  const ticking = useRef(false);
-
-  const updateNav = useCallback(() => {
-    const currentScrollY = window.scrollY;
-    const diff = currentScrollY - lastScrollY.current;
-
-    setIsScrolled(currentScrollY > 50);
-
-    if (currentScrollY < 50) {
-      setIsVisible(true);
-    } else if (diff > SCROLL_THRESHOLD) {
-      setIsVisible(false);
-    } else if (diff < -SCROLL_THRESHOLD) {
-      setIsVisible(true);
-    }
-
-    lastScrollY.current = currentScrollY;
-    ticking.current = false;
-  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
-      if (!ticking.current) {
-        requestAnimationFrame(updateNav);
-        ticking.current = true;
-      }
+      setIsScrolled(window.scrollY > 50);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [updateNav]);
+  }, []);
 
   const handleNavClick = (section: ActiveSection) => {
     onNavigate(section);
@@ -66,14 +40,13 @@ export const Navigation = ({ activeSection, onNavigate }: NavigationProps) => {
     <>
       <motion.nav
         initial={{ y: -100 }}
-        animate={{ y: isVisible ? 0 : -100 }}
+        animate={{ y: 0 }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           isScrolled ? "glass-strong py-3" : "py-6 bg-transparent"
         }`}
       >
         <div className="section-container flex items-center justify-between">
-          {/* Logo */}
           <motion.button
             onClick={() => handleNavClick("home")}
             className="text-xl font-bold tracking-tight"
@@ -83,7 +56,6 @@ export const Navigation = ({ activeSection, onNavigate }: NavigationProps) => {
             <span className="text-primary"> Gowda J</span>
           </motion.button>
 
-          {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-1">
             {navItems.map((item) => (
               <button
@@ -107,7 +79,6 @@ export const Navigation = ({ activeSection, onNavigate }: NavigationProps) => {
             ))}
           </div>
 
-          {/* Mobile Menu Button */}
           <Button
             variant="ghost"
             size="icon"
@@ -119,7 +90,6 @@ export const Navigation = ({ activeSection, onNavigate }: NavigationProps) => {
         </div>
       </motion.nav>
 
-      {/* Mobile Menu */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
