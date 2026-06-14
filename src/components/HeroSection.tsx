@@ -90,65 +90,35 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
           </motion.div>
         </div>
 
-        {/* Stats */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.2 }}
-          className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-2xl mx-auto"
-        >
-          {stats.map((stat, index) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 1.3 + index * 0.1 }}
-              className="text-center p-4 rounded-xl glass border border-border/50"
-            >
-              <div className="text-2xl sm:text-3xl font-bold text-primary mb-1">
-                {stat.value}
-              </div>
-              <div className="text-xs sm:text-sm text-muted-foreground">
-                {stat.label}
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {/* Currently working on */}
+        {/* My Activities box with stat boxes inside */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.5 }}
+          transition={{ duration: 0.8, delay: 1.2 }}
           className="mt-12 max-w-3xl mx-auto"
         >
           <div className="glass rounded-2xl border border-border/50 p-6">
-            <div className="flex items-center gap-2 mb-4">
+            <div className="flex items-center gap-2 mb-6">
               <Target className="w-4 h-4 text-primary" />
               <span className="text-sm font-semibold text-primary uppercase tracking-wider">My Activities</span>
             </div>
-            <div className="grid sm:grid-cols-3 gap-4">
-              <div className="flex items-start gap-3">
-                <Zap className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="text-base font-medium text-foreground">IIC Member</p>
-                  <p className="text-sm text-muted-foreground">Leading initiatives and events connecting campus to the professional world.</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <Award className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="text-base font-medium text-foreground">NCC Training</p>
-                  <p className="text-sm text-muted-foreground">Develop discipline, leadership, and practical camp life skills</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <Rocket className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="text-base font-medium text-foreground">Athlete</p>
-                  <p className="text-sm text-muted-foreground">Chasing peak fitness across every sport — endurance, strength, and the grind.</p>
-                </div>
-              </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              {stats.map((stat, index) => (
+                <motion.div
+                  key={stat.label}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 1.3 + index * 0.1 }}
+                  className="text-center p-4 rounded-xl glass border border-border/50"
+                >
+                  <div className="text-2xl sm:text-3xl font-bold text-primary mb-1">
+                    {stat.value}
+                  </div>
+                  <div className="text-xs sm:text-sm text-muted-foreground">
+                    {stat.label}
+                  </div>
+                </motion.div>
+              ))}
             </div>
           </div>
         </motion.div>
