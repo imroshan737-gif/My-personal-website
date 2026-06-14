@@ -13,7 +13,7 @@ const stats = [
   { value: "3+", label: "Years Coding" },
   { value: "NCC", label: "Cadet Corps" },
   { value: "IIC", label: "Innovation Council" },
-  { value: "Runner", label: "5K • Sub-25" }
+  { value: "Runner", label: "5K • Sub-20" }
 ];
 
 export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
