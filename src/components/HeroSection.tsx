@@ -1,20 +1,28 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Rocket, Award, BookOpen, MapPin, GraduationCap, Target, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ActiveSection } from "@/pages/Index";
 import { MotivationalQuote } from "@/components/MotivationalQuote";
+import { ImageGalleryModal } from "@/components/ImageGalleryModal";
 import heroCollage from "@/assets/hero-collage-new.png";
+import run1 from "@/assets/running/run-1.png.asset.json";
+import run2 from "@/assets/running/run-2.png.asset.json";
+import run3 from "@/assets/running/run-3.png.asset.json";
 
 interface HeroSectionProps {
   onNavigate: (section: ActiveSection) => void;
 }
 
+const runnerGallery = [run1.url, run2.url, run3.url];
+
 const stats = [
   { value: "3+", label: "Years Coding" },
   { value: "NCC", label: "Cadet Corps" },
   { value: "IIC", label: "Innovation Council" },
-  { value: "Runner", label: "5K • Sub-20" }
+  { value: "Runner", label: "5K • Sub-20", gallery: runnerGallery },
 ];
+
 
 export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
   return (
