@@ -67,13 +67,6 @@ import anveshanaFinale3 from "@/assets/activities/anveshana-finale-3.jpg";
 import anveshanaFinale4 from "@/assets/activities/anveshana-finale-4.jpg";
 import anveshanaFinale5 from "@/assets/activities/anveshana-finale-5.jpg";
 
-import runner1Asset from "@/assets/activities/runner-1.png.asset.json";
-import runner2Asset from "@/assets/activities/runner-2.png.asset.json";
-import runner3Asset from "@/assets/activities/runner-3.png.asset.json";
-const runner1 = runner1Asset.url;
-const runner2 = runner2Asset.url;
-const runner3 = runner3Asset.url;
-
 interface Activity {
   id: string;
   title: string;
@@ -95,16 +88,6 @@ const activities: Activity[] = [
     icon: Lightbulb,
     coverImage: anveshanaFinale1,
     galleryImages: [anveshanaFinale1, anveshanaFinale2, anveshanaFinale3, anveshanaFinale4, anveshanaFinale5],
-  },
-  {
-    id: "runner-sub-20",
-    title: "Runner: 5K Sub 20",
-    description: "Crossed a personal milestone — running 5 kilometers under 20 minutes. A testament to consistent training, discipline, and pushing past limits one stride at a time.",
-    category: "event",
-    date_text: "2026",
-    icon: HeartPulse,
-    coverImage: runner1,
-    galleryImages: [runner1, runner2, runner3],
   },
   {
     id: "shero-run",
