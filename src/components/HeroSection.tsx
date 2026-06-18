@@ -48,7 +48,7 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
               transition={{ duration: 0.8, delay: 0.9 }}
               className="text-base sm:text-lg text-foreground max-w-xl mb-8 leading-relaxed"
             >
-              CSE Undergrad at BMSIT&M | Member @ Innovation Council (IIC) BMSIT | Exploring Innovation and Startups | NCC
+              CSE Undergrad at BMSIT&M | Member @ Innovation Council (IIC) BMSIT&M | Exploring Innovation and Startups | NCC
             </motion.p>
 
             {/* CTA Buttons */}
@@ -62,7 +62,7 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
                 onClick={() => { window.scrollTo({ top: 0, behavior: "instant" }); onNavigate("projects"); }}
                 className="px-6 sm:px-8 py-5 sm:py-6 text-base sm:text-lg font-semibold bg-primary text-primary-foreground hover:bg-primary/90 glow transition-all duration-300 hover:scale-105"
               >
-                See What I'm Building
+                See What I am Building
               </Button>
 
               <Button
