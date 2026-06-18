@@ -67,6 +67,13 @@ import anveshanaFinale3 from "@/assets/activities/anveshana-finale-3.jpg";
 import anveshanaFinale4 from "@/assets/activities/anveshana-finale-4.jpg";
 import anveshanaFinale5 from "@/assets/activities/anveshana-finale-5.jpg";
 
+import runner1Asset from "@/assets/activities/runner-1.png.asset.json";
+import runner2Asset from "@/assets/activities/runner-2.png.asset.json";
+import runner3Asset from "@/assets/activities/runner-3.png.asset.json";
+const runner1 = runner1Asset.url;
+const runner2 = runner2Asset.url;
+const runner3 = runner3Asset.url;
+
 interface Activity {
   id: string;
   title: string;
