@@ -1,22 +1,32 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Rocket, Award, BookOpen, MapPin, GraduationCap, Target, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ActiveSection } from "@/pages/Index";
 import { MotivationalQuote } from "@/components/MotivationalQuote";
+import { ImageGalleryModal } from "@/components/ImageGalleryModal";
 import heroCollage from "@/assets/hero-collage-new.png";
+import run1 from "@/assets/running/run-1.png.asset.json";
+import run2 from "@/assets/running/run-2.png.asset.json";
+import run3 from "@/assets/running/run-3.png.asset.json";
 
 interface HeroSectionProps {
   onNavigate: (section: ActiveSection) => void;
 }
 
+const runnerGallery = [run1.url, run2.url, run3.url];
+
 const stats = [
   { value: "3+", label: "Years Coding" },
   { value: "NCC", label: "Cadet Corps" },
   { value: "IIC", label: "Innovation Council" },
-  { value: "Runner", label: "5K • Sub-20" }
+  { value: "Runner", label: "5K • Sub-20", gallery: runnerGallery },
 ];
 
+
 export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
+  const [galleryImages, setGalleryImages] = useState<string[] | null>(null);
+
   return (
     <section className="relative min-h-[calc(100vh-5rem)] flex items-center justify-center overflow-hidden py-8 sm:py-12">
       <div className="relative z-10 section-container">
@@ -103,22 +113,29 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
               <span className="text-sm font-semibold text-primary uppercase tracking-wider">My Activities</span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {stats.map((stat, index) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 1.3 + index * 0.1 }}
-                  className="text-center p-4 rounded-xl glass border border-border/50"
-                >
-                  <div className="text-2xl sm:text-3xl font-bold text-primary mb-1">
-                    {stat.value}
-                  </div>
-                  <div className="text-xs sm:text-sm text-muted-foreground">
-                    {stat.label}
-                  </div>
-                </motion.div>
-              ))}
+              {stats.map((stat, index) => {
+                const clickable = !!stat.gallery;
+                return (
+                  <motion.div
+                    key={stat.label}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 1.3 + index * 0.1 }}
+                    onClick={clickable ? () => setGalleryImages(stat.gallery!) : undefined}
+                    className={`text-center p-4 rounded-xl glass border border-border/50 transition-all ${
+                      clickable ? "cursor-pointer hover:border-primary hover:shadow-[0_0_18px_rgba(255,183,3,0.25)]" : ""
+                    }`}
+                  >
+                    <div className="text-2xl sm:text-3xl font-bold text-primary mb-1">
+                      {stat.value}
+                    </div>
+                    <div className="text-xs sm:text-sm text-muted-foreground">
+                      {stat.label}
+                    </div>
+                  </motion.div>
+                );
+              })}
+
             </div>
           </div>
         </motion.div>
@@ -153,6 +170,16 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
           </button>
         </motion.div>
       </div>
+
+      <AnimatePresence>
+        {galleryImages && (
+          <ImageGalleryModal
+            images={galleryImages}
+            onClose={() => setGalleryImages(null)}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 };
+
