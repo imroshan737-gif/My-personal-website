@@ -170,6 +170,16 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
           </button>
         </motion.div>
       </div>
+
+      <AnimatePresence>
+        {galleryImages && (
+          <ImageGalleryModal
+            images={galleryImages}
+            onClose={() => setGalleryImages(null)}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 };
+
