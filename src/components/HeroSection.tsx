@@ -25,6 +25,8 @@ const stats = [
 
 
 export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
+  const [galleryImages, setGalleryImages] = useState<string[] | null>(null);
+
   return (
     <section className="relative min-h-[calc(100vh-5rem)] flex items-center justify-center overflow-hidden py-8 sm:py-12">
       <div className="relative z-10 section-container">
