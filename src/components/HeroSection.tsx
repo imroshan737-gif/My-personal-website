@@ -6,15 +6,15 @@ import { ActiveSection } from "@/pages/Index";
 import { MotivationalQuote } from "@/components/MotivationalQuote";
 import { ImageGalleryModal } from "@/components/ImageGalleryModal";
 import heroCollage from "@/assets/hero-collage-new.png";
-import run1 from "@/assets/running/run-1.png.asset.json";
-import run2 from "@/assets/running/run-2.png.asset.json";
-import run3 from "@/assets/running/run-3.png.asset.json";
+import run1 from "@/assets/running/run-1.png";
+import run2 from "@/assets/running/run-2.png";
+import run3 from "@/assets/running/run-3.png";
 
 interface HeroSectionProps {
   onNavigate: (section: ActiveSection) => void;
 }
 
-const runnerGallery = [run1.url, run2.url, run3.url];
+const runnerGallery = [run1, run2, run3];
 
 const stats = [
   { value: "3+", label: "Years Coding" },
