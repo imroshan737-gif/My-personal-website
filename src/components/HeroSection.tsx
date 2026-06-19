@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Rocket, Award, BookOpen, MapPin, GraduationCap, Target, Zap } from "lucide-react";
+import { MapPin, GraduationCap, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ActiveSection } from "@/pages/Index";
 import { MotivationalQuote } from "@/components/MotivationalQuote";
@@ -140,35 +140,6 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
           </div>
         </motion.div>
 
-        {/* Quick Links */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1.7 }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-6"
-        >
-          <button
-            onClick={() => { window.scrollTo({ top: 0, behavior: "instant" }); onNavigate("projects"); }}
-            className="flex items-center gap-2.5 px-6 py-3 text-base font-medium text-foreground rounded-xl border border-border/60 glass hover:border-primary hover:shadow-[0_0_18px_rgba(255,183,3,0.2)] hover:text-primary transition-all duration-300"
-          >
-            <Rocket className="w-4.5 h-4.5" />
-            Projects
-          </button>
-          <button
-            onClick={() => { window.scrollTo({ top: 0, behavior: "instant" }); onNavigate("activities"); }}
-            className="flex items-center gap-2.5 px-6 py-3 text-base font-medium text-foreground rounded-xl border border-border/60 glass hover:border-primary hover:shadow-[0_0_18px_rgba(255,183,3,0.2)] hover:text-primary transition-all duration-300"
-          >
-            <Award className="w-4.5 h-4.5" />
-            Activities
-          </button>
-          <button
-            onClick={() => { window.scrollTo({ top: 0, behavior: "instant" }); onNavigate("about"); }}
-            className="flex items-center gap-2.5 px-6 py-3 text-base font-medium text-foreground rounded-xl border border-border/60 glass hover:border-primary hover:shadow-[0_0_18px_rgba(255,183,3,0.2)] hover:text-primary transition-all duration-300"
-          >
-            <BookOpen className="w-4.5 h-4.5" />
-            About
-          </button>
-        </motion.div>
       </div>
 
       <AnimatePresence>
