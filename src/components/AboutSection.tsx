@@ -1,6 +1,6 @@
 
 import { motion } from "framer-motion";
-import { Target, Lightbulb, Code, Heart, GraduationCap, Shield, Plane, Award, BookOpen, Users } from "lucide-react";
+import { Target, Lightbulb, Code, Heart, GraduationCap, Shield, Plane, Award, BookOpen, Footprints } from "lucide-react";
 
 const skills = ["Event Marketing", "Interpersonal Skills", "Adaptability", "Time Management", "Event Planning", "Teamwork", "Python", "Generative AI"];
 const interests = ["Artificial Intelligence", "MERN Stack", "Open Source", "DevOps", "Cloud Computing", "Blockchain", "Web3"];
@@ -8,7 +8,7 @@ const interests = ["Artificial Intelligence", "MERN Stack", "Open Source", "DevO
 const highlights = [
   { icon: GraduationCap, label: "CSE Student", detail: "BMSIT&M" },
   { icon: Shield, label: "NCC Cadet", detail: "National Cadet Corps" },
-  { icon: running, label: "Runner", detail: "5K sub-20" },
+  { icon: Footprints, label: "Runner", detail: "5K sub-20" },
   { icon: Award, label: "IIC Member", detail: "Innovation Council" },
   { icon: Plane, label: "Aspiring", detail: "Fighter Pilot" },
 ];
@@ -174,23 +174,6 @@ export const AboutSection = () => {
               </div>
             </div>
 
-            {/* What Drives Me */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.6 }}
-              className={cardBase}
-            >
-              <div className="flex items-center gap-3 mb-4">
-                <div className="p-2 rounded-lg bg-primary/10 border border-primary/20">
-                  <Users className="w-5 h-5 text-primary" />
-                </div>
-                <h3 className="text-xl font-semibold">What Drives Me</h3>
-              </div>
-              <p className="text-foreground/75 text-base leading-relaxed">
-                Being part of something bigger than myself — whether it's marching with fellow cadets, collaborating on tech projects, or organizing events that create real impact. Every experience is a step toward becoming someone who can lead with integrity and serve with pride.
-              </p>
-            </motion.div>
 
             {/* Guiding Principle Quote */}
             <motion.div
