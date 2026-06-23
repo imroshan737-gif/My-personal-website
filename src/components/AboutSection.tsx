@@ -146,7 +146,7 @@ export const AboutSection = () => {
                 <h3 className="text-xl font-semibold">Philosophy</h3>
               </div>
               <p className="text-foreground/75 text-base leading-relaxed">
-                Discipline builds character, learning builds knowledge, and consistent effort leads to real growth. Staying focused, putting in the work, and improving every day are what turn goals into results.
+                I believe in showing up, putting in the work, and improving every day. Whether I'm in uniform, working on a project, or collaborating with a team, I value experiences that push me beyond my comfort zone, challenge my perspective, and encourage continuous learning. Each experience helps me build resilience, strengthen my character, and grow both personally and professionally.
               </p>
             </motion.div>
 
