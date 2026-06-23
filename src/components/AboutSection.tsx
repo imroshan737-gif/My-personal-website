@@ -79,7 +79,7 @@ export const AboutSection = () => {
                 <h3 className="text-xl font-semibold">Introduction</h3>
               </div>
               <p className="text-foreground/75 text-base leading-relaxed">
-                I am a Computer Science Engineering student at BMS Institute of Technology and Management with a strong interest in learning through real-world exposure. My journey is shaped by active involvement in the Institution's Innovation Council and the National Cadet Corps — where discipline, leadership, and teamwork extend well beyond the classroom.
+                I'm a Computer Science Engineering student at BMS Institute of Technology and Management. Along with my coursework, I've been involved in the Institution's Innovation Council and the National Cadet Corps. Through these experiences, I've had the chance to work with different teams, take initiative, and build discipline and leadership skills, which have contributed significantly to my overall development.
               </p>
             </div>
 
