@@ -174,23 +174,6 @@ export const AboutSection = () => {
               </div>
             </div>
 
-            {/* What Drives Me */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.6 }}
-              className={cardBase}
-            >
-              <div className="flex items-center gap-3 mb-4">
-                <div className="p-2 rounded-lg bg-primary/10 border border-primary/20">
-                  <Users className="w-5 h-5 text-primary" />
-                </div>
-                <h3 className="text-xl font-semibold">What Drives Me</h3>
-              </div>
-              <p className="text-foreground/75 text-base leading-relaxed">
-                Being part of something bigger than myself — whether it's marching with fellow cadets, collaborating on tech projects, or organizing events that create real impact. Every experience is a step toward becoming someone who can lead with integrity and serve with pride.
-              </p>
-            </motion.div>
 
             {/* Guiding Principle Quote */}
             <motion.div
