@@ -1,6 +1,6 @@
 
 import { motion } from "framer-motion";
-import { Target, Lightbulb, Code, Heart, GraduationCap, Shield, Plane, Award, BookOpen, Users } from "lucide-react";
+import { Target, Lightbulb, Code, Heart, GraduationCap, Shield, Plane, Award, BookOpen, Footprints } from "lucide-react";
 
 const skills = ["Event Marketing", "Interpersonal Skills", "Adaptability", "Time Management", "Event Planning", "Teamwork", "Python", "Generative AI"];
 const interests = ["Artificial Intelligence", "MERN Stack", "Open Source", "DevOps", "Cloud Computing", "Blockchain", "Web3"];
@@ -8,7 +8,7 @@ const interests = ["Artificial Intelligence", "MERN Stack", "Open Source", "DevO
 const highlights = [
   { icon: GraduationCap, label: "CSE Student", detail: "BMSIT&M" },
   { icon: Shield, label: "NCC Cadet", detail: "National Cadet Corps" },
-  { icon: running, label: "Runner", detail: "5K sub-20" },
+  { icon: Footprints, label: "Runner", detail: "5K sub-20" },
   { icon: Award, label: "IIC Member", detail: "Innovation Council" },
   { icon: Plane, label: "Aspiring", detail: "Fighter Pilot" },
 ];
