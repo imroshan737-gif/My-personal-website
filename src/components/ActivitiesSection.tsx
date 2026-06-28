@@ -67,6 +67,10 @@ import anveshanaFinale3 from "@/assets/activities/anveshana-finale-3.jpg";
 import anveshanaFinale4 from "@/assets/activities/anveshana-finale-4.jpg";
 import anveshanaFinale5 from "@/assets/activities/anveshana-finale-5.jpg";
 
+import plantation1 from "@/assets/activities/plantation-1.png.asset.json";
+import plantation2 from "@/assets/activities/plantation-2.png.asset.json";
+import plantation3 from "@/assets/activities/plantation-3.png.asset.json";
+
 interface Activity {
   id: string;
   title: string;
@@ -79,6 +83,16 @@ interface Activity {
 }
 
 const activities: Activity[] = [
+  {
+    id: "plantation-drive",
+    title: "Bengaluru's Largest Plantation Drive",
+    description: "Took part in Bengaluru's largest plantation drive — a movement to contribute towards creating a greener and healthier city. As part of the 15 Lakh Native Saplings campaign, we visited the planting site and planted many kinds of native saplings, working together for a greener legacy.",
+    category: "ncc",
+    date_text: "2025",
+    icon: TreePine,
+    coverImage: plantation2.url,
+    galleryImages: [plantation1.url, plantation2.url, plantation3.url],
+  },
   {
     id: "anveshana-finale",
     title: "ANVESHANA 3.0 Grand Finale",
