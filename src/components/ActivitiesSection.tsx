@@ -67,6 +67,10 @@ import anveshanaFinale3 from "@/assets/activities/anveshana-finale-3.jpg";
 import anveshanaFinale4 from "@/assets/activities/anveshana-finale-4.jpg";
 import anveshanaFinale5 from "@/assets/activities/anveshana-finale-5.jpg";
 
+import plantation1 from "@/assets/activities/plantation-1.png.asset.json";
+import plantation2 from "@/assets/activities/plantation-2.png.asset.json";
+import plantation3 from "@/assets/activities/plantation-3.png.asset.json";
+
 interface Activity {
   id: string;
   title: string;
