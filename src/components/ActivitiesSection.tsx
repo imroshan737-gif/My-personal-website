@@ -84,6 +84,16 @@ interface Activity {
 
 const activities: Activity[] = [
   {
+    id: "plantation-drive",
+    title: "Bengaluru's Largest Plantation Drive",
+    description: "Took part in Bengaluru's largest plantation drive — a movement to contribute towards creating a greener and healthier city. As part of the 15 Lakh Native Saplings campaign, we visited the planting site and planted many kinds of native saplings, working together for a greener legacy.",
+    category: "ncc",
+    date_text: "2025",
+    icon: TreePine,
+    coverImage: plantation2.url,
+    galleryImages: [plantation1.url, plantation2.url, plantation3.url],
+  },
+  {
     id: "anveshana-finale",
     title: "ANVESHANA 3.0 Grand Finale",
     description: "The grand finale of ANVESHANA 3.0 — a national-level prototype competition where students from across the country came to showcase their innovations. The event was a massive success, bringing together brilliant minds and groundbreaking ideas.",
