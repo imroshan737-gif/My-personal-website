@@ -382,8 +382,9 @@ const ActivityCard = ({ activity, index }: { activity: Activity; index: number }
             {activity.description}
           </p>
           {hasGallery && (
-            <p className="text-primary text-xs mt-3 font-medium">Click to view photos →</p>
+            <p className="text-primary text-xs mt-auto pt-3 font-medium">Click to view photos →</p>
           )}
+
         </div>
       </motion.div>
 
