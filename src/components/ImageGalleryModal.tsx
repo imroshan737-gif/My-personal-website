@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -8,17 +8,31 @@ interface ImageGalleryModalProps {
   onClose: () => void;
 }
 
+const isVideo = (src: string) => /\.(mp4|webm|mov|ogg)(\?|$)/i.test(src);
+
 export const ImageGalleryModal = ({ images, initialIndex = 0, onClose }: ImageGalleryModalProps) => {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
 
-  const goNext = (e: React.MouseEvent) => {
-    e.stopPropagation();
+  const goNext = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
     setCurrentIndex((prev) => (prev + 1) % images.length);
   };
-  const goPrev = (e: React.MouseEvent) => {
-    e.stopPropagation();
+  const goPrev = (e?: React.MouseEvent) => {
+    e?.stopPropagation();
     setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
   };
+
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      else if (e.key === "ArrowRight") goNext();
+      else if (e.key === "ArrowLeft") goPrev();
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [onClose]);
+
+  const currentSrc = images[currentIndex];
 
   return (
     <motion.div
@@ -48,15 +62,29 @@ export const ImageGalleryModal = ({ images, initialIndex = 0, onClose }: ImageGa
         className="relative max-w-3xl w-full flex items-center justify-center"
         onClick={(e) => e.stopPropagation()}
       >
-        <motion.img
-          key={currentIndex}
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.3 }}
-          src={images[currentIndex]}
-          alt={`Gallery image ${currentIndex + 1}`}
-          className="max-w-full max-h-[75vh] rounded-xl object-contain"
-        />
+        {isVideo(currentSrc) ? (
+          <motion.video
+            key={currentIndex}
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.3 }}
+            src={currentSrc}
+            controls
+            autoPlay
+            playsInline
+            className="max-w-full max-h-[75vh] rounded-xl object-contain bg-black"
+          />
+        ) : (
+          <motion.img
+            key={currentIndex}
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.3 }}
+            src={currentSrc}
+            alt={`Gallery item ${currentIndex + 1}`}
+            className="max-w-full max-h-[75vh] rounded-xl object-contain"
+          />
+        )}
       </div>
 
       {images.length > 1 && (

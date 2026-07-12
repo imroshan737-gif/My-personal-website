@@ -9,23 +9,31 @@ import heroCollage from "@/assets/hero-collage-new.png";
 import run1 from "@/assets/running/run-1.png";
 import run2 from "@/assets/running/run-2.png";
 import run3 from "@/assets/running/run-3.png";
+import run4 from "@/assets/running/run-4.png";
 import ncc1 from "@/assets/ncc-local/ncc-1.png";
 import ncc2 from "@/assets/ncc-local/ncc-2.png";
 import ncc3 from "@/assets/ncc-local/ncc-3.png";
 import ncc4 from "@/assets/ncc-local/ncc-4.png";
 import ncc5 from "@/assets/ncc-local/ncc-5.png";
+import ncc6 from "@/assets/ncc-local/ncc-6.png";
+import iic1 from "@/assets/iic-local/iic-1.png";
+import iic2 from "@/assets/iic-local/iic-2.png";
+import iic3 from "@/assets/iic-local/iic-3.png";
+import iic4 from "@/assets/iic-local/iic-4.png";
+import iic5 from "@/assets/iic-local/iic-5.mp4";
 
 interface HeroSectionProps {
   onNavigate: (section: ActiveSection) => void;
 }
 
-const runnerGallery = [run1, run2, run3];
-const nccGallery = [ncc1, ncc2, ncc3, ncc4, ncc5];
+const runnerGallery = [run1, run2, run3, run4];
+const nccGallery = [ncc1, ncc2, ncc3, ncc4, ncc5, ncc6];
+const iicGallery = [iic1, iic2, iic3, iic4, iic5];
 
 const stats = [
   { value: "3+", label: "Years Coding" },
   { value: "NCC", label: "Cadet Corps", gallery: nccGallery },
-  { value: "IIC", label: "Innovation Council" },
+  { value: "IIC", label: "Innovation Council", gallery: iicGallery },
   { value: "Runner", label: "5K • Sub-20", gallery: runnerGallery },
 ];
 
