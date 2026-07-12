@@ -88,6 +88,16 @@ interface Activity {
 
 const activities: Activity[] = [
   {
+    id: "ibc-training",
+    title: "Pre IBC-RDC Training Camp",
+    description: "A rigorous training camp conducted by the 7 KAR Battalion at Brindavan Group of Institutions, held from 29th June to 7th July, to prepare cadets for the upcoming IBC camp.",
+    category: "ncc",
+    date_text: "Jun–Jul 2025",
+    icon: Shield,
+    coverImage: ibc1.url,
+    galleryImages: [ibc1.url, ibc2.url, ibc3.url],
+  },
+  {
     id: "plantation-drive",
     title: "Bengaluru's Largest Plantation Drive",
     description: "Took part in Bengaluru's largest plantation drive — a movement to contribute towards creating a greener and healthier city. As part of the 15 Lakh Native Saplings campaign, we visited the planting site and planted many kinds of native saplings, working together for a greener legacy.",
