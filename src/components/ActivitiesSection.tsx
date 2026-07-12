@@ -71,6 +71,10 @@ import plantation1 from "@/assets/activities/plantation-1.png.asset.json";
 import plantation2 from "@/assets/activities/plantation-2.png.asset.json";
 import plantation3 from "@/assets/activities/plantation-3.png.asset.json";
 
+import ibc1 from "@/assets/activities/ibc-1.png.asset.json";
+import ibc2 from "@/assets/activities/ibc-2.png.asset.json";
+import ibc3 from "@/assets/activities/ibc-3.png.asset.json";
+
 interface Activity {
   id: string;
   title: string;
