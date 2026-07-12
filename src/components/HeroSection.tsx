@@ -9,18 +9,18 @@ import heroCollage from "@/assets/hero-collage-new.png";
 import run1 from "@/assets/running/run-1.png";
 import run2 from "@/assets/running/run-2.png";
 import run3 from "@/assets/running/run-3.png";
-import ncc1 from "@/assets/ncc/ncc-1.png.asset.json";
-import ncc2 from "@/assets/ncc/ncc-2.png.asset.json";
-import ncc3 from "@/assets/ncc/ncc-3.png.asset.json";
-import ncc4 from "@/assets/ncc/ncc-4.png.asset.json";
-import ncc5 from "@/assets/ncc/ncc-5.png.asset.json";
+import ncc1 from "@/assets/ncc-local/ncc-1.png";
+import ncc2 from "@/assets/ncc-local/ncc-2.png";
+import ncc3 from "@/assets/ncc-local/ncc-3.png";
+import ncc4 from "@/assets/ncc-local/ncc-4.png";
+import ncc5 from "@/assets/ncc-local/ncc-5.png";
 
 interface HeroSectionProps {
   onNavigate: (section: ActiveSection) => void;
 }
 
 const runnerGallery = [run1, run2, run3];
-const nccGallery = [ncc1.url, ncc2.url, ncc3.url, ncc4.url, ncc5.url];
+const nccGallery = [ncc1, ncc2, ncc3, ncc4, ncc5];
 
 const stats = [
   { value: "3+", label: "Years Coding" },
