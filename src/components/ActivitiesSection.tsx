@@ -71,6 +71,10 @@ import plantation1 from "@/assets/activities/plantation-1.png.asset.json";
 import plantation2 from "@/assets/activities/plantation-2.png.asset.json";
 import plantation3 from "@/assets/activities/plantation-3.png.asset.json";
 
+import ibc1 from "@/assets/activities/ibc-1.png.asset.json";
+import ibc2 from "@/assets/activities/ibc-2.png.asset.json";
+import ibc3 from "@/assets/activities/ibc-3.png.asset.json";
+
 interface Activity {
   id: string;
   title: string;
@@ -83,6 +87,16 @@ interface Activity {
 }
 
 const activities: Activity[] = [
+  {
+    id: "ibc-training",
+    title: "Pre IBC-RDC Training Camp",
+    description: "A rigorous training camp conducted by the 7 KAR Battalion at Brindavan Group of Institutions, held from 29th June to 7th July, to prepare cadets for the upcoming IBC camp.",
+    category: "ncc",
+    date_text: "Jun–Jul 2025",
+    icon: Shield,
+    coverImage: ibc1.url,
+    galleryImages: [ibc1.url, ibc2.url, ibc3.url],
+  },
   {
     id: "plantation-drive",
     title: "Bengaluru's Largest Plantation Drive",
