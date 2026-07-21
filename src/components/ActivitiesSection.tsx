@@ -67,13 +67,13 @@ import anveshanaFinale3 from "@/assets/activities/anveshana-finale-3.jpg";
 import anveshanaFinale4 from "@/assets/activities/anveshana-finale-4.jpg";
 import anveshanaFinale5 from "@/assets/activities/anveshana-finale-5.jpg";
 
-import plantation1 from "@/assets/activities/plantation-1.png.asset.json";
-import plantation2 from "@/assets/activities/plantation-2.png.asset.json";
-import plantation3 from "@/assets/activities/plantation-3.png.asset.json";
+import plantation1 from "@/assets/activities-local/plantation-1.png";
+import plantation2 from "@/assets/activities-local/plantation-2.png";
+import plantation3 from "@/assets/activities-local/plantation-3.png";
 
-import ibc1 from "@/assets/activities/ibc-1.png.asset.json";
-import ibc2 from "@/assets/activities/ibc-2.png.asset.json";
-import ibc3 from "@/assets/activities/ibc-3.png.asset.json";
+import ibc1 from "@/assets/activities-local/ibc-1.png";
+import ibc2 from "@/assets/activities-local/ibc-2.png";
+import ibc3 from "@/assets/activities-local/ibc-3.png";
 
 interface Activity {
   id: string;
@@ -90,12 +90,12 @@ const activities: Activity[] = [
   {
     id: "ibc-training",
     title: "Pre IBC-RDC Training Camp",
-    description: "A rigorous training camp conducted by the 7 KAR Battalion at Brindavan Group of Institutions, held from 29th June to 7th July, to prepare cadets for the upcoming IBC camp.",
+    description: "A rigorous training camp conducted by the 7 KAR Battalion at Brindavan Group of Institutions, held from 29th June to 7th July, to prepare cadets for the upcoming IBC camp while strengthening discipline, teamwork, and endurance under demanding training conditions.",
     category: "ncc",
     date_text: "Jun–Jul 2025",
     icon: Shield,
-    coverImage: ibc1.url,
-    galleryImages: [ibc1.url, ibc2.url, ibc3.url],
+    coverImage: ibc1,
+    galleryImages: [ibc1, ibc2, ibc3],
   },
   {
     id: "plantation-drive",
@@ -104,8 +104,8 @@ const activities: Activity[] = [
     category: "ncc",
     date_text: "2025",
     icon: TreePine,
-    coverImage: plantation2.url,
-    galleryImages: [plantation1.url, plantation2.url, plantation3.url],
+    coverImage: plantation2,
+    galleryImages: [plantation1, plantation2, plantation3],
   },
   {
     id: "anveshana-finale",
