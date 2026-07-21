@@ -3,10 +3,10 @@
 // supabase function: mcp
 // Bundled from src/lib/mcp/index.ts by @lovable.dev/mcp-js.
 // src/lib/mcp/index.ts
-import { defineMcp } from "npm:@lovable.dev/mcp-js@0.22.1";
+import { defineMcp } from "npm:@lovable.dev/mcp-js@0.22.2";
 
 // src/lib/mcp/tools/get-about.ts
-import { defineTool } from "npm:@lovable.dev/mcp-js@0.22.1";
+import { defineTool } from "npm:@lovable.dev/mcp-js@0.22.2";
 var get_about_default = defineTool({
   name: "get_about",
   title: "Get About",
@@ -29,7 +29,7 @@ var get_about_default = defineTool({
 });
 
 // src/lib/mcp/tools/list-projects.ts
-import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.22.1";
+import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.22.2";
 var projects = [
   {
     id: "micromuse",
@@ -66,7 +66,7 @@ var list_projects_default = defineTool2({
 });
 
 // src/lib/mcp/tools/list-activities.ts
-import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@0.22.1";
+import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@0.22.2";
 var activities = [
   { title: "ANVESHANA 3.0 Grand Finale", category: "Innovation", description: "National-level prototype competition where students from across the country came together; the event was a huge success." },
   { title: "Pre IBC-RDC Training Camp", category: "NCC", description: "Training camp by 7 KAR Battalion at Brindavan Group of Institutions (29 June \u2013 7 July) preparing cadets for the IBC camp." },
@@ -97,7 +97,7 @@ var list_activities_default = defineTool3({
 });
 
 // src/lib/mcp/tools/get-stats.ts
-import { defineTool as defineTool4 } from "npm:@lovable.dev/mcp-js@0.22.1";
+import { defineTool as defineTool4 } from "npm:@lovable.dev/mcp-js@0.22.2";
 var get_stats_default = defineTool4({
   name: "get_stats",
   title: "Get Stats",
@@ -119,7 +119,7 @@ var get_stats_default = defineTool4({
 });
 
 // src/lib/mcp/tools/get-contact.ts
-import { defineTool as defineTool5 } from "npm:@lovable.dev/mcp-js@0.22.1";
+import { defineTool as defineTool5 } from "npm:@lovable.dev/mcp-js@0.22.2";
 var get_contact_default = defineTool5({
   name: "get_contact",
   title: "Get Contact",
@@ -149,5 +149,5 @@ var mcp_default = defineMcp({
 });
 
 // lovable-mcp-supabase-entry.ts
-import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@0.22.1/stacks/supabase";
+import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@0.22.2/stacks/supabase";
 Deno.serve(createSupabaseHandler(mcp_default, { functionName: "mcp" }));
