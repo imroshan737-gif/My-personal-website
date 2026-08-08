@@ -27,7 +27,7 @@ interface HeroSectionProps {
   onNavigate: (section: ActiveSection) => void;
 }
 
-const runnerGallery = [run1, run2, run3, run4];
+const runnerGallery = [run1, run2, run5, run3, run4];
 const nccGallery = [ncc1, ncc2, ncc3, ncc4, ncc5, ncc6];
 const iicGallery = [iic1, iic2, iic3, iic4, iic5];
 
