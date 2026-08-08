@@ -74,6 +74,7 @@ import plantation3 from "@/assets/activities-local/plantation-3.png";
 import ibc1 from "@/assets/activities-local/ibc-1.png";
 import ibc2 from "@/assets/activities-local/ibc-2.png";
 import ibc3 from "@/assets/activities-local/ibc-3.png";
+import preIbcOt1 from "@/assets/activities-local/pre-ibc-ot-1.png";
 
 interface Activity {
   id: string;
@@ -87,6 +88,16 @@ interface Activity {
 }
 
 const activities: Activity[] = [
+  {
+    id: "pre-ibc-ot",
+    title: "Pre-IBC OT",
+    description: "The Pre-IBC Obstacle Training at New Horizon School, Hoskote, was exhausting, but that was exactly what made it meaningful. Every obstacle tested our strength, patience, and determination. It pushed us beyond our limits and taught us to keep moving forward, even when giving up felt easier.",
+    category: "ncc",
+    date_text: "2025",
+    icon: Shield,
+    coverImage: preIbcOt1,
+    galleryImages: [preIbcOt1],
+  },
   {
     id: "ibc-training",
     title: "Pre IBC-RDC Training Camp",
