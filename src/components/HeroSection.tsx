@@ -10,6 +10,7 @@ import run1 from "@/assets/running/run-1.png";
 import run2 from "@/assets/running/run-2.png";
 import run3 from "@/assets/running/run-3.png";
 import run4 from "@/assets/running/run-4.png";
+import run5 from "@/assets/running/run-5.png";
 import ncc1 from "@/assets/ncc-local/ncc-1.png";
 import ncc2 from "@/assets/ncc-local/ncc-2.png";
 import ncc3 from "@/assets/ncc-local/ncc-3.png";
