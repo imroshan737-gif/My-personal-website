@@ -76,6 +76,13 @@ import ibc2 from "@/assets/activities-local/ibc-2.png";
 import ibc3 from "@/assets/activities-local/ibc-3.png";
 import preIbcOt1 from "@/assets/activities-local/pre-ibc-ot-1.png";
 
+import independence1 from "@/assets/activities-local/independence-1.jpg";
+import independence2 from "@/assets/activities-local/independence-2.jpg";
+import independence3 from "@/assets/activities-local/independence-3.jpg";
+import independence4 from "@/assets/activities-local/independence-4.jpg";
+import independence5 from "@/assets/activities-local/independence-5.jpg";
+import independence6 from "@/assets/activities-local/independence-6.jpg";
+
 interface Activity {
   id: string;
   title: string;
