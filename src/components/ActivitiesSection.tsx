@@ -96,6 +96,16 @@ interface Activity {
 
 const activities: Activity[] = [
   {
+    id: "independence-day-2026",
+    title: "INDEPENDENCE DAY PARADE 2026",
+    description: "After two weeks of relentless practice — early morning drills, precise formations, and countless repetitions — the Independence Day parade turned out spectacular. Marching with the contingent on that day made every hour of preparation worth it.",
+    category: "ncc",
+    date_text: "2026",
+    icon: Flag,
+    coverImage: independence6,
+    galleryImages: [independence1, independence2, independence3, independence4, independence5, independence6],
+  },
+  {
     id: "anveshana-finale",
     title: "ANVESHANA 3.0 Grand Finale",
     description: "The grand finale of ANVESHANA 3.0 — a national-level prototype competition where students from across the country came to showcase their innovations. The event was a massive success, bringing together brilliant minds and groundbreaking ideas.",
