@@ -76,6 +76,13 @@ import ibc2 from "@/assets/activities-local/ibc-2.png";
 import ibc3 from "@/assets/activities-local/ibc-3.png";
 import preIbcOt1 from "@/assets/activities-local/pre-ibc-ot-1.png";
 
+import independence1 from "@/assets/activities-local/independence-1.jpg";
+import independence2 from "@/assets/activities-local/independence-2.jpg";
+import independence3 from "@/assets/activities-local/independence-3.jpg";
+import independence4 from "@/assets/activities-local/independence-4.jpg";
+import independence5 from "@/assets/activities-local/independence-5.jpg";
+import independence6 from "@/assets/activities-local/independence-6.jpg";
+
 interface Activity {
   id: string;
   title: string;
@@ -88,6 +95,16 @@ interface Activity {
 }
 
 const activities: Activity[] = [
+  {
+    id: "independence-day-2026",
+    title: "INDEPENDENCE DAY PARADE 2026",
+    description: "After two weeks of relentless practice — early morning drills, precise formations, and countless repetitions — the Independence Day parade turned out spectacular. Marching with the contingent on that day made every hour of preparation worth it.",
+    category: "ncc",
+    date_text: "2026",
+    icon: Flag,
+    coverImage: independence6,
+    galleryImages: [independence1, independence2, independence3, independence4, independence5, independence6],
+  },
   {
     id: "anveshana-finale",
     title: "ANVESHANA 3.0 Grand Finale",
