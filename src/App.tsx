@@ -10,15 +10,10 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 
-// 🔥 ADD THIS IMPORT
-import GoldenBackground from "./components/GoldenBackground";
-
 const queryClient = new QueryClient();
 
 const App = () => (
   <>
-    {/* Elegant 3D Golden Background */}
-    <GoldenBackground />
 
     {/* App Content Layer */}
     <div className="relative z-10">
