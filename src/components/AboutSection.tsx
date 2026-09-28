@@ -177,8 +177,6 @@ export const AboutSection = () => {
               transition={{ duration: 0.5, delay: 0.7 }}
               className="relative glass rounded-2xl p-6 border border-primary/20 overflow-hidden"
             >
-              <div className="absolute top-0 right-0 w-40 h-40 bg-primary/8 rounded-full blur-[80px]" />
-              <div className="absolute bottom-0 left-0 w-24 h-24 bg-accent/6 rounded-full blur-[60px]" />
               <div className="relative z-10">
                 <div className="w-8 h-1 bg-primary/40 rounded-full mb-4" />
                 <blockquote className="text-xl italic text-foreground/80 mb-3 leading-relaxed">
