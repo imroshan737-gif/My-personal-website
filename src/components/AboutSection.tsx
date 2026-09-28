@@ -17,10 +17,6 @@ const cardBase = "glass rounded-2xl p-6 border border-border/50 hover:shadow-[0_
 export const AboutSection = () => {
   return (
     <section className="min-h-screen py-20 relative overflow-hidden">
-      <div className="absolute inset-0 -z-10 pointer-events-none">
-        <div className="w-full h-full bg-[radial-gradient(circle_at_70%_30%,rgba(255,183,3,0.08),transparent_40%)]" />
-      </div>
-
       <div className="section-container relative z-10">
         {/* Header */}
         <motion.div
@@ -181,8 +177,6 @@ export const AboutSection = () => {
               transition={{ duration: 0.5, delay: 0.7 }}
               className="relative glass rounded-2xl p-6 border border-primary/20 overflow-hidden"
             >
-              <div className="absolute top-0 right-0 w-40 h-40 bg-primary/8 rounded-full blur-[80px]" />
-              <div className="absolute bottom-0 left-0 w-24 h-24 bg-accent/6 rounded-full blur-[60px]" />
               <div className="relative z-10">
                 <div className="w-8 h-1 bg-primary/40 rounded-full mb-4" />
                 <blockquote className="text-xl italic text-foreground/80 mb-3 leading-relaxed">
