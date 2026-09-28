@@ -17,10 +17,6 @@ const cardBase = "glass rounded-2xl p-6 border border-border/50 hover:shadow-[0_
 export const AboutSection = () => {
   return (
     <section className="min-h-screen py-20 relative overflow-hidden">
-      <div className="absolute inset-0 -z-10 pointer-events-none">
-        <div className="w-full h-full bg-[radial-gradient(circle_at_70%_30%,rgba(255,183,3,0.08),transparent_40%)]" />
-      </div>
-
       <div className="section-container relative z-10">
         {/* Header */}
         <motion.div
