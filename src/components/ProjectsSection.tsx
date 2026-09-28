@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import micromusePreview from "@/assets/micromuse-preview.png";
 import senseuPreview from "@/assets/senseu-preview.png";
 import glucoguardianPreview from "@/assets/glucoguardian-preview.png";
+import nccWebsitePreview from "@/assets/ncc-website-preview.png.asset.json";
 
 interface Project {
   id: string;
@@ -39,6 +40,14 @@ const defaultProjects: Project[] = [
     tech_stack: ["TypeScript", "SQL", "CSS"],
     image_url: glucoguardianPreview,
     live_url: "https://gluco-guardian.vercel.app",
+  },
+  {
+    id: "4",
+    title: "NCC BMSITM Website",
+    description: "Built jointly with my NCC seniors — a website that showcases every piece of information, achievements, and history of NCC BMSIT&M (39/17 NCC Company).",
+    tech_stack: ["React", "TypeScript", "Tailwind CSS"],
+    image_url: nccWebsitePreview.url,
+    live_url: "https://ncc-bmsitm.vercel.app/",
   },
 ];
 

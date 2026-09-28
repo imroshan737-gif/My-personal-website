@@ -51,6 +51,13 @@ var projects = [
     description: "GlucoGuardian is an AI-powered web app that predicts low blood sugar episodes up to 60 minutes early \u2014 helping diabetics stay safe through real-time risk alerts and personalized health insights.",
     tech_stack: ["TypeScript", "SQL", "CSS"],
     live_url: "https://gluco-guardian.vercel.app"
+  },
+  {
+    id: "ncc-bmsitm",
+    title: "NCC BMSITM Website",
+    description: "Built jointly with NCC seniors \u2014 a website that showcases every piece of information, achievements, and history of NCC BMSIT&M (39/17 NCC Company).",
+    tech_stack: ["React", "TypeScript", "Tailwind CSS"],
+    live_url: "https://ncc-bmsitm.vercel.app/"
   }
 ];
 var list_projects_default = defineTool2({
