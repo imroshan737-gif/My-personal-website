@@ -25,6 +25,14 @@ const projects = [
     tech_stack: ["TypeScript", "SQL", "CSS"],
     live_url: "https://gluco-guardian.vercel.app",
   },
+  {
+    id: "ncc-bmsitm",
+    title: "NCC BMSITM Website",
+    description:
+      "Built jointly with NCC seniors — a website that showcases every piece of information, achievements, and history of NCC BMSIT&M (39/17 NCC Company).",
+    tech_stack: ["React", "TypeScript", "Tailwind CSS"],
+    live_url: "https://ncc-bmsitm.vercel.app/",
+  },
 ];
 
 export default defineTool({
