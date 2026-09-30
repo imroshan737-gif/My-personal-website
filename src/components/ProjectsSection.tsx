@@ -45,7 +45,7 @@ const defaultProjects: Project[] = [
     id: "4",
     title: "NCC BMSITM Website",
     description: "Built jointly with my NCC seniors — a website that showcases every piece of information, achievements, and history of NCC BMSIT&M (39/17 NCC Company).",
-    tech_stack: ["React", "CSS", "Tailwind CSS"],
+    tech_stack: ["HTML", "CSS", "Javascript"],
     image_url: nccWebsitePreview.url,
     live_url: "https://ncc-bmsitm.vercel.app/",
   },
