@@ -6,7 +6,7 @@ const projects = [
     title: "MicroMuse - 10 Minutes to Mastery",
     description:
       "MicroMuse is a web-based platform that builds creative habits and productivity through 10–15 minute daily micro-commitments, helping users consistently grow in music, art, writing, fitness, speaking, photography, and more.",
-    tech_stack: ["React", "TypeScript", "Tailwind CSS"],
+    tech_stack: ["HTML", "CSS", "Javascript"],
     live_url: "https://micromuse.vercel.app",
   },
   {
