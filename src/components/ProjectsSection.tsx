@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ExternalLink, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import senseuPreview from "@/assets/senseu-preview.png";
 import micromuseCover from "@/assets/micromuse-cover.png.asset.json";
 import glucoguardianCover from "@/assets/gluco-guardian-cover.png.asset.json";
 import nccWebsitePreview from "@/assets/ncc-website-preview.png.asset.json";
