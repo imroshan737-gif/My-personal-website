@@ -22,7 +22,7 @@ const defaultProjects: Project[] = [
     title: "MicroMuse - 10 Minutes to Mastery",
     description: "MicroMuse is a web-based platform that builds creative habits and productivity through 10–15 minute daily micro-commitments, helping users consistently grow in music, art, writing, fitness, speaking, photography, and more everywhere.",
     tech_stack: ["React", "CSS", "Javascript\n"],
-    image_url: micromusePreview,
+    image_url: micromuseCover.url,
     live_url: "https://micromuse.vercel.app",
   },
   {
@@ -38,7 +38,7 @@ const defaultProjects: Project[] = [
     title: "GlucoGuardian",
     description: "GlucoGuardian is an AI-powered web app that predicts low blood sugar episodes up to 60 minutes early — helping diabetics stay safe through real-time risk alerts and personalized health insights.",
     tech_stack: ["TypeScript", "SQL", "CSS"],
-    image_url: glucoguardianPreview,
+    image_url: glucoguardianCover.url,
     live_url: "https://gluco-guardian.vercel.app",
   },
   {
