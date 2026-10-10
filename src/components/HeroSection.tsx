@@ -73,7 +73,7 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
               transition={{ duration: 0.8, delay: 0.9 }}
               className="text-base sm:text-lg text-foreground max-w-xl mb-8 leading-relaxed"
             >
-              CSE Undergrad at BMSIT&M | Member @ Innovation Council (IIC) BMSIT&M | Exploring Innovation and Startups | NCC
+              CSE Undergrad at BMSIT&M | General Manager @ Innovation Council (IIC) BMSIT&M | Exploring Innovation and Startups | NCC
             </motion.p>
 
             {/* CTA Buttons */}
