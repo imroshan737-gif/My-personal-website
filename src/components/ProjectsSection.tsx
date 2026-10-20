@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
 import { ExternalLink, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import senseuPreview from "@/assets/senseu-preview.png";
-import micromuseCover from "@/assets/micromuse-cover.png.asset.json";
-import glucoguardianCover from "@/assets/gluco-guardian-cover.png.asset.json";
-import nccWebsitePreview from "@/assets/ncc-website-preview.png.asset.json";
+import senseuPreview from "@/assets/senseu.png";
+import micromuseCover from "@/assets/micromuse.png";
+import glucoguardianCover from "@/assets/glucoguardian.png";
+import nccWebsitePreview from "@/assets/NCC.png";
 
 interface Project {
   id: string;
@@ -21,8 +21,8 @@ const defaultProjects: Project[] = [
     id: "1",
     title: "MicroMuse - 10 Minutes to Mastery",
     description: "MicroMuse is a web-based platform that builds creative habits and productivity through 10–15 minute daily micro-commitments, helping users consistently grow in music, art, writing, fitness, speaking, photography, and more everywhere.",
-    tech_stack: ["React", "CSS", "Javascript\n"],
-    image_url: micromuseCover.url,
+    tech_stack: ["React", "CSS", "Javascript"],
+    image_url: micromuseCover,
     live_url: "https://micromuse.vercel.app",
   },
   {
@@ -38,7 +38,7 @@ const defaultProjects: Project[] = [
     title: "GlucoGuardian",
     description: "GlucoGuardian is an AI-powered web app that predicts low blood sugar episodes up to 60 minutes early — helping diabetics stay safe through real-time risk alerts and personalized health insights.",
     tech_stack: ["TypeScript", "SQL", "CSS"],
-    image_url: glucoguardianCover.url,
+    image_url: glucoguardianCover,
     live_url: "https://gluco-guardian.vercel.app",
   },
   {
@@ -46,7 +46,7 @@ const defaultProjects: Project[] = [
     title: "NCC BMSITM Website",
     description: "Built jointly with my NCC seniors — a website that showcases every piece of information, achievements, and history of NCC BMSIT&M (39/17 NCC Company).",
     tech_stack: ["HTML", "CSS", "Javascript"],
-    image_url: nccWebsitePreview.url,
+    image_url: nccWebsitePreview,
     live_url: "https://ncc-bmsitm.vercel.app/",
   },
 ];
