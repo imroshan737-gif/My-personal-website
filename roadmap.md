@@ -1,0 +1,3 @@
+- [ ] Refine shared page spacing, typography, responsive behavior, and restrained visual effects while preserving content and functionality.
+- [ ] Increase the existing fighter-jet video opacity from 0.15 to 0.23.
+- [ ] Verify desktop, tablet, and mobile layouts and check the latest build diagnostics.
