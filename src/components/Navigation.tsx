@@ -71,7 +71,7 @@ export const Navigation = ({ activeSection, onNavigate }: NavigationProps) => {
                 {activeSection === item.section && (
                   <motion.div
                     layoutId="activeSection"
-                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary glow-sm"
+                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   />
                 )}

@@ -302,7 +302,7 @@ const ImageGalleryModal = ({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-background/90 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-background/85 p-4"
       onClick={onClose}
     >
       <button
@@ -381,7 +381,7 @@ const ActivityCard = ({ activity, index }: { activity: Activity; index: number }
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: index * 0.1 }}
+        transition={{ duration: 0.3, delay: index * 0.03 }}
         className={`glass rounded-lg overflow-hidden hover-lift border border-border/70 h-full flex flex-col ${
           hasGallery ? "cursor-pointer" : ""
         }`}
@@ -393,17 +393,14 @@ const ActivityCard = ({ activity, index }: { activity: Activity; index: number }
             alt={activity.title}
             className={`w-full h-full object-cover transition-transform duration-500 hover:scale-105 ${activity.title.includes("IIC") ? "object-[center_30%]" : ""}`}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-background/10 to-transparent" />
-          <div className="absolute bottom-3 left-3 flex items-center gap-2">
-            <div className="p-1 rounded-md bg-background/75 border border-border/60">
-              <Icon className="w-4 h-4 text-primary" />
-            </div>
-            <span className="px-2 py-0.5 text-xs font-medium rounded-sm bg-background/75 text-foreground border border-border/60">
+          <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent" />
+          <div className="absolute bottom-3 left-3 flex items-center gap-2 text-shadow-sm">
+            <span className="text-xs font-medium text-foreground">
               {activity.date_text}
             </span>
           </div>
           {hasGallery && (
-            <div className="absolute top-3 right-3 px-2 py-1 text-xs font-medium rounded-sm bg-background/75 text-foreground border border-border/60">
+            <div className="absolute top-3 right-3 text-xs font-medium text-foreground">
               {activity.galleryImages.length} photos
             </div>
           )}

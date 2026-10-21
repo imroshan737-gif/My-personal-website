@@ -56,7 +56,7 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
     <motion.div
       initial={{ opacity: 0, y: 50 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
+      transition={{ duration: 0.35, delay: index * 0.05 }}
       className="group relative glass rounded-lg overflow-hidden hover-lift cursor-pointer"
       onClick={() => project.live_url && window.open(project.live_url, "_blank")}
     >

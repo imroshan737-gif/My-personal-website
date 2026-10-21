@@ -87,17 +87,11 @@ export const AboutSection = () => {
                 </div>
                 <h3 className="text-xl font-semibold">Skills & Expertise</h3>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {skills.map((skill, index) => (
-                  <motion.span
-                    key={skill}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.3, delay: 0.4 + index * 0.04 }}
-                    className="px-2.5 py-1 rounded-md bg-secondary text-secondary-foreground text-xs sm:text-sm font-medium border border-border/70 cursor-default"
-                  >
+              <div className="flex flex-wrap gap-x-4 gap-y-2">
+                {skills.map((skill) => (
+                  <span key={skill} className="text-sm text-secondary-foreground">
                     {skill}
-                  </motion.span>
+                  </span>
                 ))}
               </div>
             </div>
@@ -154,17 +148,11 @@ export const AboutSection = () => {
                 </div>
                 <h3 className="text-xl font-semibold">Interests</h3>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {interests.map((interest, index) => (
-                  <motion.span
-                    key={interest}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.3, delay: 0.55 + index * 0.04 }}
-                    className="px-2.5 py-1 rounded-md bg-secondary text-secondary-foreground text-xs sm:text-sm font-medium border border-border/70 cursor-default"
-                  >
+              <div className="flex flex-wrap gap-x-4 gap-y-2">
+                {interests.map((interest) => (
+                  <span key={interest} className="text-sm text-secondary-foreground">
                     {interest}
-                  </motion.span>
+                  </span>
                 ))}
               </div>
             </div>

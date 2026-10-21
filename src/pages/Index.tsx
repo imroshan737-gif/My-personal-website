@@ -48,8 +48,8 @@ const Index = () => {
       
       {/* Gradient overlays for depth */}
       <div className="fixed inset-0 z-[1] pointer-events-none">
-        <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-transparent to-background/70" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/20 via-transparent to-background/30" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/25 via-transparent to-background/50" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/10 via-transparent to-background/20" />
       </div>
 
       <Navigation activeSection={activeSection} onNavigate={setActiveSection} />
