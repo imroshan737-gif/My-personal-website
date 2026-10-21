@@ -277,14 +277,6 @@ const activities: Activity[] = [
   },
 ];
 
-const categoryColors: Record<string, string> = {
-  ncc: "from-yellow-500/20 to-orange-500/20 border-yellow-500/30",
-  innovation: "from-blue-500/20 to-cyan-500/20 border-blue-500/30",
-  event: "from-green-500/20 to-emerald-500/20 border-green-500/30",
-  military: "from-sky-500/20 to-blue-500/20 border-sky-500/30",
-  workshop: "from-purple-500/20 to-pink-500/20 border-purple-500/30",
-};
-
 const ImageGalleryModal = ({
   images,
   initialIndex,
@@ -375,7 +367,6 @@ const ImageGalleryModal = ({
 
 const ActivityCard = ({ activity, index }: { activity: Activity; index: number }) => {
   const [showGallery, setShowGallery] = useState(false);
-  const colorClass = categoryColors[activity.category] || categoryColors.ncc;
   const Icon = activity.icon;
   const hasGallery = activity.galleryImages.length > 0;
 
@@ -391,7 +382,7 @@ const ActivityCard = ({ activity, index }: { activity: Activity; index: number }
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: index * 0.1 }}
-        className={`glass rounded-2xl overflow-hidden hover-lift border ${colorClass.split(" ")[2]} h-full flex flex-col ${
+        className={`glass rounded-lg overflow-hidden hover-lift border border-border/70 h-full flex flex-col ${
           hasGallery ? "cursor-pointer" : ""
         }`}
         onClick={handleClick}
@@ -402,29 +393,29 @@ const ActivityCard = ({ activity, index }: { activity: Activity; index: number }
             alt={activity.title}
             className={`w-full h-full object-cover transition-transform duration-500 hover:scale-105 ${activity.title.includes("IIC") ? "object-[center_30%]" : ""}`}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-background/10 to-transparent" />
           <div className="absolute bottom-3 left-3 flex items-center gap-2">
-            <div className="p-1.5 rounded-lg bg-primary/20 backdrop-blur-sm border border-primary/20">
+            <div className="p-1 rounded-md bg-background/75 border border-border/60">
               <Icon className="w-4 h-4 text-primary" />
             </div>
-            <span className="px-2 py-0.5 text-xs font-medium rounded-full bg-primary/20 backdrop-blur-sm text-primary border border-primary/20">
+            <span className="px-2 py-0.5 text-xs font-medium rounded-sm bg-background/75 text-foreground border border-border/60">
               {activity.date_text}
             </span>
           </div>
           {hasGallery && (
-            <div className="absolute top-3 right-3 px-2 py-1 text-xs font-medium rounded-full bg-white/10 backdrop-blur-sm text-white/80 border border-white/10">
+            <div className="absolute top-3 right-3 px-2 py-1 text-xs font-medium rounded-sm bg-background/75 text-foreground border border-border/60">
               {activity.galleryImages.length} photos
             </div>
           )}
         </div>
 
-        <div className={`p-5 bg-gradient-to-br ${colorClass.split(" ").slice(0, 2).join(" ")} flex-1 flex flex-col`}>
-          <h3 className="text-lg font-semibold mb-2">{activity.title}</h3>
+        <div className="p-4 sm:p-5 bg-card/80 flex-1 flex flex-col">
+          <h3 className="text-base sm:text-lg font-semibold mb-2">{activity.title}</h3>
           <p className="text-muted-foreground text-sm leading-relaxed">
             {activity.description}
           </p>
           {hasGallery && (
-            <p className="text-primary text-xs mt-3 font-medium">Click to view photos →</p>
+            <p className="text-primary text-xs mt-3 font-medium">View photos →</p>
           )}
         </div>
       </motion.div>
@@ -444,18 +435,18 @@ const ActivityCard = ({ activity, index }: { activity: Activity; index: number }
 
 export const ActivitiesSection = () => {
   return (
-    <section className="min-h-screen py-32 relative overflow-hidden">
+    <section className="min-h-screen scroll-mt-24 py-10 sm:py-14 lg:py-16 relative overflow-hidden">
       <div className="section-container relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-12"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
             Achievements & <span className="gradient-text">Activities</span>
           </h2>
-          <p className="text-foreground/70 text-lg max-w-2xl mx-auto">
+          <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto">
             Highlights from my journey — NCC, innovation, workshops, and more
           </p>
         </motion.div>
