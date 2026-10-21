@@ -10,7 +10,7 @@ export const Background3D = () => {
         preload="auto"
         className="absolute inset-0 w-full h-full object-cover"
         style={{
-          opacity: 0.15,
+          opacity: 0.23,
           willChange: "auto",
           transform: "translateZ(0)",
         }}

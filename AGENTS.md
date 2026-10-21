@@ -1,0 +1,2 @@
+# Project decisions
+- Keep the portfolio client-side in React/Vite, with tab-based active-section rendering and the existing shared Tailwind/shadcn theme, so original interactions and visual tokens stay consistent.
