@@ -302,22 +302,22 @@ const ImageGalleryModal = ({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-background/90 p-4"
       onClick={onClose}
     >
       <button
         onClick={onClose}
-        className="absolute top-16 right-6 z-50 p-2 rounded-full bg-red-600 hover:bg-red-500 transition-colors shadow-lg shadow-red-600/30 ring-2 ring-red-400/30"
+        className="absolute top-16 right-6 z-50 p-2 rounded-md bg-secondary hover:bg-secondary/80 transition-colors border border-border"
       >
-        <X className="w-5 h-5 text-white" />
+        <X className="w-5 h-5 text-foreground" />
       </button>
 
       {images.length > 1 && (
         <button
           onClick={goPrev}
-          className="absolute left-4 md:left-8 z-10 p-3 rounded-full bg-white/15 hover:bg-white/25 transition-colors backdrop-blur-sm"
+          className="absolute left-4 md:left-8 z-10 p-3 rounded-md bg-secondary/90 hover:bg-secondary transition-colors border border-border"
         >
-          <ChevronLeft className="w-7 h-7 text-white" />
+          <ChevronLeft className="w-7 h-7 text-foreground" />
         </button>
       )}
 
@@ -339,9 +339,9 @@ const ImageGalleryModal = ({
       {images.length > 1 && (
         <button
           onClick={goNext}
-          className="absolute right-4 md:right-8 z-10 p-3 rounded-full bg-white/15 hover:bg-white/25 transition-colors backdrop-blur-sm"
+          className="absolute right-4 md:right-8 z-10 p-3 rounded-md bg-secondary/90 hover:bg-secondary transition-colors border border-border"
         >
-          <ChevronRight className="w-7 h-7 text-white" />
+          <ChevronRight className="w-7 h-7 text-foreground" />
         </button>
       )}
 

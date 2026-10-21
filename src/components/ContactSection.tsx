@@ -65,19 +65,19 @@ export const ContactSection = () => {
   };
 
   return (
-    <section className="min-h-screen py-20 sm:py-32 relative overflow-hidden">
+    <section className="min-h-screen scroll-mt-24 py-10 sm:py-14 lg:py-16 relative overflow-hidden">
       <div className="section-container relative z-10">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-12"
         >
-          <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6">
-            Get In <span className="gradient-text text-glow">Touch</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+            Get In <span className="gradient-text">Touch</span>
           </h2>
-          <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
+          <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
             Got an idea, a question, or just want to say hey? I'm always up for a good conversation.
           </p>
         </motion.div>
@@ -91,9 +91,7 @@ export const ContactSection = () => {
             className="lg:col-span-3"
           >
             <div className="relative group">
-              <div className="absolute -inset-1 bg-gradient-to-r from-primary/20 via-accent/10 to-primary/20 rounded-3xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity duration-500" />
-              
-              <form onSubmit={handleSubmit} className="relative glass-strong rounded-3xl p-8 sm:p-10 space-y-6">
+              <form onSubmit={handleSubmit} className="relative glass-strong rounded-lg p-5 sm:p-7 space-y-5">
                 {/* Conversation starters */}
                 <div>
                   <p className="text-xs text-muted-foreground mb-2 uppercase tracking-wider font-medium">Quick starters</p>
@@ -103,7 +101,7 @@ export const ContactSection = () => {
                         key={starter}
                         type="button"
                         onClick={() => setFormData(prev => ({ ...prev, message: starter }))}
-                        className="text-xs px-3 py-1.5 rounded-full border border-border/50 text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors"
+                        className="text-xs px-2.5 py-1.5 rounded-md border border-border/70 text-muted-foreground hover:text-primary hover:border-primary/50 transition-colors"
                       >
                         {starter}
                       </button>
@@ -144,7 +142,7 @@ export const ContactSection = () => {
 
                 <Button
                   type="submit" disabled={isSubmitting || isSubmitted}
-                  className="w-full py-7 text-lg font-bold bg-primary text-primary-foreground hover:bg-primary/90 glow-lg transition-all duration-500 rounded-xl disabled:opacity-50 group/btn"
+                  className="w-full py-6 text-base font-semibold bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm hover:shadow-md transition-all duration-200 rounded-md disabled:opacity-50 group/btn"
                 >
                   {isSubmitting ? (
                     <><Loader2 className="w-5 h-5 mr-2 animate-spin" />Sending...</>
@@ -167,8 +165,7 @@ export const ContactSection = () => {
           >
             {/* Connect card */}
             <div className="relative group">
-              <div className="absolute -inset-1 bg-gradient-to-br from-primary/15 to-accent/10 rounded-3xl blur-lg opacity-40 group-hover:opacity-60 transition-opacity duration-500" />
-              <div className="relative glass-strong rounded-3xl p-8">
+              <div className="relative glass-strong rounded-lg p-5 sm:p-6">
                 <h3 className="text-2xl font-bold mb-4 gradient-text">Let's Connect</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed mb-6">
                   Whether it's a project collaboration, a tech discussion, or an opportunity — I'm always open to connecting with like-minded people.
@@ -181,8 +178,7 @@ export const ContactSection = () => {
 
             {/* What to expect */}
             <div className="relative group">
-              <div className="absolute -inset-1 bg-gradient-to-br from-accent/10 to-primary/10 rounded-3xl blur-lg opacity-30 group-hover:opacity-50 transition-opacity duration-500" />
-              <div className="relative glass-strong rounded-3xl p-8 space-y-4">
+              <div className="relative glass-strong rounded-lg p-5 sm:p-6 space-y-4">
                 <h3 className="text-lg font-bold mb-2">What to Expect</h3>
                 <div className="flex items-start gap-3">
                   <Clock className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
