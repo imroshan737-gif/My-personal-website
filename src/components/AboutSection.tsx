@@ -12,11 +12,11 @@ const highlights = [
   { icon: Plane, label: "Aspiring", detail: "Fighter Pilot" },
 ];
 
-const cardBase = "glass rounded-lg p-5 sm:p-6 border border-border/50 hover:shadow-sm hover:border-primary/40 transition-all duration-200";
+const cardBase = "glass rounded-2xl p-6 border border-border/50 hover:shadow-[0_0_24px_rgba(255,183,3,0.12)] hover:border-primary/30 transition-all duration-500";
 
 export const AboutSection = () => {
   return (
-    <section className="min-h-screen scroll-mt-24 py-10 sm:py-14 lg:py-16 relative overflow-hidden">
+    <section className="min-h-screen py-20 relative overflow-hidden">
       <div className="section-container relative z-10">
         {/* Header */}
         <motion.div
@@ -25,10 +25,10 @@ export const AboutSection = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-14"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+          <h2 className="text-6xl md:text-7xl font-extrabold mb-4 tracking-tight">
             About <span className="gradient-text">Me</span>
           </h2>
-          <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+          <p className="text-foreground/70 text-xl max-w-2xl mx-auto leading-relaxed">
             A dedicated and ambitious individual pursuing excellence in engineering, leadership, and service.
           </p>
         </motion.div>
@@ -46,7 +46,7 @@ export const AboutSection = () => {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.4, delay: 0.2 + i * 0.08 }}
-              className="glass rounded-lg p-3 sm:p-4 border border-border/50 text-center hover:border-primary/40 transition-all duration-200 group"
+              className="glass rounded-xl p-4 border border-border/50 text-center hover:border-primary/30 transition-all duration-300 group"
             >
               <div className="mx-auto w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-2 group-hover:bg-primary/20 transition-colors">
                 <h.icon className="w-5 h-5 text-primary" />
@@ -87,11 +87,17 @@ export const AboutSection = () => {
                 </div>
                 <h3 className="text-xl font-semibold">Skills & Expertise</h3>
               </div>
-              <div className="flex flex-wrap gap-x-4 gap-y-2">
-                {skills.map((skill) => (
-                  <span key={skill} className="text-sm text-secondary-foreground">
+              <div className="flex flex-wrap gap-2">
+                {skills.map((skill, index) => (
+                  <motion.span
+                    key={skill}
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.3, delay: 0.4 + index * 0.04 }}
+                    className="px-3 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium border border-primary/20 hover:bg-primary/20 transition-colors cursor-default"
+                  >
                     {skill}
-                  </span>
+                  </motion.span>
                 ))}
               </div>
             </div>
@@ -104,7 +110,7 @@ export const AboutSection = () => {
               className={cardBase}
             >
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2 rounded-lg bg-primary/10 border border-primary/20">
+                <div className="p-2 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/20">
                   <Target className="w-5 h-5 text-primary" />
                 </div>
                 <h3 className="text-xl font-semibold">Career Goals</h3>
@@ -130,7 +136,7 @@ export const AboutSection = () => {
               className={cardBase}
             >
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2 rounded-lg bg-primary/10 border border-primary/20">
+                <div className="p-2 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/20">
                   <Lightbulb className="w-5 h-5 text-primary" />
                 </div>
                 <h3 className="text-xl font-semibold">Philosophy</h3>
@@ -148,11 +154,17 @@ export const AboutSection = () => {
                 </div>
                 <h3 className="text-xl font-semibold">Interests</h3>
               </div>
-              <div className="flex flex-wrap gap-x-4 gap-y-2">
-                {interests.map((interest) => (
-                  <span key={interest} className="text-sm text-secondary-foreground">
+              <div className="flex flex-wrap gap-2">
+                {interests.map((interest, index) => (
+                  <motion.span
+                    key={interest}
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.3, delay: 0.55 + index * 0.04 }}
+                    className="px-3 py-1.5 rounded-full bg-secondary text-foreground/90 text-sm font-medium border border-border hover:bg-secondary/80 transition-colors cursor-default"
+                  >
                     {interest}
-                  </span>
+                  </motion.span>
                 ))}
               </div>
             </div>
@@ -163,7 +175,7 @@ export const AboutSection = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.7 }}
-              className="relative glass rounded-lg p-5 sm:p-6 border border-primary/20 overflow-hidden"
+              className="relative glass rounded-2xl p-6 border border-primary/20 overflow-hidden"
             >
               <div className="relative z-10">
                 <div className="w-8 h-1 bg-primary/40 rounded-full mb-4" />

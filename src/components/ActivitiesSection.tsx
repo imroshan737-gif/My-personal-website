@@ -277,6 +277,14 @@ const activities: Activity[] = [
   },
 ];
 
+const categoryColors: Record<string, string> = {
+  ncc: "from-yellow-500/20 to-orange-500/20 border-yellow-500/30",
+  innovation: "from-blue-500/20 to-cyan-500/20 border-blue-500/30",
+  event: "from-green-500/20 to-emerald-500/20 border-green-500/30",
+  military: "from-sky-500/20 to-blue-500/20 border-sky-500/30",
+  workshop: "from-purple-500/20 to-pink-500/20 border-purple-500/30",
+};
+
 const ImageGalleryModal = ({
   images,
   initialIndex,
@@ -302,22 +310,22 @@ const ImageGalleryModal = ({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-background/85 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4"
       onClick={onClose}
     >
       <button
         onClick={onClose}
-        className="absolute top-16 right-6 z-50 p-2 rounded-md bg-secondary hover:bg-secondary/80 transition-colors border border-border"
+        className="absolute top-16 right-6 z-50 p-2 rounded-full bg-red-600 hover:bg-red-500 transition-colors shadow-lg shadow-red-600/30 ring-2 ring-red-400/30"
       >
-        <X className="w-5 h-5 text-foreground" />
+        <X className="w-5 h-5 text-white" />
       </button>
 
       {images.length > 1 && (
         <button
           onClick={goPrev}
-          className="absolute left-4 md:left-8 z-10 p-3 rounded-md bg-secondary/90 hover:bg-secondary transition-colors border border-border"
+          className="absolute left-4 md:left-8 z-10 p-3 rounded-full bg-white/15 hover:bg-white/25 transition-colors backdrop-blur-sm"
         >
-          <ChevronLeft className="w-7 h-7 text-foreground" />
+          <ChevronLeft className="w-7 h-7 text-white" />
         </button>
       )}
 
@@ -339,9 +347,9 @@ const ImageGalleryModal = ({
       {images.length > 1 && (
         <button
           onClick={goNext}
-          className="absolute right-4 md:right-8 z-10 p-3 rounded-md bg-secondary/90 hover:bg-secondary transition-colors border border-border"
+          className="absolute right-4 md:right-8 z-10 p-3 rounded-full bg-white/15 hover:bg-white/25 transition-colors backdrop-blur-sm"
         >
-          <ChevronRight className="w-7 h-7 text-foreground" />
+          <ChevronRight className="w-7 h-7 text-white" />
         </button>
       )}
 
@@ -367,6 +375,7 @@ const ImageGalleryModal = ({
 
 const ActivityCard = ({ activity, index }: { activity: Activity; index: number }) => {
   const [showGallery, setShowGallery] = useState(false);
+  const colorClass = categoryColors[activity.category] || categoryColors.ncc;
   const Icon = activity.icon;
   const hasGallery = activity.galleryImages.length > 0;
 
@@ -381,8 +390,8 @@ const ActivityCard = ({ activity, index }: { activity: Activity; index: number }
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3, delay: index * 0.03 }}
-        className={`glass rounded-lg overflow-hidden hover-lift border border-border/70 h-full flex flex-col ${
+        transition={{ duration: 0.6, delay: index * 0.1 }}
+        className={`glass rounded-2xl overflow-hidden hover-lift border ${colorClass.split(" ")[2]} h-full flex flex-col ${
           hasGallery ? "cursor-pointer" : ""
         }`}
         onClick={handleClick}
@@ -393,26 +402,29 @@ const ActivityCard = ({ activity, index }: { activity: Activity; index: number }
             alt={activity.title}
             className={`w-full h-full object-cover transition-transform duration-500 hover:scale-105 ${activity.title.includes("IIC") ? "object-[center_30%]" : ""}`}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent" />
-          <div className="absolute bottom-3 left-3 flex items-center gap-2 text-shadow-sm">
-            <span className="text-xs font-medium text-foreground">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+          <div className="absolute bottom-3 left-3 flex items-center gap-2">
+            <div className="p-1.5 rounded-lg bg-primary/20 backdrop-blur-sm border border-primary/20">
+              <Icon className="w-4 h-4 text-primary" />
+            </div>
+            <span className="px-2 py-0.5 text-xs font-medium rounded-full bg-primary/20 backdrop-blur-sm text-primary border border-primary/20">
               {activity.date_text}
             </span>
           </div>
           {hasGallery && (
-            <div className="absolute top-3 right-3 text-xs font-medium text-foreground">
+            <div className="absolute top-3 right-3 px-2 py-1 text-xs font-medium rounded-full bg-white/10 backdrop-blur-sm text-white/80 border border-white/10">
               {activity.galleryImages.length} photos
             </div>
           )}
         </div>
 
-        <div className="p-4 sm:p-5 bg-card/80 flex-1 flex flex-col">
-          <h3 className="text-base sm:text-lg font-semibold mb-2">{activity.title}</h3>
+        <div className={`p-5 bg-gradient-to-br ${colorClass.split(" ").slice(0, 2).join(" ")} flex-1 flex flex-col`}>
+          <h3 className="text-lg font-semibold mb-2">{activity.title}</h3>
           <p className="text-muted-foreground text-sm leading-relaxed">
             {activity.description}
           </p>
           {hasGallery && (
-            <p className="text-primary text-xs mt-3 font-medium">View photos →</p>
+            <p className="text-primary text-xs mt-3 font-medium">Click to view photos →</p>
           )}
         </div>
       </motion.div>
@@ -432,18 +444,18 @@ const ActivityCard = ({ activity, index }: { activity: Activity; index: number }
 
 export const ActivitiesSection = () => {
   return (
-    <section className="min-h-screen scroll-mt-24 py-10 sm:py-14 lg:py-16 relative overflow-hidden">
+    <section className="min-h-screen py-32 relative overflow-hidden">
       <div className="section-container relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-10 sm:mb-12"
+          className="text-center mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold mb-4">
             Achievements & <span className="gradient-text">Activities</span>
           </h2>
-          <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto">
+          <p className="text-foreground/70 text-lg max-w-2xl mx-auto">
             Highlights from my journey — NCC, innovation, workshops, and more
           </p>
         </motion.div>

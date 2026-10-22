@@ -56,25 +56,26 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
     <motion.div
       initial={{ opacity: 0, y: 50 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, delay: index * 0.05 }}
-      className="group relative glass rounded-lg overflow-hidden hover-lift cursor-pointer"
+      transition={{ duration: 0.6, delay: index * 0.1 }}
+      className="group relative glass rounded-2xl overflow-hidden hover-lift cursor-pointer"
       onClick={() => project.live_url && window.open(project.live_url, "_blank")}
     >
       {/* Project image */}
-      <div className="relative aspect-video overflow-hidden bg-card">
+      <div className="relative h-48 overflow-hidden">
         {project.image_url ? (
           <img
             src={project.image_url}
             alt={project.title}
-            className="w-full h-full object-contain object-top transition-transform duration-300"
+            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
           />
         ) : (
           <div className="w-full h-full bg-gradient-to-br from-primary/10 via-card to-accent/10 flex items-center justify-center" />
         )}
+        <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
       </div>
 
       {/* Content */}
-      <div className="p-4 sm:p-5">
+      <div className="p-6">
         <h3 className="text-xl font-semibold mb-3 group-hover:text-primary transition-colors">
           {project.title}
         </h3>
@@ -127,6 +128,9 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
       </div>
 
       {/* Hover glow effect */}
+      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+        <div className="absolute inset-0 bg-gradient-to-t from-primary/5 to-transparent" />
+      </div>
     </motion.div>
   );
 };
@@ -135,19 +139,19 @@ export const ProjectsSection = () => {
   const projects = defaultProjects;
 
   return (
-    <section className="min-h-screen scroll-mt-24 py-10 sm:py-14 lg:py-16 relative overflow-hidden">
+    <section className="min-h-screen py-32 relative overflow-hidden">
       <div className="section-container relative z-10">
         {/* Section header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-10 sm:mb-12"
+          className="text-center mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold mb-4">
             Featured <span className="gradient-text">Projects</span>
           </h2>
-          <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             A showcase of my work demonstrating problem-solving skills and technical expertise
           </p>
         </motion.div>

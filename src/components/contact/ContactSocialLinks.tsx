@@ -27,7 +27,7 @@ export const ContactSocialLinks = () => {
           href={link.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="group/icon relative p-3 rounded-lg bg-secondary/50 text-muted-foreground hover:text-primary transition-all duration-200 border border-border/50 hover:border-primary/40"
+          className="group/icon relative p-4 rounded-2xl bg-secondary/50 text-muted-foreground hover:text-primary transition-all duration-300 border border-border/50 hover:border-primary/40 hover:glow-sm"
           aria-label={link.label}
         >
           <link.icon className="w-6 h-6 group-hover/icon:scale-110 transition-transform duration-300" />

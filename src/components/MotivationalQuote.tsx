@@ -62,7 +62,7 @@ export const MotivationalQuote = () => {
         transition={{ duration: 0.7 }}
         className="relative"
       >
-        <div className="relative z-10 text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.1]">
+        <div className="relative z-10 text-4xl sm:text-5xl md:text-7xl lg:text-8xl xl:text-9xl font-bold leading-[1.1] tracking-tight">
           <span className="block text-foreground">{quote.part1}</span>
           <span className="block text-foreground">{quote.part2}</span>
 
