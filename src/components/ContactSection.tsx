@@ -65,7 +65,7 @@ export const ContactSection = () => {
   };
 
   return (
-    <section className="min-h-screen py-20 sm:py-32 relative overflow-hidden">
+    <section className="min-h-screen pt-12 pb-20 sm:pt-16 sm:pb-24 relative overflow-hidden">
       <div className="section-container relative z-10">
         {/* Header */}
         <motion.div
@@ -74,8 +74,8 @@ export const ContactSection = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6">
-            Get In <span className="gradient-text text-glow">Touch</span>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+            Get In <span className="gradient-text">Touch</span>
           </h2>
           <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
             Got an idea, a question, or just want to say hey? I'm always up for a good conversation.

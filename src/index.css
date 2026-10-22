@@ -28,7 +28,7 @@
     --secondary-foreground: 220 10% 70%;
 
     --muted: 220 20% 10%;
-    --muted-foreground: 220 10% 50%;
+    --muted-foreground: 220 10% 65%;
 
     /* Warm amber accent */
     --accent: 45 90% 60%;
@@ -71,7 +71,7 @@
     --secondary: 220 15% 12%;
     --secondary-foreground: 220 10% 70%;
     --muted: 220 20% 10%;
-    --muted-foreground: 220 10% 50%;
+    --muted-foreground: 220 10% 65%;
     --accent: 45 90% 60%;
     --accent-foreground: 220 50% 3%;
     --destructive: 0 72% 51%;
@@ -93,6 +93,7 @@
   }
 
   html {
+    scroll-padding-top: 6rem;
     scroll-behavior: smooth;
   }
 }
