@@ -71,7 +71,7 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.9 }}
-              className="text-base sm:text-lg text-foreground max-w-xl mb-8 leading-relaxed"
+              className="text-sm sm:text-lg text-foreground/90 max-w-xl mb-8 leading-relaxed"
             >
               CSE Undergrad at BMSIT&M | General Manager @ Innovation Council (IIC) BMSIT&M | Exploring Innovation and Startups | NCC
             </motion.p>
@@ -85,7 +85,7 @@ export const HeroSection = ({ onNavigate }: HeroSectionProps) => {
             >
               <Button
                 onClick={() => { window.scrollTo({ top: 0, behavior: "instant" }); onNavigate("projects"); }}
-                className="px-6 sm:px-8 py-5 sm:py-6 text-base sm:text-lg font-semibold bg-primary text-primary-foreground hover:bg-primary/90 glow transition-all duration-300 hover:scale-105"
+                className="px-6 sm:px-8 py-5 sm:py-6 text-base sm:text-lg font-semibold bg-primary text-primary-foreground hover:bg-primary/90 shadow-md hover:shadow-lg transition-all duration-300"
               >
                 See What I am Building
               </Button>

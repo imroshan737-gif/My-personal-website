@@ -71,7 +71,7 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
         ) : (
           <div className="w-full h-full bg-gradient-to-br from-primary/10 via-card to-accent/10 flex items-center justify-center" />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-card/60 via-transparent to-transparent" />
       </div>
 
       {/* Content */}
@@ -139,7 +139,7 @@ export const ProjectsSection = () => {
   const projects = defaultProjects;
 
   return (
-    <section className="min-h-screen py-32 relative overflow-hidden">
+    <section className="min-h-screen pt-12 pb-24 sm:pt-16 relative overflow-hidden">
       <div className="section-container relative z-10">
         {/* Section header */}
         <motion.div
